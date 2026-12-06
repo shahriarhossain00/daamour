@@ -3,15 +3,15 @@ import Navbar from "@/components/layout/Navbar";
 
 export default function HeroSection() {
   return (
-    <section className="relative aspect-[12/7] w-full overflow-hidden bg-black text-white">
+    <section className="relative aspect-[12/7] w-full overflow-hidden bg-[#07080b] text-white">
       <Image
-        src="/images/hero-background.png"
+        src="/images/hero-background-full.png"
         alt=""
-        width={1440}
-        height={840}
+        width={2880}
+        height={1680}
         className="absolute inset-0 h-full w-full object-cover"
         sizes="100vw"
-        preload
+        priority
       />
 
       <Image
@@ -22,12 +22,12 @@ export default function HeroSection() {
         className="absolute top-[13.45%] left-[3.89%] h-auto w-[92.22%]"
       />
 
-      <div className="relative z-10 px-[3.89%] pt-5">
+      <div className="absolute inset-x-0 top-0 z-10 px-[3.89%] pt-5">
         <Navbar />
       </div>
 
       <div className="absolute top-[53.69%] left-[3.89%] inline-flex flex-col items-start gap-5">
-        <p className="w-89 text-base font-normal leading-[normal] text-[#B9B9B9]">
+        <p className="w-89 text-base leading-[normal] font-normal text-[#B9B9B9]">
           The production process identifies and controls
           <br />
           biological, chemical, and physical
