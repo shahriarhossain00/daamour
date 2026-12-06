@@ -1,14 +1,17 @@
 import "./globals.css";
+import ReduxProvider from "@/redux/ReduxProvider";
 
 export const metadata = {
-  title: "dAamour",
-  description: "Discover the world of dAamour fragrances.",
+  title: "d'Aamour",
+  description: "Discover the world of d'Aamour fragrances.",
 };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <ReduxProvider>{children}</ReduxProvider>
+      </body>
     </html>
   );
 }

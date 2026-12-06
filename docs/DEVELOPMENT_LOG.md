@@ -128,3 +128,31 @@ Status: Completed
 - Verified ESLint and Prettier checks.
 
 Commit Message: chore: clean default Next.js boilerplate
+
+### Step 07 — Project Folder Structure
+
+Date: 2026-12-06
+Status: Completed
+
+- Created dedicated directories for images, icons, and logos.
+- Organized components into layout, home, and reusable UI.
+- Separated static data, Redux state, and API services.
+- Established a clean and modular folder structure.
+- Prepared the project for homepage development and future API integration.
+- Avoided unnecessary files and excessive folder complexity.
+
+### Step 08 — Redux Toolkit Setup
+
+Date: 2026-12-06
+Status: Initial configuration completed
+
+- Installed Redux Toolkit and React Redux.
+- Configured the Redux store.
+- Created a client-side Redux Provider.
+- Integrated Redux Provider into the root layout.
+- Resolved React hooks lint errors using useState.
+- Verified ESLint and Prettier checks.
+
+Pending:
+
+- Add feature-specific reducers when required.
