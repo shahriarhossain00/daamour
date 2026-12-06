@@ -1,0 +1,87 @@
+import Image from "next/image";
+import Navbar from "@/components/layout/Navbar";
+
+export default function HeroSection() {
+  return (
+    <section className="relative mx-auto h-210 w-full max-w-360 overflow-hidden bg-white text-white">
+      <Image
+        src="/images/hero-background.png"
+        alt=""
+        width={1440}
+        height={840}
+        className="absolute inset-0 h-full w-full object-cover"
+        preload
+      />
+      <Image
+        src="/logos/hero-wordmark.svg"
+        alt="d'Aamour"
+        width={1328}
+        height={231}
+        className="absolute top-28.25 left-14 h-[230.694px] w-332"
+      />
+      <div className="relative z-10 px-14 pt-5">
+        <Navbar />
+      </div>
+
+      <div className="absolute top-112.75 left-14 inline-flex flex-col items-start gap-5">
+        <p className="w-89 text-base font-normal leading-[normal] text-[#B9B9B9]">
+          The production process identifies and controls
+          <br />
+          biological, chemical, and physical
+          <br />
+          food-safety hazards.
+        </p>
+
+        <div className="flex items-center gap-4">
+          <button
+            type="button"
+            className="relative flex cursor-pointer items-center justify-center gap-2.5 overflow-hidden rounded-[50px] border border-white bg-white px-8 py-4 text-base leading-[1.35] font-medium whitespace-nowrap text-[#202020]"
+          >
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-9 -left-7.75 size-18 rounded-full bg-[radial-gradient(80%_80%_at_50%_50%,#0B0D12_0%,transparent_100%)] blur-[40px]"
+            />
+
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-3 -bottom-13 size-18 rounded-full bg-[radial-gradient(80%_80%_at_50%_50%,#0B0D12_0%,transparent_100%)] blur-[40px]"
+            />
+
+            <span className="relative z-10 translate-y-px">Explore Collection</span>
+          </button>
+
+          <button
+            type="button"
+            className="flex cursor-pointer items-center justify-center gap-2.5 rounded-[50px] border border-white/30 bg-white/10 px-8 py-4 text-base leading-[1.35] font-normal whitespace-nowrap text-white"
+          >
+            <span className="translate-y-px">About Us</span>
+          </button>
+        </div>
+      </div>
+
+      <div className="absolute top-99.25 right-24.5 h-62.5 w-67.5">
+        <Image
+          src="/images/hero-product-preview.png"
+          alt="Perfume product preview"
+          width={150}
+          height={250}
+          className="h-62.5 w-37.5 rounded-[150px] object-cover"
+        />
+
+        <div className="absolute top-14.25 left-26 inline-flex h-34 w-41.5 items-center -space-x-2.5">
+          <div className="relative z-10 flex size-10 shrink-0 items-center rounded-full bg-white/30 p-1">
+            <Image src="/icons/play-icon.svg" alt="" width={32} height={32} />
+          </div>
+
+          <div className="flex size-34 shrink-0 items-center justify-center rounded-full bg-white px-4">
+            <p className="text-center text-sm leading-[normal] font-normal text-[#202020]">
+              Product Details
+              <br />
+              Wil Go there...
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

@@ -156,3 +156,32 @@ Status: Initial configuration completed
 Pending:
 
 - Add feature-specific reducers when required.
+
+## Hero Section - Desktop UI
+
+Status: Completed
+
+### Completed Tasks
+
+- Implemented the desktop navbar.
+- Added hero background and brand wordmark.
+- Configured Manrope font using Next.js Font.
+- Implemented hero description and CTA buttons.
+- Added gradient and blur effects to the primary button.
+- Implemented product preview and product details UI.
+- Matched layout and styling with the Figma design.
+- Passed ESLint validation.
+- Formatted source code using Prettier.
+
+### Pending Tasks
+
+- Mobile and tablet responsiveness.
+- Button functionality and navigation.
+- Backend API integration.
+- Final visual refinement.
+
+### Notes
+
+The desktop Hero Section is visually aligned with the
+Figma design, with minor visual differences remaining.
+Static assets are used until backend API integration.
