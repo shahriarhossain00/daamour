@@ -68,12 +68,17 @@ layouts will be verified during implementation.
 ### Step 04 — GitHub Repository Setup
 
 Date: 2026-12-06
-Status: In Progress
+Status: Completed
 
 - Renamed the local branch from master to main.
 - Connected the GitHub remote repository.
-- Verified the remote connection.
+- Verified the remote repository connection.
 - Created the development log.
+- Committed the project documentation.
+- Successfully pushed the project to GitHub.
+- Configured upstream tracking for the main branch.
+
+Commit: bb54bf3
 
 ## API Integration Plan
 
@@ -91,3 +96,19 @@ Status: In Progress
 - Test each feature before committing.
 - Update this log after every completed development step.
 - Never commit credentials or sensitive information.
+
+### Step 05 — Development Environment Setup
+
+Date: 2026-12-06
+Status: Completed
+
+- Installed essential Antigravity extensions.
+- Installed Prettier as a development dependency.
+- Created .prettierrc.json for formatting rules.
+- Created .prettierignore to exclude generated files.
+- Configured workspace-level editor settings.
+- Enabled Format on Save.
+- Formatted the root layout file.
+- Successfully verified source code formatting.
+
+Commit Message: chore: configure development environment
