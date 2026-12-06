@@ -3,27 +3,30 @@ import Navbar from "@/components/layout/Navbar";
 
 export default function HeroSection() {
   return (
-    <section className="relative mx-auto h-210 w-full max-w-360 overflow-hidden bg-white text-white">
+    <section className="relative aspect-[12/7] w-full overflow-hidden bg-black text-white">
       <Image
         src="/images/hero-background.png"
         alt=""
         width={1440}
         height={840}
         className="absolute inset-0 h-full w-full object-cover"
+        sizes="100vw"
         preload
       />
+
       <Image
         src="/logos/hero-wordmark.svg"
         alt="d'Aamour"
         width={1328}
         height={231}
-        className="absolute top-28.25 left-14 h-[230.694px] w-332"
+        className="absolute top-[13.45%] left-[3.89%] h-auto w-[92.22%]"
       />
-      <div className="relative z-10 px-14 pt-5">
+
+      <div className="relative z-10 px-[3.89%] pt-5">
         <Navbar />
       </div>
 
-      <div className="absolute top-112.75 left-14 inline-flex flex-col items-start gap-5">
+      <div className="absolute top-[53.69%] left-[3.89%] inline-flex flex-col items-start gap-5">
         <p className="w-89 text-base font-normal leading-[normal] text-[#B9B9B9]">
           The production process identifies and controls
           <br />
@@ -59,7 +62,7 @@ export default function HeroSection() {
         </div>
       </div>
 
-      <div className="absolute top-99.25 right-24.5 h-62.5 w-67.5">
+      <div className="absolute top-[47.26%] right-[6.81%] h-62.5 w-67.5">
         <Image
           src="/images/hero-product-preview.png"
           alt="Perfume product preview"

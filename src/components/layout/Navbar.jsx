@@ -3,7 +3,7 @@ import Link from "next/link";
 
 export default function Navbar() {
   return (
-    <nav className="mx-auto flex h-10 max-w-332 items-center justify-between">
+    <nav className="flex h-10 w-full items-center justify-between">
       <Link href="/">
         <Image
           src="/logos/brand-logo.png"
