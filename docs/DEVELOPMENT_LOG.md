@@ -1,0 +1,93 @@
+# d'Aamour — Development Log
+
+## Project Overview
+
+- Project: d'Aamour
+- Type: Perfume Brand Website
+- Current Scope: Homepage Development
+- Design Source: Figma
+- Backend: Django
+- Repository: https://github.com/shahriarhossain00/daamour
+
+## Tech Stack
+
+- Next.js 16.5.0
+- JavaScript
+- Tailwind CSS
+- Redux Toolkit (Planned)
+- ESLint
+- Git and GitHub
+
+## Development Progress
+
+### Step 01 — Project Initialization
+
+Date: 2026-12-06
+Status: Completed
+
+- Initialized the Next.js project using Create Next App.
+- Configured JavaScript, Tailwind CSS, and ESLint.
+- Enabled the src directory and App Router.
+- Configured the default @/ import alias.
+- Included AGENTS.md for coding agent guidance.
+- Disabled React Compiler and Cache Components.
+- Disabled Next.js telemetry and agent feedback.
+- Started the development server successfully.
+
+Initial Commit: 6ac9700
+
+### Step 02 — Project Structure Planning
+
+Date: 2026-12-06
+Status: Completed
+
+- Reviewed the default Next.js folder structure.
+- Planned reusable and section-based components.
+- Planned separate directories for assets, static data,
+  Redux state management, and API services.
+- Established descriptive file naming conventions.
+
+### Step 03 — Figma Design Analysis
+
+Date: 2026-12-06
+Status: Initial Review Completed
+
+Identified homepage components:
+
+- Navbar
+- Hero Section
+- Recommended Products
+- About Section
+- Best Seller Section
+- Featured Fragrance
+- Footer
+
+Exact dimensions, typography, assets, and responsive
+layouts will be verified during implementation.
+
+### Step 04 — GitHub Repository Setup
+
+Date: 2026-12-06
+Status: In Progress
+
+- Renamed the local branch from master to main.
+- Connected the GitHub remote repository.
+- Verified the remote connection.
+- Created the development log.
+
+## API Integration Plan
+
+- Use local images and static data initially.
+- Keep presentation and data-fetching logic separate.
+- Integrate Django APIs when endpoints are available.
+- Use Redux Toolkit where shared client state is required.
+
+## Development Guidelines
+
+- Use descriptive file and component names.
+- Build reusable components.
+- Maintain a clean folder structure.
+- Use Tailwind CSS for styling.
+- Test each feature before committing.
+- Update this log after every completed development step.
+- Never commit credentials or sensitive information.
