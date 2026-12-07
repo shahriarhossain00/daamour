@@ -9,7 +9,7 @@ const features = [
 
 export default function AboutSection() {
   return (
-    <section className="w-full bg-[#141521] px-[120px] py-20 text-white">
+    <section className="w-full overflow-hidden bg-[#141521] px-[120px] py-20 text-white">
       <div className="mx-auto flex max-w-[1200px] flex-col items-center gap-16">
         <div className="flex w-full items-center justify-center gap-[88px]">
           <Image
@@ -17,17 +17,23 @@ export default function AboutSection() {
             alt="d'Aamour fragrance in hand"
             width={282}
             height={400}
-            className="h-100 w-70.5 shrink-0 -rotate-[15deg] rounded-3xl object-cover"
+            className="h-100 w-70.5 shrink-0 -rotate-[15deg] rounded-3xl object-contain"
           />
 
           <div className="flex max-w-[420px] flex-col items-center gap-4 text-center">
-            <h2 className="font-[var(--font-cormorant)] text-[56px] leading-none tracking-tight">
-              Know More About
-              <br />
-              <span className="italic font-normal">d'Aamour</span>
+            <h2
+              className="w-full text-[56px] leading-none text-white"
+              style={{ fontFamily: "var(--font-cormorant)" }}
+            >
+              <span className="block font-normal whitespace-nowrap italic">Know More About</span>
+
+              <span className="block font-medium not-italic tracking-[-0.04em]">d’Aamour</span>
             </h2>
 
-            <p className="text-base leading-[1.35] text-[#B9B9B9]">
+            <p
+              className="w-full text-center text-base leading-[1.35] font-normal text-[#B9B9B9]"
+              style={{ fontFamily: "var(--font-manrope)" }}
+            >
               It is a long established fact that a reader will be distracted by the readable content
               of a page when looking at its layout. The point of using Lorem Ipsum is that it has a
               more.
@@ -39,7 +45,7 @@ export default function AboutSection() {
             alt="d'Aamour fragrance in nature"
             width={282}
             height={400}
-            className="h-100 w-70.5 shrink-0 rotate-[15deg] rounded-3xl object-cover"
+            className="h-100 w-70.5 shrink-0 rotate-[15deg] rounded-3xl object-contain"
           />
         </div>
 

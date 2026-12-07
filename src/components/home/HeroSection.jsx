@@ -3,15 +3,14 @@ import Navbar from "@/components/layout/Navbar";
 
 export default function HeroSection() {
   return (
-    <section className="relative aspect-[12/7] w-full overflow-hidden bg-[#07080b] text-white">
-      <Image
-        src="/images/hero-background-full.png"
-        alt=""
-        width={2880}
-        height={1680}
-        className="absolute inset-0 h-full w-full object-cover"
-        sizes="100vw"
-        priority
+    <section className="relative h-svh w-full overflow-hidden bg-[#07080b] text-white">
+      <div
+        className="absolute inset-0 bg-no-repeat"
+        style={{
+          backgroundImage: "url('/images/hero-background-original.png')",
+          backgroundSize: "auto 136.071%",
+          backgroundPosition: "center 29.37%",
+        }}
       />
 
       <Image
@@ -19,7 +18,7 @@ export default function HeroSection() {
         alt="d'Aamour"
         width={1328}
         height={231}
-        className="absolute top-[13.45%] left-[3.89%] h-auto w-[92.22%]"
+        className="absolute top-[13.452%] left-[3.889%] h-auto w-[92.222%]"
       />
 
       <div className="absolute inset-x-0 top-0 z-10 px-[3.89%] pt-5">
