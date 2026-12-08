@@ -6,9 +6,10 @@ export default function ProductCard({ product }) {
       <Image
         src={product.image}
         alt={product.name}
-        width={400}
-        height={527}
-        className="pointer-events-none absolute top-[2%] left-[32%] h-[102.33%] w-[104.17%] max-w-none object-contain"
+        width={516}
+        height={1030}
+        style={{ height: product.imageHeight }}
+        className="pointer-events-none absolute right-0 bottom-0 w-auto max-w-none"
       />
 
       {product.badge && (
@@ -17,7 +18,7 @@ export default function ProductCard({ product }) {
         </span>
       )}
 
-      <div className="absolute bottom-6 left-6 z-10 flex flex-col gap-12">
+      <div className="absolute bottom-8 left-6 z-10 flex flex-col gap-12">
         <div className="flex flex-col gap-4">
           <h3 className="font-(family-name:--font-cormorant) text-[32px] leading-none font-bold text-[#202020]">
             {product.name}
@@ -30,7 +31,7 @@ export default function ProductCard({ product }) {
           </ul>
         </div>
 
-        <p className="text-[26px] leading-[normal] font-medium text-[#202020]">{product.price}</p>
+        <p className="text-2xl leading-none font-medium text-[#202020]">{product.price}</p>
       </div>
     </article>
   );

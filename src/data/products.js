@@ -5,6 +5,7 @@ export const recommendedProducts = [
     notes: ["Neroli", "Bergamot", "Cedarwood"],
     price: "৳2,650.00",
     image: "/images/products/aurewood.png",
+    imageHeight: "97.864%",
     badge: "New Arrival",
   },
   {
@@ -13,6 +14,7 @@ export const recommendedProducts = [
     notes: ["Neroli", "Bergamot", "Cedarwood"],
     price: "৳2,650.00",
     image: "/images/products/eloria.png",
+    imageHeight: "95.34%",
     badge: null,
   },
   {
@@ -21,6 +23,7 @@ export const recommendedProducts = [
     notes: ["Neroli", "Bergamot", "Cedarwood"],
     price: "৳2,650.00",
     image: "/images/products/roseveil.png",
+    imageHeight: "100%",
     badge: "New Arrival",
   },
 ];

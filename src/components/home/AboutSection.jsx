@@ -9,51 +9,42 @@ const features = [
 
 export default function AboutSection() {
   return (
-    <section className="w-full overflow-hidden bg-[#141521] px-[120px] py-20 text-white">
-      <div className="mx-auto flex max-w-[1200px] flex-col items-center gap-16">
-        <div className="flex w-full items-center justify-center gap-[88px]">
-          <Image
-            src="/images/about/about-left.png"
-            alt="d'Aamour fragrance in hand"
-            width={282}
-            height={400}
-            className="h-100 w-70.5 shrink-0 -rotate-[15deg] rounded-3xl object-contain"
-          />
+    <section className="w-full overflow-hidden bg-[#141521] text-white">
+      <div className="relative mx-auto h-[650px] max-w-[1440px]">
+        <Image
+          src="/images/about/about-left.png"
+          alt="d'Aamour fragrance in hand"
+          width={376}
+          height={459}
+          className="absolute top-[48.32px] left-[97px] h-[459.36px] w-[375.92px]"
+        />
 
-          <div className="flex max-w-[420px] flex-col items-center gap-4 text-center">
-            <h2
-              className="w-full text-[56px] leading-none text-white"
-              style={{ fontFamily: "var(--font-cormorant)" }}
-            >
-              <span className="block font-normal whitespace-nowrap italic">Know More About</span>
+        <Image
+          src="/images/about/about-right.png"
+          alt="d'Aamour fragrance in nature"
+          width={376}
+          height={459}
+          className="absolute top-[48.32px] left-[calc(66.67%+8.04px)] h-[459.36px] w-[375.92px]"
+        />
 
-              <span className="block font-medium not-italic tracking-[-0.04em]">d’Aamour</span>
-            </h2>
+        <div className="absolute top-[170px] left-[calc(33.33%+47px)] flex w-[386px] flex-col gap-4 text-center">
+          <h2 className="font-(family-name:--font-cormorant) text-[56px] leading-none font-medium">
+            <span className="font-normal italic">Know More About</span>{" "}
+            <span className="tracking-[-0.01em]">d’Aamour</span>
+          </h2>
 
-            <p
-              className="w-full text-center text-base leading-[1.35] font-normal text-[#B9B9B9]"
-              style={{ fontFamily: "var(--font-manrope)" }}
-            >
-              It is a long established fact that a reader will be distracted by the readable content
-              of a page when looking at its layout. The point of using Lorem Ipsum is that it has a
-              more.
-            </p>
-          </div>
-
-          <Image
-            src="/images/about/about-right.png"
-            alt="d'Aamour fragrance in nature"
-            width={282}
-            height={400}
-            className="h-100 w-70.5 shrink-0 rotate-[15deg] rounded-3xl object-contain"
-          />
+          <p className="text-base leading-[1.35] text-[#B9B9B9]">
+            It is a long established fact that a reader will be distracted by the readable content
+            of a page when looking at its layout. The point of using Lorem Ipsum is that it has a
+            more.
+          </p>
         </div>
 
-        <div className="flex items-center justify-center gap-[88px]">
+        <div className="absolute top-[490px] left-1/2 flex -translate-x-1/2 items-center gap-[88px]">
           {features.map((feature) => (
-            <div key={feature.label} className="flex flex-col items-center gap-3">
+            <div key={feature.label} className="flex flex-col items-center gap-2">
               <Image src={feature.icon} alt="" width={80} height={80} />
-              <span className="text-lg">{feature.label}</span>
+              <span className="text-lg leading-[1.35] whitespace-nowrap">{feature.label}</span>
             </div>
           ))}
         </div>

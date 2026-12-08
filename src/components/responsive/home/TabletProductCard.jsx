@@ -6,9 +6,10 @@ export default function TabletProductCard({ product }) {
       <Image
         src={product.image}
         alt={product.name}
-        width={400}
-        height={527}
-        className="pointer-events-none absolute top-[2%] left-[32%] h-[102.33%] w-[104.17%] max-w-none object-contain"
+        width={516}
+        height={1030}
+        style={{ height: product.imageHeight }}
+        className="pointer-events-none absolute right-0 bottom-0 w-auto max-w-none"
       />
 
       {product.badge && (

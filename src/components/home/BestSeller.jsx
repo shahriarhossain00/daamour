@@ -1,68 +1,51 @@
 import Image from "next/image";
 
 const notes = [
-  { title: "Top", value: "Bergamot, Pink Pepper" },
-  { title: "Heart", value: "Neroli, Jasmine" },
-  { title: "Base", value: "Cedarwood, Musk" },
+  { title: "Top", value: "Bergamot, Pink Pepper", position: "top-[111px] left-[calc(50%+88px)]" },
+  { title: "Heart", value: "Neroli, Jasmine", position: "top-[225px] left-[calc(50%+34px)]" },
+  { title: "Base", value: "Cedarwood, Musk", position: "top-[339px] left-[calc(50%+88px)]" },
 ];
 
 export default function BestSeller() {
   return (
-    <section className="w-full overflow-hidden bg-[#FDF6F6] px-[120px] py-16">
-      <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-10">
-        <div className="flex max-w-[420px] flex-col items-start">
-          <div className="flex flex-col items-start gap-2">
-            <p className="text-base font-normal text-[#818181] uppercase">Signature Collection</p>
+    <section className="w-full overflow-hidden bg-[#FDF6F6]">
+      <div className="relative mx-auto h-[496px] max-w-[1440px]">
+        <div className="absolute top-[61px] left-[120px] flex w-[423px] flex-col items-start gap-12">
+          <div className="flex w-full flex-col gap-6">
+            <div className="flex w-[318px] flex-col gap-1">
+              <p className="text-base leading-[1.35] text-[#818181] uppercase">
+                Signature Collection
+              </p>
 
-            <h2 className="font-[family-name:var(--font-cormorant)] text-[56px] leading-none font-medium text-[#202020]">
-              Our best <span className="italic font-normal">Seller</span>
-            </h2>
+              <h2 className="font-(family-name:--font-cormorant) text-[56px] leading-none font-medium text-[#202020]">
+                Our best <span className="font-normal italic">Seller</span>
+              </h2>
+            </div>
+
+            <hr className="w-full border-[#202020]/10" />
+
+            <div className="flex w-[402px] flex-col gap-2">
+              <h3 className="font-(family-name:--font-cormorant) text-[40px] leading-none font-medium text-[#202020]">
+                Éloria
+              </h3>
+
+              <p className="text-base leading-[normal] text-[#737373]">
+                A graceful blend of neroli, bergamot, and cedarwood, created for an elegant scent
+                that lingers beautifully.
+              </p>
+
+              <p className="font-(family-name:--font-cormorant) text-[40px] leading-none font-medium text-[#202020]">
+                2,849.00
+              </p>
+            </div>
           </div>
 
-          {/* Divider */}
-          <hr className="my-6 w-full border-[#202020]/10" />
-
-          {/* Product Details */}
-          <div className="flex flex-col items-start gap-3">
-            <h3 className="font-[family-name:var(--font-cormorant)] text-[40px] leading-none font-medium text-[#202020]">
-              Éloria
-            </h3>
-
-            <p className="max-w-[402px] text-base leading-[1.4] font-normal text-[#818181]">
-              A graceful blend of neroli, bergamot, and cedarwood, created for an elegant scent that
-              lingers beautifully.
-            </p>
-
-            <p className="mt-2 font-[family-name:var(--font-cormorant)] text-[40px] leading-none font-medium text-[#202020]">
-              2,849.00
-            </p>
-          </div>
-
-          {/* Read More Button */}
           <button
             type="button"
-            className="relative mt-12 flex w-fit cursor-pointer items-center justify-center gap-3 overflow-hidden rounded-full bg-[#202020] px-8 py-4 text-base font-normal text-white shadow-[0_8px_20px_rgba(100,50,60,0.25)]"
+            className="flex cursor-pointer items-center justify-center gap-2 rounded-full bg-[linear-gradient(160deg,#484848_0%,#080808_75%)] px-8 py-4 text-base leading-[1.35] font-medium text-white shadow-[0_8px_10px_rgba(107,24,50,0.2)]"
           >
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute -top-9 -left-7.75 size-18 rounded-full bg-white/50 blur-[30px]"
-            />
-
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute -right-3 -bottom-13 size-18 rounded-full bg-black blur-[25px]"
-            />
-
-            <span className="relative z-10">Read More</span>
-
-            <svg
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              aria-hidden="true"
-              className="relative z-10"
-            >
+            Read More
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path
                 d="M5 12h14M13 6l6 6-6 6"
                 stroke="currentColor"
@@ -74,61 +57,46 @@ export default function BestSeller() {
           </button>
         </div>
 
-        {/* Fragrance Notes and Product Image */}
-        <div className="relative h-[400px] w-[620px] shrink-0">
-          {/* Fragrance Notes */}
-          <div className="absolute inset-y-0 left-0 flex w-[220px] flex-col justify-evenly">
-            {notes.map((note) => (
-              <div
-                key={note.title}
-                className={`flex flex-col gap-1 ${note.title === "Heart" ? "ml-0" : "ml-[54px]"}`}
-              >
-                <span className="text-base leading-normal font-medium text-[#202020]">
-                  {note.title}
-                </span>
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 400 400"
+          className="pointer-events-none absolute top-12 left-[calc(66.67%-24px)] size-100"
+        >
+          <circle
+            cx="200"
+            cy="200"
+            r="199.5"
+            fill="none"
+            stroke="#737373"
+            strokeWidth="1"
+            strokeDasharray="10 6"
+          />
+        </svg>
 
-                <span className="text-sm leading-normal font-normal whitespace-nowrap text-[#818181]">
-                  {note.value}
-                </span>
-              </div>
-            ))}
+        <Image
+          src="/images/best-seller.png"
+          alt="Éloria perfume bottle"
+          width={400}
+          height={400}
+          className="absolute top-12 left-[calc(66.67%+6px)] size-100 rounded-full object-cover"
+        />
+
+        {notes.map((note) => (
+          <div key={note.title} className={`absolute flex w-[146px] flex-col gap-1 ${note.position}`}>
+            <span className="text-base leading-[normal] font-medium text-[#202020]">
+              {note.title}
+            </span>
+            <span className="text-sm leading-[normal] whitespace-nowrap text-[#737373]">
+              {note.value}
+            </span>
           </div>
+        ))}
 
-          {/* Product Image */}
-          <div className="absolute top-0 right-0 size-100">
-            {/* Dashed Circle */}
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 400 400"
-              className="pointer-events-none absolute top-0 -left-8 size-100"
-            >
-              <circle
-                cx="200"
-                cy="200"
-                r="199.5"
-                fill="none"
-                stroke="#737373"
-                strokeWidth="1"
-                strokeDasharray="10 6"
-              />
-            </svg>
-
-            <Image
-              src="/images/best-seller.png"
-              alt="Éloria perfume bottle"
-              width={400}
-              height={400}
-              className="relative z-10 size-100 rounded-full object-cover"
-            />
-          </div>
+        <div className="absolute top-[427px] left-1/2 flex -translate-x-1/2 items-center gap-2.5">
+          <span className="size-2 rounded-full border border-[#CCCCCC]" />
+          <span className="h-2 w-8 rounded-full bg-[#202020]" />
+          <span className="size-2 rounded-full border border-[#CCCCCC]" />
         </div>
-      </div>
-
-      {/* Slider Indicators */}
-      <div className="mx-auto mt-6 flex max-w-[1200px] items-center justify-center gap-2">
-        <span className="size-2 rounded-full bg-[#D9CFCF]" />
-        <span className="h-2 w-6 rounded-full bg-[#202020]" />
-        <span className="size-2 rounded-full bg-[#D9CFCF]" />
       </div>
     </section>
   );
