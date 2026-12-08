@@ -30,6 +30,20 @@ export default function DesktopNavbar() {
         </Link>
 
         <Link
+          href="/fragrances"
+          className="flex items-center justify-center gap-2.5 rounded-[50px] px-4 py-2 text-base leading-[normal] font-normal text-[#CCCCCC]"
+        >
+          Fragrances
+        </Link>
+
+        <Link
+          href="/story"
+          className="flex items-center justify-center gap-2.5 rounded-[50px] px-4 py-2 text-base leading-[normal] font-normal text-[#CCCCCC]"
+        >
+          Story
+        </Link>
+
+        <Link
           href="/contact"
           className="flex items-center justify-center gap-2.5 rounded-[50px] px-4 py-2 text-base leading-[normal] font-normal text-[#CCCCCC]"
         >
