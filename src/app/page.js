@@ -6,6 +6,11 @@ import FragranceSection from "@/components/home/FragranceSection";
 import Footer from "@/components/layout/Footer";
 import ResponsiveHeroSection from "@/components/responsive/home/ResponsiveHeroSection";
 import MobileHeroSection from "@/components/responsive/home/MobileHeroSection";
+import TabletProducts from "@/components/responsive/home/TabletProducts";
+import TabletAbout from "@/components/responsive/home/TabletAbout";
+import TabletBestSeller from "@/components/responsive/home/TabletBestSeller";
+import TabletFragrance from "@/components/responsive/home/TabletFragrance";
+import TabletFooter from "@/components/responsive/layout/TabletFooter";
 
 export default function Home() {
   return (
@@ -22,11 +27,21 @@ export default function Home() {
         <MobileHeroSection />
       </div>
 
-      <RecommendedProducts />
-      <AboutSection />
-      <BestSeller />
-      <FragranceSection />
-      <Footer />
+      <div className="block md:hidden lg:block">
+        <RecommendedProducts />
+        <AboutSection />
+        <BestSeller />
+        <FragranceSection />
+        <Footer />
+      </div>
+
+      <div className="hidden md:block lg:hidden">
+        <TabletProducts />
+        <TabletAbout />
+        <TabletBestSeller />
+        <TabletFragrance />
+        <TabletFooter />
+      </div>
     </main>
   );
 }
