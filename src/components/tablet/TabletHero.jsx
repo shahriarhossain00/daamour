@@ -1,33 +1,31 @@
 import Image from "next/image";
-import ResponsiveNavbar from "@/components/responsive/layout/ResponsiveNavbar";
+import TabletNavbar from "@/components/tablet/TabletNavbar";
 
-export default function ResponsiveHeroSection() {
+export default function TabletHero() {
   return (
-    <section className="relative aspect-[768/519] w-full overflow-hidden bg-[#07080b]">
-      <div className="absolute top-0 left-[-14.04%] h-[115.222%] w-[136.298%]">
+    <section className="relative h-[519px] w-full overflow-hidden bg-white">
+      <div className="absolute top-0 left-[calc(50%-491.83px)] h-[598px] w-[1046.8px]">
         <Image
           src="/images/hero-background-original.png"
           alt="d'Aamour fragrance"
           fill
-          sizes="137vw"
+          sizes="1047px"
           className="object-cover"
         />
+
+        <Image
+          src="/logos/hero-wordmark.svg"
+          alt="d'Aamour"
+          width={1328}
+          height={231}
+          className="absolute top-[106px] left-[152px] h-auto w-[694.8px]"
+        />
+      </div>
+      <div className="absolute inset-x-6 top-8 z-10">
+        <TabletNavbar />
       </div>
 
-      <Image
-        src="/logos/hero-wordmark.svg"
-        alt="d'Aamour"
-        width={1328}
-        height={231}
-        loading="eager"
-        className="absolute top-[20.362%] left-[5.741%] h-auto w-[90.467%]"
-      />
-
-      <div className="absolute inset-x-[3.125%] top-[6.166%] z-10">
-        <ResponsiveNavbar />
-      </div>
-
-      <div className="absolute top-[51.445%] left-[5.599%] z-10 flex flex-col items-start gap-5">
+      <div className="absolute top-[267px] left-[43px] z-10 flex flex-col items-start gap-5">
         <p className="w-[277px] text-sm leading-[normal] font-normal text-white">
           The production process identifies and controls biological, chemical, and physical
           <br />
@@ -60,8 +58,7 @@ export default function ResponsiveHeroSection() {
           </button>
         </div>
       </div>
-
-      <div className="absolute top-[48.555%] right-[3.063%] z-10 h-[156px] w-[168.5px]">
+      <div className="absolute top-[252px] right-[23.5px] h-[156px] w-[168.5px]">
         <Image
           src="/images/hero-product-preview.png"
           alt="Perfume product preview"

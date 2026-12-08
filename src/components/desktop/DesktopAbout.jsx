@@ -7,7 +7,7 @@ const features = [
   { icon: "/icons/about/icon-made-for-you.svg", label: "Made for You" },
 ];
 
-export default function AboutSection() {
+export default function DesktopAbout() {
   return (
     <section className="w-full overflow-hidden bg-[#141521] text-white">
       <div className="relative mx-auto h-[650px] max-w-[1440px]">

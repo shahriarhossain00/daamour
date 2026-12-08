@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
-export default function Navbar() {
+export default function DesktopNavbar() {
   return (
     <nav className="flex h-10 w-full items-center justify-between">
       <Link href="/">

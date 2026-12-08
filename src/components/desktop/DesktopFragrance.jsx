@@ -35,7 +35,7 @@ const circles = [
 
 const chips = ["Bergamot", "Saffron", "Pink Pepper", "Sandalwood", "Musk"];
 
-export default function FragranceSection() {
+export default function DesktopFragrance() {
   return (
     <section className="relative aspect-[2880/1280] w-full overflow-hidden text-white">
       <Image

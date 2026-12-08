@@ -1,8 +1,8 @@
 import Link from "next/link";
-import ProductCard from "@/components/home/ProductCard";
+import DesktopProductCard from "@/components/desktop/DesktopProductCard";
 import { recommendedProducts } from "@/data/products";
 
-export default function RecommendedProducts() {
+export default function DesktopProducts() {
   return (
     <section className="w-full bg-[#FDF6F6] px-[8.333%] py-15">
       <div className="flex w-full flex-col gap-10">
@@ -32,7 +32,7 @@ export default function RecommendedProducts() {
 
         <div className="grid grid-cols-3 gap-6">
           {recommendedProducts.map((product) => (
-            <ProductCard key={product.id} product={product} />
+            <DesktopProductCard key={product.id} product={product} />
           ))}
         </div>
       </div>

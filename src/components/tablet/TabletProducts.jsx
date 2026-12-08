@@ -1,5 +1,5 @@
 import Link from "next/link";
-import TabletProductCard from "@/components/responsive/home/TabletProductCard";
+import TabletProductCard from "@/components/tablet/TabletProductCard";
 import { recommendedProducts } from "@/data/products";
 
 export default function TabletProducts() {

@@ -1,12 +1,12 @@
 import Image from "next/image";
-import Navbar from "@/components/layout/Navbar";
+import DesktopNavbar from "@/components/desktop/DesktopNavbar";
 
 const heroBackground = "url('/images/hero-background-original.png')";
 const capMask = "url('/logos/hero-cap-mask.svg')";
 const imageBox =
   "pointer-events-none absolute top-[-10.595%] left-1/2 aspect-[2000/1143] h-[136.071%] -translate-x-[47.7%]";
 
-export default function HeroSection() {
+export default function DesktopHero() {
   return (
     <section className="relative h-svh w-full overflow-hidden bg-[#07080b] text-white">
       <div
@@ -41,7 +41,7 @@ export default function HeroSection() {
       </div>
 
       <div className="absolute inset-x-0 top-0 z-10 px-[3.89%] pt-5">
-        <Navbar />
+        <DesktopNavbar />
       </div>
 
       <div className="absolute top-[53.69%] left-[3.89%] inline-flex flex-col items-start gap-5">

@@ -8,7 +8,7 @@ const socialIcons = [
   { name: "YouTube", icon: "/icons/footer/youtube.svg" },
 ];
 
-export default function Footer() {
+export default function DesktopFooter() {
   return (
     <footer className="relative aspect-[1440/398] w-full overflow-hidden bg-[#FDF6F6] text-[#202020]">
       {/* Navigation Links */}

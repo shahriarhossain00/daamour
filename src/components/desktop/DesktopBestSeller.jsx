@@ -6,7 +6,7 @@ const notes = [
   { title: "Base", value: "Cedarwood, Musk", position: "top-[339px] left-[calc(50%+88px)]" },
 ];
 
-export default function BestSeller() {
+export default function DesktopBestSeller() {
   return (
     <section className="w-full overflow-hidden bg-[#FDF6F6]">
       <div className="relative mx-auto h-[496px] max-w-[1440px]">

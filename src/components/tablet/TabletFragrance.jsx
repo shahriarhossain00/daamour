@@ -19,7 +19,7 @@ export default function TabletFragrance() {
     <section className="relative aspect-[768/600] w-full overflow-hidden text-white">
       <div className="absolute top-[-5.167%] left-[-56.901%] h-[149.167%] w-[206.901%]">
         <Image
-          src="/images/fragrance-bg-tablet.png"
+          src="/images/tablet/tablet-fragrance-bg.png"
           alt=""
           fill
           sizes="207vw"

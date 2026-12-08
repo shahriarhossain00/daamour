@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
-export default function ResponsiveNavbar() {
+export default function TabletNavbar() {
   return (
     <nav className="flex h-10 w-full items-center justify-between gap-5">
       <Link href="/" className="shrink-0">

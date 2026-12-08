@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-export default function ProductCard({ product }) {
+export default function DesktopProductCard({ product }) {
   return (
     <article className="relative aspect-[384/515] overflow-hidden rounded-2xl bg-white">
       <Image
