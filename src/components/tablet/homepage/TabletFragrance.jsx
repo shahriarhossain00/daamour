@@ -1,9 +1,9 @@
-import Image from "next/image";
+﻿import Image from "next/image";
 
 const circles = [
-  { label: "Woody", image: "/images/notes/note-woody.png", left: "37.37vw", top: "16.927vw" },
-  { label: "Oriental", image: "/images/notes/note-oriental.png", left: "29.557vw", top: "37.63vw" },
-  { label: "Amber", image: "/images/notes/note-amber.png", left: "37.37vw", top: "58.333vw" },
+  { label: "Woody", image: "/images/homepage/notes/note-woody.png", left: "37.37vw", top: "16.927vw" },
+  { label: "Oriental", image: "/images/homepage/notes/note-oriental.png", left: "29.557vw", top: "37.63vw" },
+  { label: "Amber", image: "/images/homepage/notes/note-amber.png", left: "37.37vw", top: "58.333vw" },
 ];
 
 const lines = [
@@ -19,7 +19,7 @@ export default function TabletFragrance() {
     <section className="relative aspect-[768/600] w-full overflow-hidden text-white">
       <div className="absolute top-[-5.167%] left-[-56.901%] h-[149.167%] w-[206.901%]">
         <Image
-          src="/images/tablet/tablet-fragrance-bg.png"
+          src="/images/homepage/tablet/tablet-fragrance-bg.png"
           alt=""
           fill
           sizes="207vw"

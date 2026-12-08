@@ -1,4 +1,4 @@
-import Image from "next/image";
+﻿import Image from "next/image";
 
 const features = [
   { icon: "/icons/about/icon-long-lasting.svg", label: "Long Lasting" },
@@ -12,7 +12,7 @@ export default function DesktopAbout() {
     <section className="w-full overflow-hidden bg-[#141521] text-white">
       <div className="relative mx-auto h-[650px] w-full max-w-[1440px]">
         <Image
-          src="/images/about/about-left.png"
+          src="/images/homepage/about/about-left.png"
           alt="d'Aamour fragrance in hand"
           width={376}
           height={459}
@@ -20,7 +20,7 @@ export default function DesktopAbout() {
         />
 
         <Image
-          src="/images/about/about-right.png"
+          src="/images/homepage/about/about-right.png"
           alt="d'Aamour fragrance in nature"
           width={376}
           height={459}

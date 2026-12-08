@@ -1,9 +1,9 @@
-import Image from "next/image";
+﻿import Image from "next/image";
 
 const circles = [
   {
     label: "Woody",
-    image: "/images/notes/note-woody.png",
+    image: "/images/homepage/notes/note-woody.png",
     top: "27.8%",
     left: "48.5%",
     lineTop: "83%",
@@ -13,7 +13,7 @@ const circles = [
   },
   {
     label: "Oriental",
-    image: "/images/notes/note-oriental.png",
+    image: "/images/homepage/notes/note-oriental.png",
     top: "52.6%",
     left: "44.2%",
     lineTop: "50%",
@@ -23,7 +23,7 @@ const circles = [
   },
   {
     label: "Amber",
-    image: "/images/notes/note-amber.png",
+    image: "/images/homepage/notes/note-amber.png",
     top: "77.4%",
     left: "48.5%",
     lineTop: "30%",
@@ -39,7 +39,7 @@ export default function DesktopFragrance() {
   return (
     <section className="relative aspect-[2880/1280] w-full overflow-hidden text-white">
       <Image
-        src="/images/fragrance-bg.png"
+        src="/images/homepage/fragrance/fragrance-bg.png"
         alt=""
         fill
         priority

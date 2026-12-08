@@ -1,4 +1,4 @@
-import Image from "next/image";
+﻿import Image from "next/image";
 
 const features = [
   { icon: "/icons/about/icon-long-lasting.svg", label: "Long Lasting" },
@@ -33,7 +33,7 @@ export default function MobileAbout() {
       </div>
 
       <Image
-        src="/images/about/about-left.png"
+        src="/images/homepage/about/about-left.png"
         alt="d'Aamour fragrance in hand"
         width={156}
         height={190}
@@ -41,7 +41,7 @@ export default function MobileAbout() {
       />
 
       <Image
-        src="/images/about/about-right.png"
+        src="/images/homepage/about/about-right.png"
         alt="d'Aamour fragrance in nature"
         width={156}
         height={190}

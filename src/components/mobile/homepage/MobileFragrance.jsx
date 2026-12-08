@@ -1,9 +1,9 @@
-import Image from "next/image";
+﻿import Image from "next/image";
 
 const circles = [
-  { label: "Woody", image: "/images/notes/note-woody.png", left: "16.031vw", top: "50.127vw" },
-  { label: "Oriental", image: "/images/notes/note-oriental.png", left: "7.125vw", top: "80.153vw" },
-  { label: "Amber", image: "/images/notes/note-amber.png", left: "19.593vw", top: "111.705vw" },
+  { label: "Woody", image: "/images/homepage/notes/note-woody.png", left: "16.031vw", top: "50.127vw" },
+  { label: "Oriental", image: "/images/homepage/notes/note-oriental.png", left: "7.125vw", top: "80.153vw" },
+  { label: "Amber", image: "/images/homepage/notes/note-amber.png", left: "19.593vw", top: "111.705vw" },
 ];
 
 const lines = [
@@ -19,7 +19,7 @@ export default function MobileFragrance() {
     <section className="relative aspect-[393/753] w-full overflow-hidden text-white">
       <div className="absolute top-[0.398%] left-[-157.761%] h-[114.874%] w-[391.094%]">
         <Image
-          src="/images/mobile/mobile-fragrance-bg.png"
+          src="/images/homepage/mobile/mobile-fragrance-bg.png"
           alt=""
           fill
           sizes="392vw"

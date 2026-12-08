@@ -1,4 +1,4 @@
-import Image from "next/image";
+﻿import Image from "next/image";
 
 const features = [
   { icon: "/icons/about/icon-long-lasting.svg", label: "Long Lasting" },
@@ -11,7 +11,7 @@ export default function TabletAbout() {
   return (
     <section className="relative h-[547px] w-full overflow-hidden bg-[#141521] text-white">
       <Image
-        src="/images/about/about-left.png"
+        src="/images/homepage/about/about-left.png"
         alt="d'Aamour fragrance in hand"
         width={240}
         height={293}
@@ -19,7 +19,7 @@ export default function TabletAbout() {
       />
 
       <Image
-        src="/images/about/about-right.png"
+        src="/images/homepage/about/about-right.png"
         alt="d'Aamour fragrance in nature"
         width={240}
         height={293}

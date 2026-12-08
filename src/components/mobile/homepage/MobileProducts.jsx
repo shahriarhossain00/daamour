@@ -1,5 +1,5 @@
-import Link from "next/link";
-import MobileProductCard from "@/components/mobile/MobileProductCard";
+﻿import Link from "next/link";
+import MobileProductCard from "@/components/mobile/homepage/MobileProductCard";
 import { recommendedProducts } from "@/data/products";
 
 const mobileProducts = [

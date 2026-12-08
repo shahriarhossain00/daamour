@@ -1,4 +1,4 @@
-import Image from "next/image";
+﻿import Image from "next/image";
 import Link from "next/link";
 
 const socialIcons = [
@@ -58,7 +58,7 @@ export default function TabletFooter() {
       />
 
       <Image
-        src="/images/footer/footer-perfume.png"
+        src="/images/homepage/footer/footer-perfume.png"
         alt="d'Aamour perfume bottle"
         width={274}
         height={213}

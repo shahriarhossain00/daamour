@@ -1,12 +1,12 @@
-import Image from "next/image";
-import MobileNavbar from "@/components/mobile/MobileNavbar";
+﻿import Image from "next/image";
+import MobileNavbar from "@/components/mobile/homepage/MobileNavbar";
 
 export default function MobileHero() {
   return (
     <section className="relative aspect-[393/628] w-full overflow-hidden bg-[#07080b] text-white">
       <div className="absolute top-[8.917%] left-[-80.153%] h-[91.242%] w-[255.216%]">
         <Image
-          src="/images/hero-background-original.png"
+          src="/images/homepage/hero/hero-background-original.png"
           alt="d'Aamour fragrance"
           fill
           sizes="256vw"
@@ -21,7 +21,7 @@ export default function MobileHero() {
       </div>
 
       <Image
-        src="/images/mobile/mobile-hero-wordmark.svg"
+        src="/images/homepage/mobile/mobile-hero-wordmark.svg"
         alt="d'Aamour"
         width={368}
         height={64}

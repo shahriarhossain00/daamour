@@ -1,4 +1,4 @@
-import Image from "next/image";
+﻿import Image from "next/image";
 
 const notes = [
   { title: "Top", value: "Bergamot, Pink Pepper", position: "top-[111px] left-[calc(50%+88px)]" },
@@ -74,7 +74,7 @@ export default function DesktopBestSeller() {
         </svg>
 
         <Image
-          src="/images/best-seller.png"
+          src="/images/homepage/best-seller/best-seller.png"
           alt="Éloria perfume bottle"
           width={400}
           height={400}

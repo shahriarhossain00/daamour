@@ -1,7 +1,7 @@
-import Image from "next/image";
-import DesktopNavbar from "@/components/desktop/DesktopNavbar";
+﻿import Image from "next/image";
+import DesktopNavbar from "@/components/desktop/homepage/DesktopNavbar";
 
-const heroBackground = "url('/images/hero-background-original.png')";
+const heroBackground = "url('/images/homepage/hero/hero-background-original.png')";
 const capMask = "url('/logos/hero-cap-mask.svg')";
 const imageBox =
   "pointer-events-none absolute top-[-10.595%] left-1/2 aspect-[2000/1143] h-[136.071%] -translate-x-[47.7%]";
@@ -82,7 +82,7 @@ export default function DesktopHero() {
 
       <div className="absolute top-[47.26%] right-[6.81%] h-62.5 w-67.5">
         <Image
-          src="/images/hero-product-preview.png"
+          src="/images/homepage/hero/hero-product-preview.png"
           alt="Perfume product preview"
           width={150}
           height={250}

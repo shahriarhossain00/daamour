@@ -1,12 +1,12 @@
-import Image from "next/image";
-import TabletNavbar from "@/components/tablet/TabletNavbar";
+﻿import Image from "next/image";
+import TabletNavbar from "@/components/tablet/homepage/TabletNavbar";
 
 export default function TabletHero() {
   return (
     <section className="relative h-[519px] w-full overflow-hidden bg-white">
       <div className="absolute top-0 left-[calc(50%-491.83px)] h-[598px] w-[1046.8px]">
         <Image
-          src="/images/hero-background-original.png"
+          src="/images/homepage/hero/hero-background-original.png"
           alt="d'Aamour fragrance"
           fill
           sizes="1047px"
@@ -60,7 +60,7 @@ export default function TabletHero() {
       </div>
       <div className="absolute top-[252px] right-[23.5px] h-[156px] w-[168.5px]">
         <Image
-          src="/images/hero-product-preview.png"
+          src="/images/homepage/hero/hero-product-preview.png"
           alt="Perfume product preview"
           width={94}
           height={156}

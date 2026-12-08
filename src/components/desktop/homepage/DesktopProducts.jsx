@@ -1,5 +1,5 @@
-import Link from "next/link";
-import DesktopProductCard from "@/components/desktop/DesktopProductCard";
+﻿import Link from "next/link";
+import DesktopProductCard from "@/components/desktop/homepage/DesktopProductCard";
 import { recommendedProducts } from "@/data/products";
 
 export default function DesktopProducts() {
