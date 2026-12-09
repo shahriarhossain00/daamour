@@ -206,3 +206,24 @@ Status: Completed
 - Product listing and filtering.
 - Desktop, tablet, and mobile layouts.
 - Homepage to Products page navigation.
+
+## Homepage Component Consolidation
+
+Date: 2026-12-09
+Status: Completed
+
+### Changes
+
+- Merged the separate desktop, tablet, and mobile homepage components into one responsive component per section.
+- Organized components by page: `components/homepage` for homepage sections and `components/layout` for the shared Navbar and Footer.
+- Added `variant` and `activeHref` props to the shared Navbar so the homepage and Products page use the same component.
+- Moved the hero wordmark and cap mask into `images/homepage/hero`.
+- Removed duplicate mobile and tablet image copies; tablet and mobile share `fragrance-bg-full.png`.
+- Verified that page heights at 393px, 768px, and 1440px match the previous layouts.
+- Passed ESLint and Prettier checks.
+
+### Folder Structure
+
+- `src/components/homepage` — HeroSection, RecommendedProducts, ProductCard, AboutSection, BestSeller, FragranceSection
+- `src/components/layout` — Navbar, Footer
+- `src/components/products` — Products page sections (next phase)

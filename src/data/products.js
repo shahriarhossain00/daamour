@@ -27,3 +27,23 @@
     badge: "New Arrival",
   },
 ];
+
+const [aurewood, eloria, roseVeil] = recommendedProducts;
+
+const listingOrder = [
+  [aurewood, "New Arrival"],
+  [eloria, null],
+  [roseVeil, "New Arrival"],
+  [eloria, null],
+  [roseVeil, "New Arrival"],
+  [aurewood, "New Arrival"],
+  [aurewood, null],
+  [eloria, "New Arrival"],
+  [roseVeil, null],
+];
+
+export const productListing = listingOrder.map(([product, badge], index) => ({
+  ...product,
+  id: `${product.id}-${index + 1}`,
+  badge,
+}));

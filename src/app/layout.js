@@ -1,6 +1,8 @@
 import { Manrope, Cormorant_Garamond } from "next/font/google";
 import "./globals.css";
+import "./animations.css";
 import ReduxProvider from "@/redux/ReduxProvider";
+import ScrollReveal from "@/components/animations/ScrollReveal";
 
 const manrope = Manrope({
   subsets: ["latin"],
@@ -24,6 +26,7 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <body className={`${manrope.variable} ${cormorant.variable} ${manrope.className}`}>
         <ReduxProvider>{children}</ReduxProvider>
+        <ScrollReveal />
       </body>
     </html>
   );

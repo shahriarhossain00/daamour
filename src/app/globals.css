@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+@theme {
+  --color-brand-800: #3b0a1e;
+}
+
 body {
   margin: 0;
   background-color: #000000;

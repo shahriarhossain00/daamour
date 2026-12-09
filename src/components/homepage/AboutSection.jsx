@@ -1,0 +1,85 @@
+import Image from "next/image";
+
+const features = [
+  { icon: "/icons/about/icon-long-lasting.svg", label: "Long Lasting" },
+  { icon: "/icons/about/icon-inspired.svg", label: "Inspired by Nature" },
+  { icon: "/icons/about/icon-refined.svg", label: "Refined Scent" },
+  { icon: "/icons/about/icon-made-for-you.svg", label: "Made for You" },
+];
+
+export default function AboutSection() {
+  return (
+    <section className="w-full overflow-hidden bg-[#141521] text-white">
+      <div className="relative mx-auto h-[683px] w-full max-w-[1440px] md:h-[547px] lg:h-[650px]">
+        <Image
+          data-reveal="left"
+          src="/images/homepage/about/about-left.png"
+          alt="d'Aamour fragrance in hand"
+          width={376}
+          height={459}
+          className="absolute top-[244px] left-[calc(50%-162.5px)] h-[190px] w-[155.49px] md:top-[48.32px] md:left-0 md:h-[292.68px] md:w-[239.52px] lg:left-[6.736%] lg:h-auto lg:w-[26.106%]"
+        />
+
+        <Image
+          data-reveal="right"
+          src="/images/homepage/about/about-right.png"
+          alt="d'Aamour fragrance in nature"
+          width={376}
+          height={459}
+          className="absolute top-[244px] left-[calc(50%+6.94px)] h-[190px] w-[155.49px] md:top-[48.32px] md:right-[7.5px] md:left-auto md:h-[292.68px] md:w-[239.52px] lg:right-[6.736%] lg:h-auto lg:w-[26.106%]"
+        />
+
+        <div
+          data-reveal="up"
+          style={{ "--reveal-delay": "150ms" }}
+          className="absolute top-8 left-1/2 flex w-[324px] -translate-x-1/2 flex-col items-center gap-6 text-center md:top-[105px] md:w-[386px] lg:top-[130px]"
+        >
+          <div className="flex w-full flex-col items-center gap-2 lg:gap-4">
+            <h2 className="font-(family-name:--font-cormorant) text-[32px] leading-none font-medium md:text-[40px] lg:text-[56px]">
+              <span className="font-normal italic lg:block">Know More About</span>{" "}
+              <span className="tracking-[-0.04em] lg:block lg:tracking-[-0.01em]">d’Aamour</span>
+            </h2>
+
+            <p className="w-[304px] text-sm leading-[1.35] text-[#B9B9B9] lg:w-full lg:text-base">
+              It is a long established fact that a reader will be distracted by the readable content
+              of a page when looking at its layout. The point of using Lorem Ipsum is that it has a
+              more.
+            </p>
+          </div>
+
+          <button
+            type="button"
+            className="hover-lift flex cursor-pointer items-center justify-center rounded-full border border-white/30 bg-white/10 px-5 py-2 text-base leading-[1.35] font-medium text-white md:px-6 md:py-3 lg:h-14 lg:w-[153px] lg:p-0"
+          >
+            Learn More
+          </button>
+        </div>
+
+        <div className="absolute top-[471px] left-1/2 h-[150px] w-0 border-l border-white/10 md:hidden" />
+        <div className="absolute top-[546px] left-1/2 w-[361px] -translate-x-1/2 border-t border-white/10 md:hidden" />
+
+        <div className="absolute top-[441px] left-1/2 grid w-[361px] -translate-x-1/2 grid-cols-2 gap-y-6 md:top-[389px] md:flex md:w-auto md:items-center md:gap-14 lg:top-[490px] lg:gap-[88px]">
+          {features.map((feature, index) => (
+            <div
+              key={feature.label}
+              data-reveal="up"
+              style={{ "--reveal-delay": `${index * 120}ms` }}
+              className="flex flex-col items-center gap-0.5 md:gap-2"
+            >
+              <Image
+                src={feature.icon}
+                alt=""
+                width={80}
+                height={80}
+                className="size-[72px] md:size-20"
+              />
+              <span className="text-sm leading-[1.35] whitespace-nowrap md:text-base lg:text-lg">
+                {feature.label}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

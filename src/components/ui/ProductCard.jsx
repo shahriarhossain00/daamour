@@ -1,0 +1,40 @@
+import Image from "next/image";
+
+export default function ProductCard({ product }) {
+  return (
+    <article className="relative aspect-[174.5/238.5] overflow-hidden rounded-[12.2px] bg-white md:rounded-2xl lg:aspect-[384/515]">
+      <Image
+        src={product.image}
+        alt={product.name}
+        width={516}
+        height={1030}
+        style={{ height: product.imageHeight }}
+        className="pointer-events-none absolute right-0 bottom-0 w-auto max-w-none"
+      />
+
+      {product.badge && (
+        <span className="absolute top-3 left-3 z-10 rounded-[4px] border-[0.5px] border-[#404040]/20 bg-[#F4F4F4] px-2 py-1 text-[5.5px] leading-[1.35] text-[#404040] md:top-[16.6px] md:left-4 md:rounded-[5px] md:border-[0.6px] md:px-[9.7px] md:py-[4.9px] md:text-[10px] lg:top-6 lg:left-6 lg:rounded-lg lg:border lg:px-4 lg:py-2 lg:text-xs">
+          {product.badge}
+        </span>
+      )}
+
+      <div className="absolute top-[44.4%] left-3 z-10 flex flex-col gap-[22px] md:top-[53.15%] md:left-4 md:gap-[29px] lg:top-auto lg:bottom-8 lg:left-6 lg:gap-12">
+        <div className="flex flex-col gap-[7.4px] whitespace-nowrap md:gap-[9.7px] lg:gap-4">
+          <h3 className="font-(family-name:--font-cormorant) text-base leading-none font-bold text-[#202020] md:text-xl lg:text-[32px]">
+            {product.name}
+          </h3>
+
+          <ul className="flex flex-col gap-[3.7px] text-[10px] leading-[1.35] text-[#818181] md:gap-[5px] lg:gap-2 lg:text-sm">
+            {product.notes.map((note) => (
+              <li key={note}>{note}</li>
+            ))}
+          </ul>
+        </div>
+
+        <p className="text-sm leading-none font-medium text-[#202020] md:text-base lg:text-2xl">
+          {product.price}
+        </p>
+      </div>
+    </article>
+  );
+}

@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# d'Aamour
 
-## Getting Started
+## Project Structure (`src/`)
 
-First, run the development server:
+### `app/`
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- `layout.js` — Root layout: loads the fonts (Manrope, Cormorant Garamond), global CSS, ReduxProvider and ScrollReveal.
+- `page.js` — Homepage: puts the homepage sections and the footer together.
+- `globals.css` — Tailwind import, brand color token (`brand-800`) and base styles.
+- `animations.css` — All animations: scroll reveal, hero zoom, floating notes, hover lift, drawer items, loading spin.
+- `products/page.js` — Products page: navbar, header, product grid, footer and filter panel.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### `components/animations/`
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+- `ScrollReveal.jsx` — Shows `data-reveal` elements with an animation when they come onto the screen.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### `components/homepage/`
 
-## Learn More
+- `HeroSection.jsx` — Hero section with the background, wordmark, bottle cap overlay and product preview.
+- `RecommendedProducts.jsx` — "Recommended" product cards with the "All Products" link.
+- `AboutSection.jsx` — About section with two images and the feature list.
+- `BestSeller.jsx` — Best seller section with the bottle circle and fragrance notes.
+- `FragranceSection.jsx` — Fragrance family section with floating notes (Woody, Oriental, Amber) and the Discover button.
 
-To learn more about Next.js, take a look at the following resources:
+### `components/layout/`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `Navbar.jsx` — Top navigation: desktop links and search; dark and light variants.
+- `MobileMenu.jsx` — Hamburger button and side menu for mobile and tablet.
+- `Footer.jsx` — Site footer: links, address, contact, social icons and back-to-top button.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### `components/products/`
 
-## Deploy on Vercel
+- `ProductsHeader.jsx` — Products page header: breadcrumb, title and Filter & Sort button.
+- `FilterSortButton.jsx` — Button that opens the filter panel.
+- `ProductGrid.jsx` — Grid of product cards and the loading icon.
+- `FilterPanel.jsx` — Filter & Sort side panel: sort, gender and fragrance family options.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### `components/ui/`
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `ProductCard.jsx` — One product card (image, badge, name, notes, price); used on the homepage and the products page.
+- `Drawer.jsx` — Reusable side panel that slides in from the right (used by FilterPanel and MobileMenu).
+- `CloseIcon.jsx` — ✕ icon used in the drawers.
+
+### `data/`
+
+- `products.js` — Temporary product data for the design (will be replaced by the API).
+
+### `redux/`
+
+- `store.js` — Creates the Redux store.
+- `ReduxProvider.jsx` — Gives the Redux store to the whole app.
+- `slices/productFilterSlice.js` — Filter panel state: open/close, sort, gender and fragrance family.
