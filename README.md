@@ -1,77 +1,111 @@
 # d'Aamour
 
-## Project Structure (`src/`)
+Perfume website built from the Figma design.
+
+**Stack:** Next.js (App Router), JavaScript, Redux Toolkit, Tailwind CSS v4
+
+```bash
+npm install
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000).
+
+## Pages done
+
+Every page has desktop, tablet and mobile layouts.
+
+| Page            | URL                                            | Page file                         | Components                        | Images                           |
+| --------------- | ---------------------------------------------- | --------------------------------- | --------------------------------- | -------------------------------- |
+| Home            | `/`                                            | `src/app/page.js`                 | `src/components/homepage/`        | `public/images/homepage/`        |
+| Products        | `/products`                                    | `src/app/products/page.js`        | `src/components/products/`        | `public/images/products/`        |
+| Product Details | `/products/[slug]` (e.g. `/products/aurewood`) | `src/app/products/[slug]/page.js` | `src/components/product-details/` | `public/images/product-details/` |
+| Fragrances      | `/fragrances`                                  | `src/app/fragrances/page.js`      | `src/components/fragrances/`      | `public/images/fragrances/`      |
+
+**Shared by all pages**
+
+- `src/components/layout/`: Navbar, MobileMenu, Footer
+- `src/components/ui/`: small reusable parts (ProductCard, buttons, Drawer)
+- `src/app/globals.css` and `src/app/animations.css`: loaded once in `src/app/layout.js`
+- `public/icons/` and `public/logos/`
+
+**Not done yet:** Story (`/story`), Contact (`/contact`), API integration.
+
+## How each page is built
+
+### Home (`/`)
+
+`src/app/page.js` uses `src/components/homepage/`:
+
+- `HeroSection.jsx`: hero with background, wordmark, bottle cap and product preview
+- `RecommendedProducts.jsx`: recommended product cards and "All Products" button
+- `AboutSection.jsx`: about images and feature list
+- `BestSeller.jsx`: best seller bottle and notes
+- `FragranceSection.jsx`: fragrance family with floating notes
+
+### Products (`/products`)
+
+`src/app/products/page.js` uses `src/components/products/`:
+
+- `ProductsHeader.jsx`: breadcrumb, title and Filter & Sort button
+- `FilterSortButton.jsx`: opens the filter panel
+- `ProductGrid.jsx`: grid of product cards
+- `FilterPanel.jsx`: Filter & Sort side panel (state in Redux)
+
+### Product Details (`/products/[slug]`)
+
+`src/app/products/[slug]/page.js` uses `src/components/product-details/`:
+
+- `ProductDetailsHero.jsx`: name, price, notes, info cards (desktop and mobile layouts)
+- `ProductSlider.jsx`: desktop image slider
+- `ProductGallery.jsx`: tablet and mobile image gallery
+- `NotesSection.jsx`: "Discover Every Layers"
+- `CharacterSection.jsx`: "Three sides of Noir Elixir"
+- `FragranceStorySection.jsx`: "Created to leave an impression"
+- `ExpressionSection.jsx`: "Discover another expression" (more products)
+
+Content comes from `src/data/productDetails.js`.
+
+### Fragrances (`/fragrances`)
+
+`src/app/fragrances/page.js` uses `src/components/fragrances/`:
+
+- `FragrancesHero.jsx`: hero with photo and floating scent chips
+- `ScentJourneySection.jsx`: "From first impression to lasting memory"
+- `CharacterCarousel.jsx`: "Find the character that speaks to you" (slider on desktop)
+- `MoodSection.jsx`: "Every scent begins with a feeling" (Light / Soft / Deep)
+- `FragranceNotesSection.jsx`: "Meet the notes behind the fragrance"
+- `MadeForYouSection.jsx`: "Not made for him. Not made for her."
+
+## Project structure (`src/`)
 
 ### `app/`
 
-- `layout.js` — Root layout: loads the fonts (Manrope, Cormorant Garamond, Inter), global CSS, ReduxProvider and ScrollReveal.
-- `page.js` — Homepage: puts the homepage sections and the footer together.
-- `globals.css` — Tailwind import, brand color token (`brand-800`) and base styles.
-- `animations.css` — All animations: scroll reveal, page-load hero animations, hero zoom, floating notes, slider fade, hover lift, drawer items, loading spin.
-- `products/page.js` — Products page: navbar, header, product grid, footer and filter panel.
-- `fragrances/page.js` — Fragrances page: hero, scent journey, character carousel, mood, notes, made for you and footer.
-- `products/[slug]/page.js` — Product details page: hero, notes, character, fragrance story, more products and footer.
+- `layout.js`: fonts, global CSS, ReduxProvider, ScrollReveal
+- `globals.css`: Tailwind import and brand color
+- `animations.css`: all animations (scroll reveal, page load, float, slider fade)
+- `page.js`, `products/page.js`, `products/[slug]/page.js`, `fragrances/page.js`: the pages
 
-### `components/animations/`
+### `components/`
 
-- `ScrollReveal.jsx` — Shows `data-reveal` elements with an animation when they come onto the screen.
-
-### `components/fragrances/`
-
-- `FragrancesHero.jsx` — Fragrances hero: photo background, title, Explore Collection button, floating scent chips.
-- `ScentJourneySection.jsx` — "From first impression to lasting memory": photo and the 3 stages of a fragrance.
-- `CharacterCarousel.jsx` — "Find the character that speaks to you": sliding character cards with arrows that turn off at the ends.
-- `MoodSection.jsx` — "Every scent begins with a feeling": two photos and a Light / Soft / Deep mood switch.
-- `FragranceNotesSection.jsx` — "Meet the notes behind the fragrance": bottle photo with 3 notes on each side and lines to the bottle.
-- `MadeForYouSection.jsx` — "Not made for him. Not made for her.": dark band with slanted lines and the Explore Collection button.
-
-### `components/homepage/`
-
-- `HeroSection.jsx` — Hero section with the background, wordmark, bottle cap overlay and product preview.
-- `RecommendedProducts.jsx` — "Recommended" product cards with the "All Products" link.
-- `AboutSection.jsx` — About section with two images and the feature list.
-- `BestSeller.jsx` — Best seller section with the bottle circle and fragrance notes.
-- `FragranceSection.jsx` — Fragrance family section with floating notes (Woody, Oriental, Amber) and the Discover button.
-
-### `components/layout/`
-
-- `Navbar.jsx` — Top navigation: desktop links and search; dark and light variants.
-- `MobileMenu.jsx` — Hamburger button and side menu for mobile and tablet.
-- `Footer.jsx` — Site footer: links, address, contact, social icons and back-to-top button.
-
-### `components/product-details/`
-
-- `ProductDetailsHero.jsx` — Product details hero: name, description, price, notes, info cards and image slider.
-- `ProductSlider.jsx` — Desktop image slider with thumbnails and previous/next arrows.
-- `ProductGallery.jsx` — Tablet and mobile gallery: big image with arrows and 4 clickable thumbnails.
-- `NotesSection.jsx` — "Discover Every Layers": top, heart and base notes with a timeline and a photo.
-- `CharacterSection.jsx` — "Three sides of Noir Elixir": three ingredient cards (Woody, Amber, Oriental).
-- `FragranceStorySection.jsx` — "Created to leave an impression": dark photo section with moods and stats.
-- `ExpressionSection.jsx` — "Discover another expression": three product cards linking to other products.
-
-### `components/products/`
-
-- `ProductsHeader.jsx` — Products page header: breadcrumb, title and Filter & Sort button.
-- `FilterSortButton.jsx` — Button that opens the filter panel.
-- `ProductGrid.jsx` — Grid of product cards and the loading icon.
-- `FilterPanel.jsx` — Filter & Sort side panel: sort, gender and fragrance family options.
-
-### `components/ui/`
-
-- `ProductCard.jsx` — One product card (image, badge, name, notes, price); used on the homepage and the products page.
-- `Drawer.jsx` — Reusable side panel that slides in from the right (used by FilterPanel and MobileMenu).
-- `CloseIcon.jsx` — ✕ icon used in the drawers.
-- `BackToTopButton.jsx` — Footer arrow button that scrolls the page smoothly to the top.
-- `ExploreCollectionButton.jsx` — White "Explore Collection" pill button (homepage and fragrances heroes).
-- `AllProductsLink.jsx` — Dark "All Products →" button (homepage and product details page).
+- `animations/ScrollReveal.jsx`: shows `data-reveal` elements when they scroll into view
+- `layout/`: `Navbar.jsx`, `MobileMenu.jsx`, `Footer.jsx`
+- `ui/`: `ProductCard.jsx`, `Drawer.jsx`, `CloseIcon.jsx`, `BackToTopButton.jsx`, `AllProductsLink.jsx`, `ExploreCollectionButton.jsx`
+- `homepage/`, `products/`, `product-details/`, `fragrances/`: one folder per page
 
 ### `data/`
 
-- `products.js` — Temporary product data for the design (will be replaced by the API).
-- `productDetails.js` — Temporary product details content: notes, character cards, fragrance story (will be replaced by the API).
+- `products.js`: product list (temporary, will come from the API)
+- `productDetails.js`: product details content (temporary, will come from the API)
 
 ### `redux/`
 
-- `store.js` — Creates the Redux store.
-- `ReduxProvider.jsx` — Gives the Redux store to the whole app.
-- `slices/productFilterSlice.js` — Filter panel state: open/close, sort, gender and fragrance family.
+- `store.js`: Redux store
+- `ReduxProvider.jsx`: gives the store to the app
+- `slices/productFilterSlice.js`: Filter & Sort panel state
+
+## Public files (`public/`)
+
+- `images/homepage/`, `images/products/`, `images/product-details/`, `images/fragrances/`: one folder per page
+- `icons/`: all icons
+- `logos/`: brand logos
