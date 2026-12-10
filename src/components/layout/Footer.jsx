@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import BackToTopButton from "@/components/ui/BackToTopButton";
 
 const footerLinks = [
   { label: "Home", href: "/", desktopOrder: "md:order-1" },
@@ -9,10 +10,10 @@ const footerLinks = [
 ];
 
 const socialIcons = [
-  { name: "Facebook", icon: "/icons/footer/facebook.svg" },
-  { name: "Instagram", icon: "/icons/footer/instagram.svg" },
-  { name: "TikTok", icon: "/icons/footer/tiktok.svg" },
-  { name: "YouTube", icon: "/icons/footer/youtube.svg" },
+  { name: "Facebook", icon: "/icons/facebook.svg" },
+  { name: "Instagram", icon: "/icons/instagram.svg" },
+  { name: "TikTok", icon: "/icons/tiktok.svg" },
+  { name: "YouTube", icon: "/icons/youtube.svg" },
 ];
 
 const headingClass =
@@ -100,22 +101,10 @@ export default function Footer() {
         Copyright © 2026, dAamour. All Rights Reserved.
       </p>
 
-      <button
-        type="button"
-        aria-label="Back to top"
-        className="hover-lift absolute top-[199px] left-[calc(75%-55px)] hidden size-12 cursor-pointer items-center justify-center rounded-full border border-[#141521] md:flex lg:top-[5vw] lg:left-[88.333vw] lg:size-[3.472vw]"
-      >
-        <Image
-          src="/icons/footer/arrow-up.svg"
-          alt=""
-          width={24}
-          height={24}
-          className="size-6 lg:size-[1.667vw]"
-        />
-      </button>
+      <BackToTopButton className="hover-lift absolute top-[199px] left-[calc(75%-55px)] hidden size-12 cursor-pointer items-center justify-center rounded-full border border-[#141521] md:flex lg:top-[5vw] lg:left-[88.333vw] lg:size-[3.472vw]" />
 
       <Image
-        src="/images/homepage/footer/footer-perfume.png"
+        src="/images/homepage/footer-perfume.png"
         alt="d'Aamour perfume bottle"
         data-reveal="up"
         style={{ "--reveal-delay": "200ms", "--reveal-distance": "120px" }}

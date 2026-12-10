@@ -6,12 +6,10 @@ import Link from "next/link";
 import Drawer from "@/components/ui/Drawer";
 import CloseIcon from "@/components/ui/CloseIcon";
 
-// Hamburger button + side menu for mobile and tablet (hidden on lg and up).
 export default function MobileMenu({ links, activeHref, isLight }) {
   const [isOpen, setIsOpen] = useState(false);
   const closeMenu = useCallback(() => setIsOpen(false), []);
 
-  // If the screen grows to desktop size while the menu is open, close it.
   useEffect(() => {
     const desktop = window.matchMedia("(min-width: 1024px)");
     const handleChange = (event) => {

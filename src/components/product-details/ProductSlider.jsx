@@ -4,9 +4,9 @@ import Image from "next/image";
 import { useState } from "react";
 
 const images = [
-  "/images/products/slider/perfume-01.png",
-  "/images/products/slider/perfume-02.png",
-  "/images/products/slider/perfume-03.png",
+  "/images/products/perfume-01.png",
+  "/images/products/perfume-02.png",
+  "/images/products/perfume-03.png",
 ];
 
 function SliderArrow({ direction, onClick }) {
@@ -63,11 +63,12 @@ export default function ProductSlider() {
 
       <div className="relative h-[610px] w-[544px] shrink-0">
         <Image
+          key={activeIndex}
           src={images[activeIndex]}
           alt="Selected perfume"
           width={518}
           height={620}
-          className="absolute top-[5px] left-1/2 h-[620px] w-[518px] -translate-x-1/2 object-contain"
+          className="animate-slide-fade absolute top-[5px] left-1/2 h-[620px] w-[518px] -translate-x-1/2 object-contain"
         />
 
         <SliderArrow direction="previous" onClick={() => changeSlide(-1)} />

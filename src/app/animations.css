@@ -1,41 +1,30 @@
-/*
- * d'Aamour animations
- *
- * Scroll reveal: add data-reveal="up" | "down" | "left" | "right" | "zoom"
- * to an element. ScrollReveal.jsx adds the "is-visible" class when the
- * element enters the screen. Set a delay with style={{ "--reveal-delay": "150ms" }}.
- *
- * These animations use the CSS "transform" property. Tailwind v4 uses the
- * separate "translate", "rotate" and "scale" properties, so both work together.
- */
-
 [data-reveal] {
   opacity: 0;
   transition:
-    opacity 0.8s ease,
-    transform 0.9s cubic-bezier(0.2, 0.65, 0.3, 1);
+    opacity 1.6s ease,
+    transform 1.8s cubic-bezier(0.2, 0.65, 0.3, 1);
   transition-delay: var(--reveal-delay, 0ms);
   will-change: opacity, transform;
 }
 
 [data-reveal="up"] {
-  transform: translateY(var(--reveal-distance, 40px));
+  transform: translateY(var(--reveal-distance, 60px));
 }
 
 [data-reveal="down"] {
-  transform: translateY(calc(var(--reveal-distance, 40px) * -1));
+  transform: translateY(calc(var(--reveal-distance, 60px) * -1));
 }
 
 [data-reveal="left"] {
-  transform: translateX(calc(var(--reveal-distance, 48px) * -1));
+  transform: translateX(calc(var(--reveal-distance, 72px) * -1));
 }
 
 [data-reveal="right"] {
-  transform: translateX(var(--reveal-distance, 48px));
+  transform: translateX(var(--reveal-distance, 72px));
 }
 
 [data-reveal="zoom"] {
-  transform: scale(0.9);
+  transform: scale(0.85);
 }
 
 [data-reveal].is-visible {
@@ -43,10 +32,9 @@
   transform: none;
 }
 
-/* Hero background: slow zoom-out when the page opens */
 @keyframes hero-zoom {
   from {
-    transform: scale(1.06);
+    transform: scale(1.12);
   }
   to {
     transform: scale(1);
@@ -54,10 +42,86 @@
 }
 
 .animate-hero-zoom {
-  animation: hero-zoom 1.8s cubic-bezier(0.2, 0.65, 0.3, 1) both;
+  animation: hero-zoom 3s cubic-bezier(0.2, 0.65, 0.3, 1) both;
 }
 
-/* Fragrance notes (Woody, Oriental, Amber): gentle float that never stops */
+@keyframes in-up {
+  from {
+    opacity: 0;
+    transform: translateY(60px);
+  }
+}
+
+@keyframes in-down {
+  from {
+    opacity: 0;
+    transform: translateY(-60px);
+  }
+}
+
+@keyframes in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-72px);
+  }
+}
+
+@keyframes in-right {
+  from {
+    opacity: 0;
+    transform: translateX(72px);
+  }
+}
+
+@keyframes in-zoom {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+}
+
+.animate-in-up,
+.animate-in-down,
+.animate-in-left,
+.animate-in-right,
+.animate-in-zoom {
+  animation-duration: 1.6s;
+  animation-timing-function: cubic-bezier(0.2, 0.65, 0.3, 1);
+  animation-fill-mode: both;
+  animation-delay: var(--anim-delay, 0ms);
+}
+
+.animate-in-up {
+  animation-name: in-up;
+}
+
+.animate-in-down {
+  animation-name: in-down;
+}
+
+.animate-in-left {
+  animation-name: in-left;
+}
+
+.animate-in-right {
+  animation-name: in-right;
+}
+
+.animate-in-zoom {
+  animation-name: in-zoom;
+}
+
+@keyframes slide-fade {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+
+.animate-slide-fade {
+  animation: slide-fade 0.8s cubic-bezier(0.2, 0.65, 0.3, 1) both;
+}
+
 @keyframes float {
   0%,
   100% {
@@ -73,7 +137,6 @@
   animation-delay: var(--float-delay, 0s);
 }
 
-/* Small lift on hover for buttons and icons */
 .hover-lift {
   transition: transform 0.3s ease;
 }
@@ -82,7 +145,6 @@
   transform: translateY(-3px);
 }
 
-/* Side menu items: slide in one by one when the drawer opens (Drawer.jsx sets data-open) */
 .drawer-item {
   opacity: 0;
   transform: translateX(24px);
@@ -97,7 +159,6 @@
   transform: none;
 }
 
-/* Loading icon under the product grid */
 .animate-spin-slow {
   animation: spin 2.5s linear infinite;
 }
@@ -108,7 +169,6 @@
   }
 }
 
-/* Respect users who turn off motion in their system settings */
 @media (prefers-reduced-motion: reduce) {
   [data-reveal] {
     opacity: 1;
@@ -118,7 +178,13 @@
 
   .animate-hero-zoom,
   .animate-float,
-  .animate-spin-slow {
+  .animate-spin-slow,
+  .animate-in-up,
+  .animate-in-down,
+  .animate-in-left,
+  .animate-in-right,
+  .animate-in-zoom,
+  .animate-slide-fade {
     animation: none;
   }
 

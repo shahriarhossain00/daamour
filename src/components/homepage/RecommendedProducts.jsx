@@ -1,29 +1,13 @@
-import Link from "next/link";
 import ProductCard from "@/components/ui/ProductCard";
+import AllProductsLink from "@/components/ui/AllProductsLink";
 import { recommendedProducts } from "@/data/products";
 
-function AllProductsLink({ className = "" }) {
-  return (
-    <Link
-      href="/products"
-      className={`hover-lift shrink-0 items-center justify-center gap-2 rounded-full bg-[linear-gradient(160deg,#484848_0%,#080808_75%)] px-6 py-2 text-base leading-[1.35] font-medium tracking-[-0.02em] text-white shadow-[0_8px_10px_rgba(107,24,50,0.2)] md:py-3 lg:px-8 lg:py-4 lg:tracking-normal ${className}`}
-    >
-      All Products
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <path
-          d="M5 12h14M13 6l6 6-6 6"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
-    </Link>
-  );
-}
-
 export default function RecommendedProducts() {
-  const mobileExtra = { ...recommendedProducts[0], id: `${recommendedProducts[0].id}-mobile` };
+  const mobileExtra = {
+    ...recommendedProducts[0],
+    id: `${recommendedProducts[0].id}-mobile`,
+    slug: recommendedProducts[0].id,
+  };
 
   return (
     <section className="w-full bg-[#FDF6F6] px-4 pt-6 pb-[59px] md:px-6 md:py-12 lg:px-[120px] lg:py-15">

@@ -45,5 +45,6 @@ const listingOrder = [
 export const productListing = listingOrder.map(([product, badge], index) => ({
   ...product,
   id: `${product.id}-${index + 1}`,
+  slug: product.id,
   badge,
 }));

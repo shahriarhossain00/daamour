@@ -1,0 +1,90 @@
+import Image from "next/image";
+import { noteLayers } from "@/data/productDetails";
+
+export default function NotesSection() {
+  return (
+    <section className="w-full bg-[#FDF6F6] px-4 py-10 text-[#202020] md:px-6 md:py-12 lg:px-[120px] lg:pt-[54px] lg:pb-[57px]">
+      <h2
+        data-reveal="down"
+        className="text-center font-(family-name:--font-cormorant) text-[32px] leading-none font-medium md:text-[40px] lg:text-[56px]"
+      >
+        Discover Every <span className="font-normal italic">Layers</span>
+      </h2>
+
+      <div className="mx-auto mt-6 flex w-full max-w-[1200px] flex-col gap-6 md:flex-row md:items-start lg:mt-8 lg:items-center lg:justify-between lg:gap-8">
+        <div className="relative w-full md:max-w-[392px] lg:max-w-[610px] lg:py-[54px]">
+          <span
+            aria-hidden="true"
+            className="absolute top-0 bottom-0 left-[180px] hidden w-px bg-[#202020]/10 lg:block"
+          />
+          <span
+            aria-hidden="true"
+            className="absolute top-0 left-[176.5px] hidden size-2 rounded-full bg-[#D9D9D9] lg:block"
+          />
+          <span
+            aria-hidden="true"
+            className="absolute bottom-0 left-[176.5px] hidden size-2 rounded-full bg-[#D9D9D9] lg:block"
+          />
+
+          <ol className="flex flex-col gap-4 lg:gap-10">
+            {noteLayers.map((note, index) => (
+              <li
+                key={note.id}
+                data-reveal="left"
+                style={{ "--reveal-delay": `${index * 150}ms` }}
+                className="flex flex-col gap-3 border-b border-[#202020]/10 pb-4 last:border-b-0 last:pb-0 lg:flex-row lg:items-center lg:gap-0 lg:border-b-0 lg:pb-0"
+              >
+                <div className="flex items-center gap-2 lg:w-[118px] lg:shrink-0">
+                  <Image
+                    src={note.icon}
+                    alt=""
+                    width={note.iconSize.width}
+                    height={note.iconSize.height}
+                    className="hidden h-6 w-auto shrink-0 object-contain lg:block"
+                  />
+                  <p className="flex flex-col gap-1 whitespace-nowrap lg:gap-0.5">
+                    <span className="text-base leading-none lg:text-sm lg:font-medium">
+                      {note.label}
+                    </span>
+                    <span className="font-(family-name:--font-cormorant) text-lg leading-none italic lg:text-2xl">
+                      {note.title}
+                    </span>
+                  </p>
+                </div>
+
+                <span
+                  aria-hidden="true"
+                  className="relative hidden w-[3px] shrink-0 self-stretch rounded-full bg-[#D9D9D9] lg:ml-[61px] lg:block"
+                />
+
+                <div className="flex flex-col gap-3 lg:ml-8 lg:w-[396px]">
+                  <p className="text-sm leading-[normal]">{note.description}</p>
+
+                  <ul className="flex flex-wrap gap-2" aria-label={`${note.label} ingredients`}>
+                    {note.ingredients.map((ingredient) => (
+                      <li
+                        key={ingredient}
+                        className="rounded-[50px] border border-black/15 bg-black/5 px-2 py-1 font-(family-name:--font-inter) text-sm leading-[normal] font-light text-black"
+                      >
+                        {ingredient}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <Image
+          src="/images/product-details/notes-bottle.png"
+          alt="Perfume bottle with orchid flowers"
+          width={435}
+          height={533}
+          data-reveal="right"
+          className="order-first aspect-[361/320] w-full shrink-0 rounded-xl object-cover md:order-none md:aspect-auto md:h-[433px] md:w-auto md:flex-1 lg:aspect-[435/533] lg:h-auto lg:w-[435px] lg:flex-none lg:rounded-lg"
+        />
+      </div>
+    </section>
+  );
+}

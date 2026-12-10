@@ -97,7 +97,7 @@ export default function BestSeller() {
           </svg>
 
           <Image
-            src="/images/homepage/best-seller/best-seller.png"
+            src="/images/homepage/best-seller.png"
             alt="Éloria perfume bottle"
             width={400}
             height={400}

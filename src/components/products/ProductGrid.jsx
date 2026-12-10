@@ -16,7 +16,6 @@ export default function ProductGrid() {
         ))}
       </div>
 
-      {/* Loading icon from Figma (fi_189768). Later: show it while the next page of products loads. */}
       <div className="mt-8 flex justify-center lg:mt-12" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" className="animate-spin-slow size-6 text-[#958487]">
           <circle

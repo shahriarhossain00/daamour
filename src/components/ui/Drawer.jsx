@@ -3,7 +3,6 @@
 import { useEffect, useRef, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 
-// Returns false on the server and true in the browser, without a hydration mismatch.
 const subscribe = () => () => {};
 const useIsClient = () =>
   useSyncExternalStore(
@@ -12,14 +11,6 @@ const useIsClient = () =>
     () => false,
   );
 
-/**
- * Side panel that slides in from the right.
- * Used by FilterPanel (products) and MobileMenu (navbar).
- *
- * - Renders into <body> with a portal, so a parent "transform" cannot break "position: fixed".
- * - Escape key and backdrop click call onClose.
- * - Locks page scroll while open, then gives focus back to the button that opened it.
- */
 export default function Drawer({ isOpen, onClose, labelledBy, id, className = "", children }) {
   const isClient = useIsClient();
   const panelRef = useRef(null);

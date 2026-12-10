@@ -3,19 +3,19 @@ import Image from "next/image";
 const circles = [
   {
     label: "Woody",
-    image: "/images/homepage/notes/note-woody.png",
+    image: "/images/homepage/note-woody.png",
     position:
       "top-[50.127vw] left-[16.031vw] md:top-[16.927vw] md:left-[37.37vw] lg:top-[8.681vw] lg:left-[45.278vw]",
   },
   {
     label: "Oriental",
-    image: "/images/homepage/notes/note-oriental.png",
+    image: "/images/homepage/note-oriental.png",
     position:
       "top-[80.153vw] left-[7.125vw] md:top-[37.63vw] md:left-[29.557vw] lg:top-[19.722vw] lg:left-[41.111vw]",
   },
   {
     label: "Amber",
-    image: "/images/homepage/notes/note-amber.png",
+    image: "/images/homepage/note-amber.png",
     position:
       "top-[111.705vw] left-[19.593vw] md:top-[58.333vw] md:left-[37.37vw] lg:top-[30.764vw] lg:left-[45.278vw]",
   },
@@ -52,7 +52,7 @@ export default function FragranceSection() {
     <section className="relative aspect-[393/753] w-full overflow-hidden text-white md:aspect-[768/600] lg:aspect-[1440/640]">
       <div className="absolute top-[0.398%] left-[-157.761%] h-[114.874%] w-[391.094%] md:top-[-5.167%] md:left-[-56.901%] md:h-[149.167%] md:w-[206.901%] lg:hidden">
         <Image
-          src="/images/homepage/fragrance/fragrance-bg-full.png"
+          src="/images/homepage/fragrance-bg-full.png"
           alt=""
           fill
           sizes="(min-width: 768px) 207vw, 392vw"
@@ -61,7 +61,7 @@ export default function FragranceSection() {
       </div>
 
       <Image
-        src="/images/homepage/fragrance/fragrance-bg.png"
+        src="/images/homepage/fragrance-bg.png"
         alt=""
         fill
         sizes="100vw"

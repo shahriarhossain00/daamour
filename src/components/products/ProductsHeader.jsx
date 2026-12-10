@@ -1,9 +1,6 @@
 import Link from "next/link";
 import FilterSortButton from "@/components/products/FilterSortButton";
 
-// Mobile:  [Breadcrumb / Title (2 lines)]  [Button at the bottom]
-// Tablet:  Breadcrumb, then [Title (1 line)] [Button]
-// Desktop: [Breadcrumb] [Title centered] [Button]  (the left div uses "lg:contents")
 export default function ProductsHeader() {
   return (
     <section className="w-full bg-white px-4 pt-6 pb-8 md:px-6 md:pb-6 lg:px-[120px] lg:py-[29.5px]">

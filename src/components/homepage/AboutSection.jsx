@@ -1,10 +1,10 @@
 import Image from "next/image";
 
 const features = [
-  { icon: "/icons/about/icon-long-lasting.svg", label: "Long Lasting" },
-  { icon: "/icons/about/icon-inspired.svg", label: "Inspired by Nature" },
-  { icon: "/icons/about/icon-refined.svg", label: "Refined Scent" },
-  { icon: "/icons/about/icon-made-for-you.svg", label: "Made for You" },
+  { icon: "/icons/icon-long-lasting.svg", label: "Long Lasting" },
+  { icon: "/icons/icon-inspired.svg", label: "Inspired by Nature" },
+  { icon: "/icons/icon-refined.svg", label: "Refined Scent" },
+  { icon: "/icons/icon-made-for-you.svg", label: "Made for You" },
 ];
 
 export default function AboutSection() {
@@ -13,7 +13,7 @@ export default function AboutSection() {
       <div className="relative mx-auto h-[683px] w-full max-w-[1440px] md:h-[547px] lg:h-[650px]">
         <Image
           data-reveal="left"
-          src="/images/homepage/about/about-left.png"
+          src="/images/homepage/about-left.png"
           alt="d'Aamour fragrance in hand"
           width={376}
           height={459}
@@ -22,7 +22,7 @@ export default function AboutSection() {
 
         <Image
           data-reveal="right"
-          src="/images/homepage/about/about-right.png"
+          src="/images/homepage/about-right.png"
           alt="d'Aamour fragrance in nature"
           width={376}
           height={459}
