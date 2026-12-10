@@ -1,0 +1,54 @@
+import Image from "next/image";
+import Navbar from "@/components/layout/Navbar";
+import ExploreCollectionButton from "@/components/ui/ExploreCollectionButton";
+
+export default function HeroSection() {
+  return (
+    <section className="relative flex h-[630px] w-full flex-col overflow-hidden bg-black text-white md:h-[520px] lg:h-svh lg:min-h-[640px]">
+      <Image
+        src="/images/story/HeroImage.png"
+        alt=""
+        fill
+        priority
+        sizes="100vw"
+        className="animate-hero-zoom object-cover object-center"
+      />
+
+      <span
+        aria-hidden="true"
+        className="absolute inset-0 bg-linear-to-b from-black/35 via-black/10 to-transparent lg:hidden"
+      />
+
+      <div className="animate-in-down absolute inset-x-0 top-0 z-20 px-4 pt-8 md:px-6 lg:bg-white/5 lg:px-[3.89%] lg:py-4 lg:backdrop-blur-[8px]">
+        <Navbar variant="dark" activeHref="/story" />
+      </div>
+
+      <div className="relative z-10 flex flex-1 items-start px-4 pt-24 md:px-6 lg:items-center lg:px-[3.89%] lg:pt-18">
+        <div className="flex flex-col items-start gap-6 lg:gap-14">
+          <div className="flex flex-col gap-3 lg:gap-6">
+            <h1
+              style={{ "--anim-delay": "300ms" }}
+              className="animate-in-left max-w-[361px] font-(family-name:--font-cormorant) text-[36px] leading-none font-medium md:max-w-[520px] md:text-5xl lg:max-w-[46.806vw] lg:text-[5.833vw]"
+            >
+              Born from emotion.
+              <br />
+              <span className="font-normal italic">Created for expression.</span>
+            </h1>
+
+            <p
+              style={{ "--anim-delay": "550ms" }}
+              className="animate-in-left max-w-[361px] text-xs leading-[normal] md:max-w-[420px] md:text-sm lg:max-w-[46.806vw] lg:text-base"
+            >
+              d’Aamour began with a simple belief: fragrance should feel personal. A scent can hold
+              a memory, reflect a mood, and become part of the way we express ourselves.
+            </p>
+          </div>
+
+          <div style={{ "--anim-delay": "800ms" }} className="animate-in-up">
+            <ExploreCollectionButton />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
