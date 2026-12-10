@@ -1,0 +1,66 @@
+import Image from "next/image";
+import Navbar from "@/components/layout/Navbar";
+import SocialLinks from "@/components/contact/SocialLinks";
+
+export default function ContactHero() {
+  return (
+    <section className="w-full bg-[#fdf6f6] text-[#202020]">
+      <div className="animate-in-down px-4 py-4 md:px-6 lg:px-[3.89%]">
+        <Navbar variant="light" activeHref="/contact" />
+      </div>
+
+      <div className="px-4 pb-6 md:px-6 md:pb-8 lg:px-[8.33vw] lg:pb-0 lg:pt-[1.67vw]">
+        <div className="relative flex min-h-[22rem] flex-col overflow-hidden rounded-2xl bg-[#202020] text-white md:h-[40vw] md:min-h-0 md:flex-row md:items-center lg:h-[20.83vw]">
+          <div className="pointer-events-none absolute bottom-0 left-[0.28vw] hidden h-[9.31vw] w-[15.83vw] md:block">
+            <Image
+              src="/images/contact/Hero-1.png"
+              alt=""
+              fill
+              sizes="16vw"
+              className="object-contain object-bottom"
+            />
+          </div>
+
+          <div className="relative z-10 flex flex-1 flex-col gap-3 p-4 md:w-[58%] md:flex-none md:justify-center md:p-8 lg:w-[44.93vw] lg:p-0 lg:pl-[3.33vw]">
+            <h1
+              style={{ "--anim-delay": "200ms" }}
+              className="animate-in-left font-['Cormorant_Garamond',serif] text-4xl leading-none md:text-[2.75rem] lg:text-[length:clamp(2.25rem,3.89vw,4.5rem)]"
+            >
+              <span className="font-medium">Get In </span>
+              <i className="font-normal">Touch</i>
+            </h1>
+
+            <p
+              style={{ "--anim-delay": "400ms" }}
+              className="animate-in-left font-['Manrope',sans-serif] text-xs md:text-sm lg:text-[length:clamp(0.875rem,1.11vw,1.25rem)]"
+            >
+              Have questions about our products, skincare routines, collaborations, or orders? Our
+              team is here to help you with everything you need. At skin’O, we believe every
+              skincare journey deserves support, care, and real communication.
+            </p>
+
+            <SocialLinks
+              variant="onDark"
+              style={{ "--anim-delay": "600ms" }}
+              className="animate-in-up mt-auto md:mt-1"
+            />
+          </div>
+
+          <div
+            style={{ "--anim-delay": "300ms" }}
+            className="animate-in-right absolute right-0 bottom-0 h-[55%] w-[70%] md:top-0 md:h-full md:w-[42%] lg:w-[34.44vw]"
+          >
+            <Image
+              src="/images/contact/Hero-2.png"
+              alt="Perfume bottle on a dark background"
+              fill
+              priority
+              sizes="(min-width: 1024px) 35vw, (min-width: 768px) 42vw, 70vw"
+              className="object-cover object-right-bottom md:object-center"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
