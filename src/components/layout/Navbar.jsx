@@ -15,6 +15,7 @@ export default function Navbar({ variant = "dark", activeHref = "/" }) {
 
   const linkColor = (isActive) => {
     if (isActive) return isLight ? "font-semibold text-[#202020]" : "font-semibold text-white";
+
     return isLight ? "font-normal text-[#595959]" : "font-normal text-[#CCCCCC]";
   };
 

@@ -15,18 +15,18 @@ const moods = [
   {
     id: "soft",
     label: "Soft",
-    tagline: "Gentle & Comforting",
+    tagline: "Fresh & Luminous",
     description:
-      "Delicate florals and creamy notes create a calm, tender character that stays close to the skin.",
-    notes: ["Rose", "Jasmine", "Vanilla"],
+      "Bright citrus and airy notes create a clean, effortless character with an uplifting presence.",
+    notes: ["Bergamot", "Mandarin", "Neroli"],
   },
   {
     id: "deep",
     label: "Deep",
-    tagline: "Rich & Sensual",
+    tagline: "Fresh & Luminous",
     description:
-      "Warm woods, amber and spice create a bold, enveloping character with a lasting presence.",
-    notes: ["Amber", "Cedarwood", "Musk"],
+      "Bright citrus and airy notes create a clean, effortless character with an uplifting presence.",
+    notes: ["Bergamot", "Mandarin", "Neroli"],
   },
 ];
 
