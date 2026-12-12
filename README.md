@@ -20,16 +20,18 @@ Every page has desktop, tablet and mobile layouts.
 | Home            | `/`                                            | `src/app/page.js`                 | `src/components/homepage/`        | `public/images/homepage/`        |
 | Products        | `/products`                                    | `src/app/products/page.js`        | `src/components/products/`        | `public/images/products/`        |
 | Product Details | `/products/[slug]` (e.g. `/products/aurewood`) | `src/app/products/[slug]/page.js` | `src/components/product-details/` | `public/images/product-details/` |
+| Story           | `/story`                                       | `src/app/story/page.js`           | `src/components/story/`           | `public/images/story/`           |
+| Contact         | `/contact`                                     | `src/app/contact/page.js`         | `src/components/contact/`         | `public/images/contact/`         |
 | Fragrances      | `/fragrances`                                  | `src/app/fragrances/page.js`      | `src/components/fragrances/`      | `public/images/fragrances/`      |
 
 **Shared by all pages**
 
 - `src/components/layout/`: Navbar, MobileMenu, Footer
-- `src/components/ui/`: small reusable parts (ProductCard, buttons, Drawer)
+- `src/components/ui/`: small reusable parts (ProductCard, buttons, Drawer, Search popup)
 - `src/app/globals.css` and `src/app/animations.css`: loaded once in `src/app/layout.js`
 - `public/icons/` and `public/logos/`
 
-**Not done yet:** Story (`/story`), Contact (`/contact`), API integration.
+**Not done yet:** API integration (contact form submit, search).
 
 ## How each page is built
 
@@ -77,6 +79,31 @@ Content comes from `src/data/productDetails.js`.
 - `FragranceNotesSection.jsx`: "Meet the notes behind the fragrance"
 - `MadeForYouSection.jsx`: "Not made for him. Not made for her."
 
+### Story (`/story`)
+
+`src/app/story/page.js` uses `src/components/story/`:
+
+- `HeroSection.jsx`: "Born from emotion. Created for expression."
+- `FeelingSection.jsx`: "It started with a feeling" with quote and stat pills
+- `FWD.jsx`: "Fragrance without boundaries" (Personal, Expressive, Unrestricted)
+- `IdeaToExpressionSection.jsx`: "From an idea to an expression" (4 steps and images)
+- `MoodMemorySection.jsx`: "A world shaped by mood and memory" (Light, Emotion, Presence)
+
+### Contact (`/contact`)
+
+`src/app/contact/page.js` uses `src/components/contact/`:
+
+- `ContactHero.jsx`: "Get In Touch" dark card with socials
+- `ContactFormSection.jsx` + `ContactForm.jsx`: "Let's Talk!" form and photo
+- `ContactInfoBar.jsx`: address, email and socials
+- `ContactLocation.jsx`: map with place card, View On Map and Directions
+- `SocialLinks.jsx`: social icon buttons
+
+### Search
+
+- `src/components/ui/SearchButton.jsx`: Search button in the navbar and mobile menu
+- `src/components/ui/SearchModal.jsx`: search box that opens under the Search button (design only, search will be connected to the API later)
+
 ## Project structure (`src/`)
 
 ### `app/`
@@ -84,14 +111,14 @@ Content comes from `src/data/productDetails.js`.
 - `layout.js`: fonts, global CSS, ReduxProvider, ScrollReveal
 - `globals.css`: Tailwind import and brand color
 - `animations.css`: all animations (scroll reveal, page load, float, slider fade)
-- `page.js`, `products/page.js`, `products/[slug]/page.js`, `fragrances/page.js`: the pages
+- `page.js`, `products/page.js`, `products/[slug]/page.js`, `fragrances/page.js`, `story/page.js`, `contact/page.js`: the pages
 
 ### `components/`
 
 - `animations/ScrollReveal.jsx`: shows `data-reveal` elements when they scroll into view
 - `layout/`: `Navbar.jsx`, `MobileMenu.jsx`, `Footer.jsx`
-- `ui/`: `ProductCard.jsx`, `Drawer.jsx`, `CloseIcon.jsx`, `BackToTopButton.jsx`, `AllProductsLink.jsx`, `ExploreCollectionButton.jsx`
-- `homepage/`, `products/`, `product-details/`, `fragrances/`: one folder per page
+- `ui/`: `ProductCard.jsx`, `Drawer.jsx`, `CloseIcon.jsx`, `BackToTopButton.jsx`, `AllProductsLink.jsx`, `ExploreCollectionButton.jsx`, `SearchButton.jsx`, `SearchModal.jsx`
+- `homepage/`, `products/`, `product-details/`, `fragrances/`, `story/`, `contact/`: one folder per page
 
 ### `data/`
 
@@ -106,6 +133,6 @@ Content comes from `src/data/productDetails.js`.
 
 ## Public files (`public/`)
 
-- `images/homepage/`, `images/products/`, `images/product-details/`, `images/fragrances/`: one folder per page
+- `images/homepage/`, `images/products/`, `images/product-details/`, `images/fragrances/`, `images/story/`, `images/contact/`: one folder per page
 - `icons/`: all icons
 - `logos/`: brand logos

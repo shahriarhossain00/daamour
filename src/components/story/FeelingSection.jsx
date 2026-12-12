@@ -20,12 +20,12 @@ function StatPill({ className = "", reverse = false, delay = "0ms" }) {
 
 export default function FeelingSection() {
   return (
-    <section className="relative flex w-full flex-col overflow-hidden bg-[#fdf6f6] text-[#202020] lg:min-h-[32.5vw] lg:flex-row lg:items-center">
+    <section className="relative flex w-full flex-col overflow-hidden bg-[#fdf6f6] text-[#202020] md:flex-row md:items-center lg:min-h-[32.5vw]">
       {/* Text side */}
-      <div className="relative z-10 w-full px-6 py-12 md:px-12 lg:max-w-[49.5vw] lg:py-[3vw] lg:pr-0 lg:pl-[8.33vw]">
+      <div className="relative z-10 w-full px-4 pt-10 pb-6 md:w-[55%] md:shrink-0 md:px-6 md:py-12 md:pr-4 lg:w-full lg:max-w-[49.5vw] lg:py-[3vw] lg:pr-0 lg:pl-[8.33vw]">
         <h2
           data-reveal="up"
-          className="mb-4 font-['Cormorant_Garamond',serif] text-[length:clamp(2.25rem,3.89vw,4.5rem)] font-medium leading-none lg:whitespace-nowrap"
+          className="mb-4 font-['Cormorant_Garamond',serif] text-[32px] font-medium leading-none md:text-[length:clamp(2rem,3.89vw,4.5rem)] lg:whitespace-nowrap"
         >
           It started with <i className="font-normal">a feeling.</i>
         </h2>
@@ -33,7 +33,7 @@ export default function FeelingSection() {
         <div
           data-reveal="up"
           style={{ "--reveal-delay": "150ms" }}
-          className="flex flex-col gap-[1.366em] font-['Manrope',sans-serif] text-[length:clamp(0.9rem,1.11vw,1.25rem)]"
+          className="flex flex-col gap-[1.366em] font-['Manrope',sans-serif] text-xs md:text-sm lg:text-[length:clamp(0.9rem,1.11vw,1.25rem)]"
         >
           <p>
             d’Aamour was imagined as a fragrance house where scent is experienced beyond labels.
@@ -49,7 +49,7 @@ export default function FeelingSection() {
         <blockquote
           data-reveal="up"
           style={{ "--reveal-delay": "300ms" }}
-          className="mt-[clamp(2rem,4vw,4rem)] rounded-lg bg-white px-6 py-3 text-center font-['Cormorant_Garamond',serif] text-[length:clamp(1.1rem,1.67vw,1.875rem)] font-light italic leading-[105%]"
+          className="mt-6 rounded-lg bg-white px-4 py-3 text-left md:text-center lg:mt-[clamp(2rem,4vw,4rem)] lg:px-6 font-['Cormorant_Garamond',serif] text-[length:clamp(1.1rem,1.67vw,1.875rem)] font-light italic leading-[105%]"
         >
           “A fragrance becomes personal the moment it becomes yours.”
         </blockquote>
@@ -59,7 +59,7 @@ export default function FeelingSection() {
       <div
         data-reveal="right"
         style={{ "--reveal-delay": "200ms" }}
-        className="relative h-[85vw] w-full sm:h-[70vw] lg:absolute lg:right-0 lg:top-0 lg:h-full lg:w-[38.3vw]"
+        className="relative aspect-[1104/936] w-full md:w-[45%] lg:absolute lg:right-0 lg:top-0 lg:aspect-auto lg:h-full lg:w-[38.3vw]"
       >
         <Image
           src="/images/story/feeling.png"
@@ -69,7 +69,11 @@ export default function FeelingSection() {
           className="object-cover object-right-bottom"
         />
         <StatPill className="right-[12%] top-[27%]" delay="700ms" />
-        <StatPill reverse className="left-[4%] top-[47%] lg:-left-[18%]" delay="900ms" />
+        <StatPill
+          reverse
+          className="left-[4%] top-[47%] md:-left-[6%] lg:-left-[18%]"
+          delay="900ms"
+        />
       </div>
     </section>
   );

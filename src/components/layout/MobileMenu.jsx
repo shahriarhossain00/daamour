@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Drawer from "@/components/ui/Drawer";
 import CloseIcon from "@/components/ui/CloseIcon";
+import SearchButton from "@/components/ui/SearchButton";
 
 export default function MobileMenu({ links, activeHref, isLight }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -108,19 +109,11 @@ export default function MobileMenu({ links, activeHref, isLight }) {
           className="drawer-item border-t border-[#D0D5DD] px-6 py-6"
           style={{ "--item-delay": `${120 + links.length * 60}ms` }}
         >
-          <button
-            type="button"
+          <SearchButton
             className="flex w-full cursor-pointer items-center justify-center gap-3 rounded-lg border border-[#958487] bg-[#F4F4F4] px-4 py-3 text-base leading-[normal] text-[#595959]"
-          >
-            <Image
-              src="/icons/search-icon.png"
-              alt=""
-              width={20}
-              height={20}
-              className="size-5 opacity-65 brightness-0"
-            />
-            Search
-          </button>
+            iconClassName="opacity-65 brightness-0"
+            boxClassName="inset-x-0 bottom-full mb-2"
+          />
         </div>
       </Drawer>
     </>

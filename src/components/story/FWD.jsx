@@ -26,10 +26,10 @@ const cards = [
 
 export default function FWD() {
   return (
-    <section className="w-full overflow-hidden bg-[#fdf6f6] px-6 py-12 text-[#202020] md:px-12 lg:px-[8.33vw] lg:pt-[3.89vw] lg:pb-[4vw]">
+    <section className="w-full overflow-hidden bg-[#fdf6f6] px-4 py-10 text-[#202020] md:px-6 md:py-12 lg:px-[8.33vw] lg:pt-[3.89vw] lg:pb-[4vw]">
       <h2
         data-reveal="up"
-        className="mb-8 text-center font-['Cormorant_Garamond',serif] text-[length:clamp(2.25rem,3.89vw,4.5rem)] leading-none lg:mb-[2.22vw]"
+        className="mb-6 text-center font-['Cormorant_Garamond',serif] text-[32px] leading-none md:mb-8 md:text-[40px] lg:mb-[2.22vw] lg:text-[length:clamp(2.25rem,3.89vw,4.5rem)]"
       >
         <span className="font-medium">
           Fragrance without
@@ -38,13 +38,13 @@ export default function FWD() {
         <i className="font-normal">boundaries.</i>
       </h2>
 
-      <div className="grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-6 lg:gap-[1.67vw]">
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-3 md:gap-4 lg:gap-[1.67vw]">
         {cards.map((card, index) => (
           <article
             key={card.title}
             data-reveal="up"
             style={{ "--reveal-delay": `${150 + index * 150}ms` }}
-            className="group flex flex-col gap-4"
+            className="group flex flex-col gap-3 md:gap-4"
           >
             {/* Image box */}
             <div className="relative aspect-square w-full overflow-hidden rounded-2xl bg-white shadow-[0_0_0_rgba(32,32,32,0)] transition-shadow duration-500 group-hover:shadow-[0_24px_48px_-16px_rgba(32,32,32,0.28)] motion-reduce:transition-none">
@@ -75,10 +75,10 @@ export default function FWD() {
 
             {/* Text */}
             <div className="flex flex-col gap-2 transition-transform duration-500 ease-out group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0">
-              <h3 className="font-['Cormorant_Garamond',serif] text-[length:clamp(1.25rem,1.67vw,2rem)] leading-[105%]">
+              <h3 className="font-['Cormorant_Garamond',serif] text-xl leading-[105%] lg:text-[length:clamp(1.25rem,1.67vw,2rem)]">
                 {card.title}
               </h3>
-              <p className="max-w-[80%] font-['Manrope',sans-serif] text-[length:clamp(0.8rem,0.97vw,1rem)]">
+              <p className="font-['Manrope',sans-serif] text-xs md:text-[length:clamp(0.75rem,0.97vw,1rem)] lg:max-w-[80%]">
                 {card.description}
               </p>
             </div>

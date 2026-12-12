@@ -16,19 +16,19 @@ export default function HeroSection() {
 
       <span
         aria-hidden="true"
-        className="absolute inset-0 bg-linear-to-b from-black/35 via-black/10 to-transparent lg:hidden"
+        className="absolute inset-0 bg-linear-to-b from-black/30 via-black/10 to-black/50 md:to-transparent lg:hidden"
       />
 
       <div className="animate-in-down absolute inset-x-0 top-0 z-20 px-4 pt-8 md:px-6 lg:bg-white/5 lg:px-[3.89%] lg:py-4 lg:backdrop-blur-[8px]">
         <Navbar variant="dark" activeHref="/story" />
       </div>
 
-      <div className="relative z-10 flex flex-1 items-start px-4 pt-24 md:px-6 lg:items-center lg:px-[3.89%] lg:pt-18">
+      <div className="relative z-10 flex flex-1 items-end px-4 pb-10 md:items-start md:px-6 md:pt-28 md:pb-0 lg:items-center lg:px-[3.89%] lg:pt-18">
         <div className="flex flex-col items-start gap-6 lg:gap-14">
           <div className="flex flex-col gap-3 lg:gap-6">
             <h1
               style={{ "--anim-delay": "300ms" }}
-              className="animate-in-left max-w-[361px] font-(family-name:--font-cormorant) text-[36px] leading-none font-medium md:max-w-[520px] md:text-5xl lg:max-w-[46.806vw] lg:text-[5.833vw]"
+              className="animate-in-left max-w-[361px] font-(family-name:--font-cormorant) text-[32px] leading-none font-medium md:max-w-[520px] md:text-[40px] lg:max-w-[46.806vw] lg:text-[5.833vw]"
             >
               Born from emotion.
               <br />
