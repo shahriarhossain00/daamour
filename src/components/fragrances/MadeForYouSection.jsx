@@ -2,8 +2,8 @@ import ExploreCollectionButton from "@/components/ui/ExploreCollectionButton";
 
 export default function MadeForYouSection() {
   return (
-    <section className="w-full bg-[#0B0D12] px-4 py-12 text-white md:px-6 md:py-12 lg:px-[120px] lg:py-[54px]">
-      <div className="relative mx-auto grid w-full max-w-[1200px] gap-6 md:grid-cols-2 md:items-center md:gap-6 lg:min-h-[214px] lg:grid-cols-[1fr_569px] lg:items-center lg:gap-0">
+    <section className="section-x w-full bg-[#0B0D12] py-12 text-white md:py-12 lg:py-[54px]">
+      <div className="relative grid w-full gap-6 md:grid-cols-2 md:items-center md:gap-6 lg:min-h-[214px] lg:grid-cols-[1fr_569px] lg:items-center lg:gap-0">
         <svg
           aria-hidden="true"
           viewBox="0 0 1200 214"

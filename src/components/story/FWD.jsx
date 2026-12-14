@@ -26,7 +26,7 @@ const cards = [
 
 export default function FWD() {
   return (
-    <section className="w-full overflow-hidden bg-[#fdf6f6] px-4 py-10 text-[#202020] md:px-6 md:py-12 lg:px-[8.33vw] lg:pt-[3.89vw] lg:pb-[4vw]">
+    <section className="section-x w-full overflow-hidden bg-[#fdf6f6] py-10 text-[#202020] md:py-12 lg:pt-[3.89vw] lg:pb-[4vw]">
       <h2
         data-reveal="up"
         className="mb-6 text-center font-['Cormorant_Garamond',serif] text-[32px] leading-none md:mb-8 md:text-[40px] lg:mb-[2.22vw] lg:text-[length:clamp(2.25rem,3.89vw,4.5rem)]"

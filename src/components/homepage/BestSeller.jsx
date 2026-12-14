@@ -5,29 +5,29 @@ const notes = [
     title: "Top",
     value: "Bergamot, Pink Pepper",
     mobileWidth: "w-[67px]",
-    position: "md:top-0 md:left-[21px] lg:top-[111px] lg:left-[calc(50%+88px)]",
+    position: "md:top-0 md:left-[21px] lg:top-[111px] lg:left-[54px]",
   },
   {
     title: "Heart",
     value: "Neroli, Jasmine",
     mobileWidth: "w-[50px]",
-    position: "md:top-[114px] md:left-0 lg:top-[225px] lg:left-[calc(50%+34px)]",
+    position: "md:top-[114px] md:left-0 lg:top-[225px] lg:left-0",
   },
   {
     title: "Base",
     value: "Cedarwood, Musk",
     mobileWidth: "w-[63px]",
-    position: "md:top-[228px] md:left-[34px] lg:top-[339px] lg:left-[calc(50%+88px)]",
+    position: "md:top-[228px] md:left-[34px] lg:top-[339px] lg:left-[54px]",
   },
 ];
 
 export default function BestSeller() {
   return (
     <section className="w-full overflow-hidden bg-[#FDF6F6]">
-      <div className="relative mx-auto h-[702px] w-full max-w-[1440px] md:h-[447px] lg:h-[496px]">
+      <div className="relative mx-auto h-[702px] w-full max-w-[1440px] md:h-[447px] lg:h-[496px] lg:max-w-none">
         <div
           data-reveal="left"
-          className="absolute top-8 left-1/2 flex w-[361px] -translate-x-1/2 flex-col items-start gap-4 md:top-[calc(50%-16px)] md:left-6 md:w-[226px] md:translate-x-0 md:-translate-y-1/2 md:gap-8 lg:top-[61px] lg:left-[120px] lg:w-[423px] lg:translate-y-0 lg:gap-12"
+          className="absolute top-8 left-1/2 flex w-[361px] -translate-x-1/2 flex-col items-start gap-4 md:top-[calc(50%-16px)] md:left-6 md:w-[226px] md:translate-x-0 md:-translate-y-1/2 md:gap-8 lg:top-[61px] lg:left-[8.333vw] lg:w-[423px] lg:translate-y-0 lg:gap-12"
         >
           <div className="flex w-full flex-col gap-3 md:gap-6">
             <div className="flex w-[318px] flex-col gap-1">
@@ -78,12 +78,12 @@ export default function BestSeller() {
         <div
           data-reveal="zoom"
           style={{ "--reveal-delay": "200ms" }}
-          className="absolute top-[308px] left-[calc(50%-143.5px)] h-[266px] w-[286px] md:top-[72px] md:right-[23px] md:left-auto md:h-[270px] md:w-[391px] lg:inset-0 lg:h-auto lg:w-auto"
+          className="absolute top-[308px] left-[calc(50%-143.5px)] h-[266px] w-[286px] md:top-[72px] md:right-[23px] md:left-auto md:h-[270px] md:w-[391px] lg:top-0 lg:right-[5.139vw] lg:bottom-0 lg:left-auto lg:h-auto lg:w-[612px]"
         >
           <svg
             aria-hidden="true"
             viewBox="0 0 400 400"
-            className="pointer-events-none absolute top-0 left-0 size-[266px] md:top-1 md:left-[105px] lg:top-12 lg:left-[calc(66.67%-24px)] lg:size-100"
+            className="pointer-events-none absolute top-0 left-0 size-[266px] md:top-1 md:left-[105px] lg:top-12 lg:left-[182px] lg:size-100"
           >
             <circle
               cx="200"
@@ -101,7 +101,7 @@ export default function BestSeller() {
             alt="Éloria perfume bottle"
             width={400}
             height={400}
-            className="absolute top-0 left-5 size-[266px] rounded-full object-cover md:top-1 md:left-[125px] lg:top-12 lg:left-[calc(66.67%+6px)] lg:size-100"
+            className="absolute top-0 left-5 size-[266px] rounded-full object-cover md:top-1 md:left-[125px] lg:top-12 lg:left-[212px] lg:size-100"
           />
 
           {notes.map((note) => (

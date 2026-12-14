@@ -10,8 +10,8 @@ export default function RecommendedProducts() {
   };
 
   return (
-    <section className="w-full bg-[#FDF6F6] px-4 pt-6 pb-[59px] md:px-6 md:py-12 lg:px-[120px] lg:py-15">
-      <div className="mx-auto flex w-full max-w-[1200px] flex-col items-center gap-4 md:items-stretch md:gap-8 lg:gap-10">
+    <section className="section-x w-full bg-[#FDF6F6] pt-6 pb-[59px] md:py-12 lg:py-15">
+      <div className="flex w-full flex-col items-center gap-4 md:items-stretch md:gap-8 lg:gap-10">
         <div className="flex items-center justify-between gap-4">
           <h2
             data-reveal="left"

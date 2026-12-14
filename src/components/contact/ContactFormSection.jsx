@@ -3,7 +3,7 @@ import ContactForm from "@/components/contact/ContactForm";
 
 export default function ContactFormSection() {
   return (
-    <section className="w-full bg-[#fdf6f6] px-4 pb-12 text-[#202020] md:px-6 md:pb-12 lg:px-[8.33vw] lg:pt-[2.22vw] lg:pb-[5.55vw]">
+    <section className="section-x w-full bg-[#fdf6f6] pb-12 text-[#202020] md:pb-12 lg:pt-[2.22vw] lg:pb-[5.55vw]">
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:items-start md:gap-6 lg:gap-[1.67vw]">
         <div className="flex flex-col gap-6">
           <div data-reveal="up" className="flex flex-col gap-2">

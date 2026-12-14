@@ -3,8 +3,8 @@ import { productListing } from "@/data/products";
 
 export default function ProductGrid() {
   return (
-    <section className="w-full bg-[#FDF6F6] px-4 pt-4 pb-9 md:px-6 lg:px-[120px] lg:pt-6 lg:pb-16">
-      <div className="mx-auto grid w-full max-w-[1200px] grid-cols-2 gap-x-3 gap-y-[11px] md:grid-cols-3 md:gap-4 lg:gap-x-6 lg:gap-y-8">
+    <section className="section-x w-full bg-[#FDF6F6] pt-4 pb-9 lg:pt-6 lg:pb-16">
+      <div className="grid w-full grid-cols-2 gap-x-3 gap-y-[11px] md:grid-cols-3 md:gap-4 lg:gap-x-6 lg:gap-y-8">
         {productListing.map((product, index) => (
           <div
             key={product.id}

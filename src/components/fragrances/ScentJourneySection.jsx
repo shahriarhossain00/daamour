@@ -27,8 +27,8 @@ const journeySteps = [
 
 export default function ScentJourneySection() {
   return (
-    <section className="w-full bg-[#FDF6F6] px-4 py-10 text-[#202020] md:px-6 md:py-12 lg:px-[120px] lg:py-14">
-      <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-3 md:flex-row md:items-center md:justify-between md:gap-6 lg:gap-8">
+    <section className="section-x w-full bg-[#FDF6F6] py-10 text-[#202020] md:py-12 lg:py-14">
+      <div className="flex w-full flex-col gap-3 md:flex-row md:items-center md:justify-between md:gap-6 lg:gap-8">
         <h2
           data-reveal="left"
           className="font-(family-name:--font-cormorant) text-[32px] leading-none font-medium md:text-[40px] lg:text-[56px]"
@@ -46,7 +46,7 @@ export default function ScentJourneySection() {
         </p>
       </div>
 
-      <div className="mx-auto mt-6 grid w-full max-w-[1200px] gap-6 md:mt-8 md:grid-cols-[350px_1fr] lg:mt-12 lg:grid-cols-[584px_1fr] lg:gap-8">
+      <div className="mt-6 grid w-full gap-6 md:mt-8 md:grid-cols-[350px_1fr] lg:mt-12 lg:grid-cols-[584px_1fr] lg:gap-8">
         <div className="flex flex-col gap-6">
           <Image
             src="/images/fragrances/scent-journey.png"

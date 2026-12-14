@@ -3,8 +3,8 @@ import FilterSortButton from "@/components/products/FilterSortButton";
 
 export default function ProductsHeader() {
   return (
-    <section className="w-full bg-white px-4 pt-6 pb-8 md:px-6 md:pb-6 lg:px-[120px] lg:py-[29.5px]">
-      <div className="mx-auto flex w-full max-w-[1200px] items-end justify-between gap-4 lg:grid lg:grid-cols-3 lg:items-center">
+    <section className="section-x w-full bg-white pt-6 pb-8 md:pb-6 lg:py-[29.5px]">
+      <div className="flex w-full items-end justify-between gap-4 lg:grid lg:grid-cols-3 lg:items-center">
         <div className="flex min-w-0 flex-col gap-2 lg:contents">
           <nav
             aria-label="Breadcrumb"

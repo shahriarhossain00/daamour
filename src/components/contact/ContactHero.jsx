@@ -9,7 +9,7 @@ export default function ContactHero() {
         <Navbar variant="light" activeHref="/contact" />
       </div>
 
-      <div className="px-4 pb-6 md:px-6 md:pb-8 lg:px-[8.33vw] lg:pb-0 lg:pt-[1.67vw]">
+      <div className="section-x pb-6 md:pb-8 lg:pb-0 lg:pt-[1.67vw]">
         <div className="relative flex flex-col overflow-hidden rounded-2xl bg-[#202020] text-white md:h-[40vw] md:flex-row md:items-center lg:h-[20.83vw]">
           <div className="pointer-events-none absolute bottom-0 left-[0.28vw] hidden h-[9.31vw] w-[15.83vw] md:block">
             <Image

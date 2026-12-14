@@ -60,7 +60,7 @@ function Divider() {
 
 export default function ContactInfoBar() {
   return (
-    <section className="w-full bg-white px-4 py-8 md:px-6 md:py-10 lg:px-[8.33vw] lg:py-[2.78vw]">
+    <section className="section-x w-full bg-white py-8 md:py-10 lg:py-[2.78vw]">
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:flex lg:flex-nowrap lg:items-center lg:justify-between">
         <InfoItem icon={<LocationIcon />} label="Address">
           Office Location Goes Here

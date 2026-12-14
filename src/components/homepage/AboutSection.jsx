@@ -10,14 +10,14 @@ const features = [
 export default function AboutSection() {
   return (
     <section className="w-full overflow-hidden bg-[#141521] text-white">
-      <div className="relative mx-auto h-[683px] w-full max-w-[1440px] md:h-[547px] lg:h-[650px]">
+      <div className="relative mx-auto h-[683px] w-full max-w-[1440px] md:h-[547px] lg:h-[650px] lg:max-w-none">
         <Image
           data-reveal="left"
           src="/images/homepage/about-left.png"
           alt="d'Aamour fragrance in hand"
           width={376}
           height={459}
-          className="absolute top-[244px] left-[calc(50%-162.5px)] h-[190px] w-[155.49px] md:top-[48.32px] md:left-0 md:h-[292.68px] md:w-[239.52px] lg:left-[6.736%] lg:h-auto lg:w-[26.106%]"
+          className="absolute top-[244px] left-[calc(50%-162.5px)] h-[190px] w-[155.49px] md:top-[48.32px] md:left-0 md:h-[292.68px] md:w-[239.52px] lg:left-[6.736%] lg:h-auto lg:w-[26.106%] lg:max-w-[376px]"
         />
 
         <Image
@@ -26,7 +26,7 @@ export default function AboutSection() {
           alt="d'Aamour fragrance in nature"
           width={376}
           height={459}
-          className="absolute top-[244px] left-[calc(50%+6.94px)] h-[190px] w-[155.49px] md:top-[48.32px] md:right-[7.5px] md:left-auto md:h-[292.68px] md:w-[239.52px] lg:right-[6.736%] lg:h-auto lg:w-[26.106%]"
+          className="absolute top-[244px] left-[calc(50%+6.94px)] h-[190px] w-[155.49px] md:top-[48.32px] md:right-[7.5px] md:left-auto md:h-[292.68px] md:w-[239.52px] lg:right-[6.736%] lg:h-auto lg:w-[26.106%] lg:max-w-[376px]"
         />
 
         <div

@@ -27,7 +27,7 @@ function DirectionsIcon() {
 
 export default function ContactLocation() {
   return (
-    <section className="w-full bg-white px-4 pb-8 md:px-6 md:pb-10 lg:px-[8.33vw] lg:pt-[2.78vw] lg:pb-[2.78vw]">
+    <section className="section-x w-full bg-white pb-8 md:pb-10 lg:pt-[2.78vw] lg:pb-[2.78vw]">
       <div data-reveal="up" className="relative flex flex-col gap-4 md:gap-6">
         <div className="relative aspect-[8/7] w-full overflow-hidden rounded-2xl md:aspect-[9/5] lg:aspect-auto lg:h-[38.19vw]">
           <Image

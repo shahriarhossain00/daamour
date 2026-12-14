@@ -44,7 +44,7 @@ function ImageBox({ src, alt, sizes, className = "", delay = "0ms", animation = 
 
 export default function IdeaToExpressionSection() {
   return (
-    <section className="grid w-full grid-cols-1 overflow-hidden bg-[#fdf6f6] px-4 py-10 text-[#202020] md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] md:grid-rows-[auto_auto_1fr] md:gap-x-6 md:px-6 md:py-12 lg:grid-cols-[1fr_47.92vw] lg:gap-x-0 lg:px-[8.33vw] lg:py-[3.89vw]">
+    <section className="section-x grid w-full grid-cols-1 overflow-hidden bg-[#fdf6f6] py-10 text-[#202020] md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] md:grid-rows-[auto_auto_1fr] md:gap-x-6 md:py-12 lg:grid-cols-[1fr_47.92vw] lg:gap-x-0 lg:py-[3.89vw]">
       <h2
         data-reveal="up"
         className="font-['Cormorant_Garamond',serif] text-[32px] leading-none md:col-start-1 md:row-start-1 md:text-[40px] lg:text-[length:clamp(2.25rem,3.89vw,4.5rem)] lg:whitespace-nowrap"

@@ -75,8 +75,8 @@ export default function CharacterCarousel() {
   };
 
   return (
-    <section className="w-full bg-[#FDF6F6] px-4 py-10 text-[#202020] md:px-6 md:py-12 lg:px-[120px] lg:py-14">
-      <div className="mx-auto grid w-full max-w-[1200px] gap-6 lg:grid-cols-[442px_1fr] lg:gap-0">
+    <section className="section-x w-full bg-[#FDF6F6] py-10 text-[#202020] md:py-12 lg:py-14">
+      <div className="grid w-full gap-6 lg:grid-cols-[442px_1fr] lg:gap-0">
         <div className="flex flex-col gap-6 lg:justify-between lg:pr-10">
           <div data-reveal="left" className="flex flex-col gap-4 lg:gap-6">
             <h2 className="font-(family-name:--font-cormorant) text-[32px] leading-none font-medium md:text-[40px] lg:text-[56px]">

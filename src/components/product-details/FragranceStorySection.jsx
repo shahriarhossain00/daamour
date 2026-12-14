@@ -5,7 +5,7 @@ const pillClass = "rounded-[50px] border border-white/15 bg-white/5";
 
 export default function FragranceStorySection() {
   return (
-    <section className="relative flex h-[628px] w-full flex-col overflow-hidden bg-black px-4 pt-10 pb-10 text-white md:h-[520px] md:px-6 md:pt-8 lg:block lg:h-[767px] lg:px-[120px] lg:pt-[237px] lg:pb-0">
+    <section className="section-x relative flex h-[628px] w-full flex-col overflow-hidden bg-black pt-10 pb-10 text-white md:h-[520px] md:pt-8 lg:block lg:h-[767px] lg:pt-[237px] lg:pb-0">
       <Image
         src="/images/product-details/fragrance-story.png"
         alt=""

@@ -3,7 +3,7 @@ import { noteLayers } from "@/data/productDetails";
 
 export default function NotesSection() {
   return (
-    <section className="w-full bg-[#FDF6F6] px-4 py-10 text-[#202020] md:px-6 md:py-12 lg:px-[120px] lg:pt-[54px] lg:pb-[57px]">
+    <section className="section-x w-full bg-[#FDF6F6] py-10 text-[#202020] md:py-12 lg:pt-[54px] lg:pb-[57px]">
       <h2
         data-reveal="down"
         className="text-center font-(family-name:--font-cormorant) text-[32px] leading-none font-medium md:text-[40px] lg:text-[56px]"
@@ -11,7 +11,7 @@ export default function NotesSection() {
         Discover Every <span className="font-normal italic">Layers</span>
       </h2>
 
-      <div className="mx-auto mt-6 flex w-full max-w-[1200px] flex-col gap-6 md:flex-row md:items-start lg:mt-8 lg:items-center lg:justify-between lg:gap-8">
+      <div className="mt-6 flex w-full flex-col gap-6 md:flex-row md:items-start lg:mt-8 lg:items-center lg:justify-between lg:gap-8">
         <div className="relative w-full md:max-w-[392px] lg:max-w-[610px] lg:py-[54px]">
           <span
             aria-hidden="true"

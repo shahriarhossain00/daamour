@@ -61,8 +61,8 @@ export default function MoodSection() {
     setActiveIndex((current) => (current + step + moods.length) % moods.length);
 
   return (
-    <section className="w-full bg-[#FDF6F6] px-4 py-10 text-[#202020] md:px-6 md:py-12 lg:px-[120px] lg:py-14">
-      <div className="mx-auto grid w-full max-w-[1200px] gap-6 md:grid-cols-[345px_1fr] lg:grid-cols-[524px_1fr_auto] lg:grid-rows-[auto_auto_1fr] lg:gap-0">
+    <section className="section-x w-full bg-[#FDF6F6] py-10 text-[#202020] md:py-12 lg:py-14">
+      <div className="grid w-full gap-6 md:grid-cols-[345px_1fr] lg:grid-cols-[524px_1fr_auto] lg:grid-rows-[auto_auto_1fr] lg:gap-0">
         <h2
           data-reveal="down"
           className="font-(family-name:--font-cormorant) text-[32px] leading-none font-medium md:col-span-2 md:text-[40px] lg:col-span-1 lg:col-start-2 lg:row-start-1 lg:pl-[120px] lg:text-[56px]"

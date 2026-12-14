@@ -62,7 +62,7 @@ function NoteItem({ note, align, index }) {
     <li
       data-reveal={isRight ? "right" : "left"}
       style={{ "--reveal-delay": `${index * 150}ms` }}
-      className={`flex h-[138px] flex-col gap-1 ${isRight ? "items-end text-right" : ""}`}
+      className={`flex h-[9.583vw] flex-col gap-1 ${isRight ? "items-end text-right" : ""}`}
     >
       <h3 className="font-(family-name:--font-cormorant) text-xl leading-none font-medium">
         {note.name}
@@ -75,7 +75,7 @@ function NoteItem({ note, align, index }) {
 
 export default function FragranceNotesSection() {
   return (
-    <section className="relative w-full overflow-hidden bg-[#FDF6F6] px-4 py-10 text-[#202020] md:px-6 md:py-12 lg:h-[649px] lg:bg-[#2a1a12] lg:px-[120px] lg:pt-12 lg:pb-0 lg:text-white">
+    <section className="section-x relative w-full overflow-hidden bg-[#FDF6F6] py-10 text-[#202020] md:py-12 lg:h-[45.07vw] lg:bg-[#2a1a12] lg:pt-[3.333vw] lg:pb-0 lg:text-white">
       <Image
         src="/images/fragrances/notes-background.png"
         alt=""
@@ -84,7 +84,7 @@ export default function FragranceNotesSection() {
         className="absolute inset-0 hidden size-full object-cover lg:block"
       />
 
-      <div className="relative mx-auto h-full w-full max-w-[1200px]">
+      <div className="relative h-full w-full">
         <h2
           data-reveal="down"
           className="text-center font-(family-name:--font-cormorant) text-[32px] leading-none font-medium md:text-[40px] lg:text-[56px]"
@@ -128,12 +128,12 @@ export default function FragranceNotesSection() {
         </div>
 
         <div className="hidden lg:block">
-          <ul className="absolute top-[140px] left-0 flex flex-col">
+          <ul className="absolute top-[9.722vw] left-0 flex flex-col">
             {leftNotes.map((note, index) => (
               <NoteItem key={note.name} note={note} align="left" index={index} />
             ))}
           </ul>
-          <ul className="absolute top-[140px] right-0 flex flex-col">
+          <ul className="absolute top-[9.722vw] right-0 flex flex-col">
             {rightNotes.map((note, index) => (
               <NoteItem key={note.name} note={note} align="right" index={index} />
             ))}

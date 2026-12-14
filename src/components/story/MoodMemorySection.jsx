@@ -78,7 +78,7 @@ function MoodCard({ mood, index }) {
 
 export default function MoodMemorySection() {
   return (
-    <section className="w-full overflow-hidden bg-[#fdf6f6] px-4 py-10 text-[#202020] md:px-6 md:py-12 lg:px-[8.33vw] lg:pt-[3.89vw] lg:pb-[3.89vw]">
+    <section className="section-x w-full overflow-hidden bg-[#fdf6f6] py-10 text-[#202020] md:py-12 lg:pt-[3.89vw] lg:pb-[3.89vw]">
       {/* Heading row */}
       <div className="mb-6 flex flex-col gap-3 md:mb-8 lg:mb-[2.22vw] lg:flex-row lg:items-center lg:justify-between lg:gap-[1.39vw]">
         <h2
