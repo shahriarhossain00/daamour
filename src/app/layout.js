@@ -33,7 +33,9 @@ export default function RootLayout({ children }) {
       <body
         className={`${manrope.variable} ${cormorant.variable} ${inter.variable} ${manrope.className}`}
       >
-        <ReduxProvider>{children}</ReduxProvider>
+        <ReduxProvider>
+          <div className="overflow-x-clip">{children}</div>
+        </ReduxProvider>
         <ScrollReveal />
       </body>
     </html>
