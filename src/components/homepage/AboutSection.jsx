@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { isRemote, mediaUrl } from "@/lib/api";
 
 const features = [
   { icon: "/icons/icon-long-lasting.svg", label: "Long Lasting" },
@@ -7,13 +8,21 @@ const features = [
   { icon: "/icons/icon-made-for-you.svg", label: "Made for You" },
 ];
 
-export default function AboutSection() {
+export default function AboutSection({ data }) {
+  const leftImage = mediaUrl(data?.left_image) || "/images/homepage/about-left.png";
+  const rightImage = mediaUrl(data?.right_image) || "/images/homepage/about-right.png";
+  const items = features.map((feature, index) => ({
+    ...feature,
+    label: data?.[`feature_${index + 1}`] || feature.label,
+  }));
+
   return (
     <section className="w-full overflow-hidden bg-[#141521] text-white">
       <div className="relative mx-auto h-[683px] w-full max-w-[1440px] md:h-[547px] lg:h-[650px] lg:max-w-none">
         <Image
           data-reveal="left"
-          src="/images/homepage/about-left.png"
+          src={leftImage}
+          unoptimized={isRemote(leftImage)}
           alt="d'Aamour fragrance in hand"
           width={376}
           height={459}
@@ -22,7 +31,8 @@ export default function AboutSection() {
 
         <Image
           data-reveal="right"
-          src="/images/homepage/about-right.png"
+          src={rightImage}
+          unoptimized={isRemote(rightImage)}
           alt="d'Aamour fragrance in nature"
           width={376}
           height={459}
@@ -36,14 +46,17 @@ export default function AboutSection() {
         >
           <div className="flex w-full flex-col items-center gap-2 lg:gap-4">
             <h2 className="font-(family-name:--font-cormorant) text-[32px] leading-none font-medium md:text-[40px] lg:text-[56px]">
-              <span className="font-normal italic lg:block">Know More About</span>{" "}
-              <span className="tracking-[-0.04em] lg:block lg:tracking-[-0.01em]">d’Aamour</span>
+              {data?.title ?? (
+                <>
+                  <span className="font-normal italic lg:block">Know More About</span>{" "}
+                  <span className="tracking-[-0.04em] lg:block lg:tracking-[-0.01em]">d’Aamour</span>
+                </>
+              )}
             </h2>
 
             <p className="w-[304px] text-sm leading-[1.35] text-[#B9B9B9] lg:w-full lg:text-base">
-              It is a long established fact that a reader will be distracted by the readable content
-              of a page when looking at its layout. The point of using Lorem Ipsum is that it has a
-              more.
+              {data?.description ??
+                "It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a more."}
             </p>
           </div>
 
@@ -59,7 +72,7 @@ export default function AboutSection() {
         <div className="absolute top-[546px] left-1/2 w-[361px] -translate-x-1/2 border-t border-white/10 md:hidden" />
 
         <div className="absolute top-[441px] left-1/2 grid w-[361px] -translate-x-1/2 grid-cols-2 gap-y-6 md:top-[389px] md:flex md:w-auto md:items-center md:gap-14 lg:top-[490px] lg:gap-[88px]">
-          {features.map((feature, index) => (
+          {items.map((feature, index) => (
             <div
               key={feature.label}
               data-reveal="up"

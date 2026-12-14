@@ -46,7 +46,6 @@ export default function FWD() {
             style={{ "--reveal-delay": `${150 + index * 150}ms` }}
             className="group flex flex-col gap-3 md:gap-4"
           >
-            {/* Image box */}
             <div className="relative aspect-square w-full overflow-hidden rounded-2xl bg-white shadow-[0_0_0_rgba(32,32,32,0)] transition-shadow duration-500 group-hover:shadow-[0_24px_48px_-16px_rgba(32,32,32,0.28)] motion-reduce:transition-none">
               <Image
                 src={card.big}
@@ -56,7 +55,6 @@ export default function FWD() {
                 className="object-cover transition-transform duration-700 ease-out group-hover:scale-110 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
               />
 
-              {/* হালকা dark overlay, hover করলে আসবে */}
               <span
                 aria-hidden="true"
                 className="absolute inset-0 bg-black/0 transition-colors duration-500 group-hover:bg-black/10"
@@ -73,7 +71,6 @@ export default function FWD() {
               </div>
             </div>
 
-            {/* Text */}
             <div className="flex flex-col gap-2 transition-transform duration-500 ease-out group-hover:translate-x-1 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0">
               <h3 className="font-['Cormorant_Garamond',serif] text-xl leading-[105%] lg:text-[length:clamp(1.25rem,1.67vw,2rem)]">
                 {card.title}

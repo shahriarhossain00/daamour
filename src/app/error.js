@@ -5,7 +5,7 @@ import Link from "next/link";
 export default function Error({ reset }) {
   return (
     <main className="section-x flex min-h-screen flex-col items-center justify-center gap-6 bg-black text-center text-white">
-      <h1 className="font-cormorant text-4xl italic md:text-5xl">
+      <h1 className="font-(family-name:--font-cormorant) text-4xl italic md:text-5xl">
         Something went wrong
       </h1>
       <p className="max-w-md text-base text-white/70">

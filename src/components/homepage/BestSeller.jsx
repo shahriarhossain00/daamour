@@ -1,4 +1,6 @@
 import Image from "next/image";
+import Link from "next/link";
+import { capitalize, formatPrice, isRemote, productPictures, toArray } from "@/lib/api";
 
 const notes = [
   {
@@ -21,7 +23,21 @@ const notes = [
   },
 ];
 
-export default function BestSeller() {
+export default function BestSeller({ product, layers = [] }) {
+  const name = product?.name ?? "Éloria";
+  const description =
+    product?.description ??
+    "A graceful blend of neroli, bergamot, and cedarwood, created for an elegant scent that lingers beautifully.";
+  const price = product ? formatPrice(product.price) : "2,849.00";
+  const image = productPictures(product)[0]?.image || "/images/homepage/best-seller.png";
+  const href = product ? `/products/${product.id}` : "/products";
+
+  const items = notes.map((note) => {
+    const layer = layers.find((item) => capitalize(item.layer_type) === note.title);
+    const value = toArray(layer?.notes).join(", ");
+    return { ...note, value: value || note.value };
+  });
+
   return (
     <section className="w-full overflow-hidden bg-[#FDF6F6]">
       <div className="relative mx-auto h-[702px] w-full max-w-[1440px] md:h-[447px] lg:h-[496px] lg:max-w-none">
@@ -44,22 +60,19 @@ export default function BestSeller() {
 
             <div className="flex flex-col gap-2 lg:w-[402px]">
               <h3 className="font-(family-name:--font-cormorant) text-[32px] leading-none font-medium text-[#202020] lg:text-[40px]">
-                Éloria
+                {name}
               </h3>
 
-              <p className="text-xs leading-[normal] text-[#737373] lg:text-base">
-                A graceful blend of neroli, bergamot, and cedarwood, created for an elegant scent
-                that lingers beautifully.
-              </p>
+              <p className="text-xs leading-[normal] text-[#737373] lg:text-base">{description}</p>
 
               <p className="font-(family-name:--font-cormorant) text-[32px] leading-none font-medium text-[#202020] lg:text-[40px]">
-                2,849.00
+                {price}
               </p>
             </div>
           </div>
 
-          <button
-            type="button"
+          <Link
+            href={href}
             className="hover-lift flex cursor-pointer items-center justify-center gap-2 rounded-full bg-[linear-gradient(160deg,#484848_0%,#080808_75%)] px-5 py-2 text-base leading-[1.35] font-medium tracking-[-0.02em] text-white shadow-[0_8px_10px_rgba(107,24,50,0.2)] md:px-6 md:py-3 lg:px-8 lg:py-4 lg:tracking-normal"
           >
             Read More
@@ -72,7 +85,7 @@ export default function BestSeller() {
                 strokeLinejoin="round"
               />
             </svg>
-          </button>
+          </Link>
         </div>
 
         <div
@@ -97,14 +110,15 @@ export default function BestSeller() {
           </svg>
 
           <Image
-            src="/images/homepage/best-seller.png"
-            alt="Éloria perfume bottle"
+            src={image}
+            alt={`${name} perfume bottle`}
+            unoptimized={isRemote(image)}
             width={400}
             height={400}
             className="absolute top-0 left-5 size-[266px] rounded-full object-cover md:top-1 md:left-[125px] lg:top-12 lg:left-[212px] lg:size-100"
           />
 
-          {notes.map((note) => (
+          {items.map((note) => (
             <div
               key={note.title}
               className={`absolute hidden flex-col gap-1 md:flex lg:w-[146px] ${note.position}`}
@@ -123,7 +137,7 @@ export default function BestSeller() {
           data-reveal="up"
           className="absolute top-[591px] left-1/2 flex w-[360px] -translate-x-1/2 items-center justify-between md:hidden"
         >
-          {notes.map((note, index) => (
+          {items.map((note, index) => (
             <div key={note.title} className="contents">
               {index > 0 && <span className="h-12 w-0 border-l border-[#202020]/15" />}
               <div className={`flex flex-col gap-1 ${note.mobileWidth}`}>

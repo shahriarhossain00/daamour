@@ -1,13 +1,9 @@
 import ProductCard from "@/components/ui/ProductCard";
 import AllProductsLink from "@/components/ui/AllProductsLink";
-import { recommendedProducts } from "@/data/products";
 
-export default function RecommendedProducts() {
-  const mobileExtra = {
-    ...recommendedProducts[0],
-    id: `${recommendedProducts[0].id}-mobile`,
-    slug: recommendedProducts[0].id,
-  };
+export default function RecommendedProducts({ products = [] }) {
+  const visible = products.slice(0, 3);
+  const mobileExtra = products[3];
 
   return (
     <section className="section-x w-full bg-[#FDF6F6] pt-6 pb-[59px] md:py-12 lg:py-15">
@@ -26,15 +22,23 @@ export default function RecommendedProducts() {
         </div>
 
         <div className="grid w-full grid-cols-2 gap-x-3 gap-y-[11px] md:grid-cols-3 md:gap-4 lg:gap-6">
-          {recommendedProducts.map((product, index) => (
+          {visible.length === 0 && (
+            <p className="col-span-full py-10 text-center text-sm text-[#818181]">
+              Products will appear here soon.
+            </p>
+          )}
+
+          {visible.map((product, index) => (
             <div key={product.id} data-reveal="up" style={{ "--reveal-delay": `${index * 120}ms` }}>
               <ProductCard product={product} />
             </div>
           ))}
 
-          <div data-reveal="up" style={{ "--reveal-delay": "360ms" }} className="md:hidden">
-            <ProductCard product={mobileExtra} />
-          </div>
+          {mobileExtra && (
+            <div data-reveal="up" style={{ "--reveal-delay": "360ms" }} className="md:hidden">
+              <ProductCard product={mobileExtra} />
+            </div>
+          )}
         </div>
 
         <AllProductsLink className="flex md:hidden" />

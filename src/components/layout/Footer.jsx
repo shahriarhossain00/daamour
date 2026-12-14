@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import BackToTopButton from "@/components/ui/BackToTopButton";
+import { api, capitalize, isRemote, mediaUrl, orNull } from "@/lib/api";
 
 const footerLinks = [
   { label: "Home", href: "/", desktopOrder: "md:order-1" },
@@ -10,21 +11,55 @@ const footerLinks = [
 ];
 
 const socialIcons = [
-  { name: "Facebook", icon: "/icons/facebook.svg" },
-  { name: "Instagram", icon: "/icons/instagram.svg" },
-  { name: "TikTok", icon: "/icons/tiktok.svg" },
-  { name: "YouTube", icon: "/icons/youtube.svg" },
+  { name: "Facebook", icon: "/icons/facebook.svg", field: "fb_link" },
+  { name: "Instagram", icon: "/icons/instagram.svg", field: "insta_link" },
+  { name: "TikTok", icon: "/icons/tiktok.svg", field: "ticktock_link" },
+  { name: "Twitter", icon: null, field: "twitter_link" },
+  { name: "YouTube", icon: "/icons/youtube.svg", field: null },
 ];
+
+function LinkIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className="size-6 lg:size-[1.667vw]">
+      <path
+        d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"
+        stroke="#141521"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+function getLinks(data) {
+  const entries = Object.entries(data?.footer_links ?? {});
+  if (!entries.length) return footerLinks;
+  return entries.map(([label, href]) => ({ label: capitalize(label), href, desktopOrder: "" }));
+}
+
+function getSocials(data) {
+  if (!data) return socialIcons.filter((social) => social.icon);
+  return socialIcons
+    .filter((social) => social.field && data[social.field])
+    .map((social) => ({ ...social, href: data[social.field] }));
+}
 
 const headingClass =
   "font-(family-name:--font-cormorant) text-base leading-none font-medium text-[#202020] md:text-xl lg:text-[1.667vw]";
 
-export default function Footer() {
+export default async function Footer() {
+  const data = await orNull(api.footer.get());
+  const links = getLinks(data);
+  const socials = getSocials(data);
+  const logo = mediaUrl(data?.footer_logo) || "/logos/footer-logo.svg";
+  const image = mediaUrl(data?.daamour_logo) || "/images/homepage/footer-perfume.png";
+
   return (
     <footer className="relative h-[680px] w-full overflow-hidden bg-[#FDF6F6] text-[#141521] md:h-[398px] lg:aspect-[1440/398] lg:h-auto">
       <Image
-        src="/logos/footer-logo.svg"
+        src={logo}
         alt="d'Aamour"
+        unoptimized={isRemote(logo)}
         width={229}
         height={139}
         data-reveal="zoom"
@@ -36,7 +71,7 @@ export default function Footer() {
         data-reveal="up"
         className="absolute top-[173px] left-1/2 flex w-[331px] -translate-x-1/2 items-center justify-between text-base leading-[normal] md:top-8 md:left-6 md:grid md:w-auto md:translate-x-0 md:grid-flow-col md:grid-rows-2 md:items-start md:justify-start md:gap-x-6 md:gap-y-3 lg:top-[5vw] lg:left-[8.333vw] lg:gap-x-[1.667vw] lg:gap-y-[0.833vw] lg:text-[1.111vw]"
       >
-        {footerLinks.map((link) => (
+        {links.map((link) => (
           <Link key={link.label} href={link.href} className={link.desktopOrder}>
             {link.label}
           </Link>
@@ -53,7 +88,8 @@ export default function Footer() {
       >
         <h3 className={headingClass}>Address</h3>
         <p className="text-xs leading-[normal] md:text-base lg:text-[1.111vw]">
-          Chardike Limited, Floor 11 (Lift 10), 163-164, Sonargaon Road, Hatirpool, Dhaka 1205
+          {data?.address ??
+            "Chardike Limited, Floor 11 (Lift 10), 163-164, Sonargaon Road, Hatirpool, Dhaka 1205"}
         </p>
       </div>
 
@@ -64,7 +100,7 @@ export default function Footer() {
       >
         <h3 className={headingClass}>Contact</h3>
         <p className="text-xs leading-[normal] whitespace-nowrap md:text-base lg:text-[1.111vw]">
-          Email Us: Info@d’Aamour.Com
+          Email Us: {data?.email ?? "Info@d’Aamour.Com"}
         </p>
       </div>
 
@@ -78,13 +114,8 @@ export default function Footer() {
         </h3>
 
         <div className="flex items-center gap-4 lg:gap-[1.111vw]">
-          {socialIcons.map((social) => (
-            <button
-              key={social.name}
-              type="button"
-              aria-label={social.name}
-              className="hover-lift flex size-12 cursor-pointer items-center justify-center rounded-full bg-white md:size-[54px] lg:size-[3.75vw]"
-            >
+          {socials.map((social) => {
+            const icon = social.icon ? (
               <Image
                 src={social.icon}
                 alt=""
@@ -92,8 +123,29 @@ export default function Footer() {
                 height={24}
                 className="size-6 lg:size-[1.667vw]"
               />
-            </button>
-          ))}
+            ) : (
+              <LinkIcon />
+            );
+            const className =
+              "hover-lift flex cursor-pointer items-center justify-center rounded-full bg-white size-12 md:size-[54px] lg:size-[3.75vw]";
+
+            return social.href ? (
+              <a
+                key={social.name}
+                href={social.href}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={social.name}
+                className={className}
+              >
+                {icon}
+              </a>
+            ) : (
+              <button key={social.name} type="button" aria-label={social.name} className={className}>
+                {icon}
+              </button>
+            );
+          })}
         </div>
       </div>
 
@@ -104,8 +156,9 @@ export default function Footer() {
       <BackToTopButton className="hover-lift absolute top-[199px] left-[calc(75%-55px)] hidden size-12 cursor-pointer items-center justify-center rounded-full border border-[#141521] md:flex lg:top-[5vw] lg:left-[88.333vw] lg:size-[3.472vw]" />
 
       <Image
-        src="/images/homepage/footer-perfume.png"
+        src={image}
         alt="d'Aamour perfume bottle"
+        unoptimized={isRemote(image)}
         data-reveal="up"
         style={{ "--reveal-delay": "200ms", "--reveal-distance": "120px" }}
         width={274}

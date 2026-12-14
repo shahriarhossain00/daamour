@@ -21,7 +21,6 @@ function StatPill({ className = "", reverse = false, delay = "0ms" }) {
 export default function FeelingSection() {
   return (
     <section className="relative flex w-full flex-col overflow-hidden bg-[#fdf6f6] text-[#202020] md:flex-row md:items-center lg:min-h-[32.5vw]">
-      {/* Text side */}
       <div className="relative z-10 w-full px-4 pt-10 pb-6 md:w-[55%] md:shrink-0 md:px-6 md:py-12 md:pr-4 lg:w-full lg:max-w-[49.5vw] lg:py-[3vw] lg:pr-0 lg:pl-[8.33vw]">
         <h2
           data-reveal="up"
@@ -55,7 +54,6 @@ export default function FeelingSection() {
         </blockquote>
       </div>
 
-      {/* Image side */}
       <div
         data-reveal="right"
         style={{ "--reveal-delay": "200ms" }}

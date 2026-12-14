@@ -4,7 +4,7 @@ export default function NotFound() {
   return (
     <main className="section-x flex min-h-screen flex-col items-center justify-center gap-6 bg-black text-center text-white">
       <p className="text-sm tracking-[0.3em] text-white/50">404</p>
-      <h1 className="font-cormorant text-4xl italic md:text-5xl">
+      <h1 className="font-(family-name:--font-cormorant) text-4xl italic md:text-5xl">
         Page not found
       </h1>
       <p className="max-w-md text-base text-white/70">

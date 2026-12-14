@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { isRemote } from "@/lib/api";
 
 export default function ProductCard({ product }) {
   return (
@@ -12,6 +13,7 @@ export default function ProductCard({ product }) {
         <Image
           src={product.image}
           alt={product.name}
+          unoptimized={isRemote(product.image)}
           width={516}
           height={1030}
           style={{ height: product.imageHeight }}

@@ -9,7 +9,13 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Create `.env.local` in the project root with the backend address:
+
+```bash
+NEXT_PUBLIC_API_URL=http://127.0.0.1:8000
+```
+
+Open [http://localhost:3000](http://localhost:3000) for the website and [http://localhost:3000/dashboard](http://localhost:3000/dashboard) for the dashboard.
 
 ## Pages done
 
@@ -136,3 +142,23 @@ Content comes from `src/data/productDetails.js`.
 - `images/homepage/`, `images/products/`, `images/product-details/`, `images/fragrances/`, `images/story/`, `images/contact/`: one folder per page
 - `icons/`: all icons
 - `logos/`: brand logos
+
+## API (Auth + Hero)
+
+All API calls live in `src/lib/api.js`. `API_URL` comes from `NEXT_PUBLIC_API_URL`.
+
+- `api.auth.login(username, password)` and `api.auth.refresh(refresh)`: staff token for the dashboard
+- `api.hero`, `api.footer`, `api.recommendations`, `api.brandStory`, `api.bestSellers`: each has `list`, `get`, `create`, `update`, `replace`
+- `api.products.list()` and `api.products.get(id)`: only used to pick products for recommendations and best seller
+
+Home page and footer read this data on the server. If a section is empty or the backend is off, the design content is shown.
+
+## Dashboard (`/dashboard`)
+
+Log in at `/dashboard/login` with a staff account from the backend.
+
+- `src/app/dashboard/layout.js`: login check + sidebar (`DashboardShell`)
+- `src/app/dashboard/login/page.js`: login form
+- `src/app/dashboard/[section]/page.js`: opens `SectionEditor` for a section
+- `src/data/dashboardSections.js`: Home Page sections and their API fields
+- `src/components/dashboard/`: `SectionEditor`, `FormField`, `DashboardUI`, `DashboardSidebar`, `DashboardShell`
