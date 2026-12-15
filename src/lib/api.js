@@ -107,11 +107,11 @@ export const api = {
     refresh: (refresh) => request("/api/token/refresh/", { method: "POST", body: { refresh } }),
   },
 
-  hero: singleton("/Home/hero_page_data/"),
+  hero: singleton("/Home/hero-page-data/"),
   footer: singleton("/Home/footer/"),
-  recommendations: singleton("/Home/our_recommendations/"),
-  brandStory: singleton("/Home/brand_story_section/"),
-  bestSellers: singleton("/Home/our_best_sellers/"),
+  recommendations: singleton("/Home/our-recommendations/"),
+  brandStory: singleton("/Home/brand-story-section/"),
+  bestSellers: singleton("/Home/our-best-sellers/"),
 
   products: {
     list: () => get("/Perfumes/product/"),
