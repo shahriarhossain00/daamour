@@ -7,7 +7,9 @@ import ExpressionSection from "@/components/product-details/ExpressionSection";
 import Footer from "@/components/layout/Footer";
 import {
   api,
+  capitalize,
   firstItem,
+  getProductsPage,
   mediaUrl,
   orNull,
   toArray,
@@ -15,29 +17,54 @@ import {
   toProductDetails,
 } from "@/lib/api";
 
+const sameProduct = (item, id) =>
+  [item.product?.id, item.product, item.product_id].some(
+    (value) => value != null && String(value) === String(id),
+  );
+
+async function getExpressionProducts(productId) {
+  const similar = toArray(await orNull(api.products.similar(productId)))
+    .map(toProductCard)
+    .filter((item) => String(item.id) !== String(productId));
+
+  if (similar.length > 0) return similar.slice(0, 3);
+
+  const fallback = await orNull(getProductsPage(1, 4));
+  return (fallback?.items ?? [])
+    .map(toProductCard)
+    .filter((item) => String(item.id) !== String(productId))
+    .slice(0, 3);
+}
+
 export default async function ProductDetailsPage({ params }) {
   const { slug } = await params;
 
   const rawProduct = await orNull(api.products.get(slug));
   if (!rawProduct) notFound();
 
-  const [layers, discoverPic, impressions, similar] = await Promise.all([
+  const [layers, discoverPic, impressions, expressionProducts] = await Promise.all([
     orNull(api.products.layers(rawProduct.id)),
     orNull(api.products.discoverPic(rawProduct.id)),
     orNull(api.impressions.list()),
-    orNull(api.products.similar(rawProduct.id)),
+    getExpressionProducts(rawProduct.id),
   ]);
 
   const product = toProductDetails(rawProduct);
   const layerList = toArray(layers);
   const discoverImage = mediaUrl(firstItem(discoverPic)?.image);
-  const impression =
-    toArray(impressions).find(
-      (item) => String(item.product?.id ?? item.product) === String(rawProduct.id),
-    ) ?? null;
-  const similarProducts = toArray(similar)
-    .map(toProductCard)
-    .filter((item) => String(item.id) !== String(product.id));
+
+  const impression = toArray(impressions).find((item) => sameProduct(item, rawProduct.id)) ?? null;
+
+  const story = {
+    title: impression?.impression_title || "Created to leave an impression.",
+    description: impression?.impression_description || product.description,
+    moods: impression
+      ? toArray(impression.impression_keywords)
+      : rawProduct.mood
+        ? [capitalize(rawProduct.mood)]
+        : [],
+    image: mediaUrl(impression?.impression_pic),
+  };
 
   return (
     <main className="min-h-screen bg-white">
@@ -49,7 +76,7 @@ export default async function ProductDetailsPage({ params }) {
         signatureCount={product.signatureNotes.length}
         layerCount={layerList.length}
       />
-      <ExpressionSection products={similarProducts} />
+      <ExpressionSection products={expressionProducts} />
       <Footer />
     </main>
   );
