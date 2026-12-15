@@ -17,7 +17,11 @@ export default async function ProductsPage() {
 
       <ProductsHeader />
       <ProductGrid initialProducts={products} totalPages={result?.totalPages ?? 1} />
-      <Footer />
+      <ProductGrid
+        initialProducts={products}
+        totalPages={result?.totalPages ?? 1}
+        footer={<Footer />}
+      />
 
       <FilterPanel />
     </main>

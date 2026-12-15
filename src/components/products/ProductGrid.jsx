@@ -4,9 +4,6 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import ProductCard from "@/components/ui/ProductCard";
 import { loadProductsPage } from "@/app/products/actions";
 
-const MIN_LOADER_MS = 1000;
-const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-
 function Loader() {
   return (
     <div role="status" aria-label="Loading more products" className="flex justify-center">
@@ -25,7 +22,7 @@ function Loader() {
   );
 }
 
-export default function ProductGrid({ initialProducts = [], totalPages = 1 }) {
+export default function ProductGrid({ initialProducts = [], totalPages = 1, footer }) {
   const [products, setProducts] = useState(initialProducts);
   const [page, setPage] = useState(1);
   const [loading, setLoading] = useState(false);
@@ -42,7 +39,7 @@ export default function ProductGrid({ initialProducts = [], totalPages = 1 }) {
     setFailed(false);
 
     try {
-      const [result] = await Promise.all([loadProductsPage(page + 1), wait(MIN_LOADER_MS)]);
+      const [result] = await loadProductsPage(page + 1);
       if (!result) throw new Error("Could not load products");
 
       setProducts((current) => {
@@ -74,43 +71,49 @@ export default function ProductGrid({ initialProducts = [], totalPages = 1 }) {
   }, [hasMore, failed, loadMore]);
 
   return (
-    <section className="section-x w-full bg-[#FDF6F6] pt-4 pb-9 lg:pt-6 lg:pb-16">
-      <div className="grid w-full grid-cols-2 gap-x-3 gap-y-[11px] md:grid-cols-3 md:gap-4 lg:gap-x-6 lg:gap-y-8">
-        {products.length === 0 && (
-          <p className="col-span-full py-10 text-center text-sm text-[#818181]">
-            Products will appear here soon.
-          </p>
+    <>
+      <section className="section-x w-full bg-[#FDF6F6] pt-4 pb-9 lg:pt-6 lg:pb-16">
+        <div className="grid w-full grid-cols-2 gap-x-3 gap-y-[11px] md:grid-cols-3 md:gap-4 lg:gap-x-6 lg:gap-y-8">
+          {products.length === 0 && (
+            <p className="col-span-full py-10 text-center text-sm text-[#818181]">
+              Products will appear here soon.
+            </p>
+          )}
+
+          {products.map((product, index) => (
+            <div
+              key={product.id}
+              data-reveal="up"
+              style={{ "--reveal-delay": `${(index % 3) * 120}ms` }}
+            >
+              <ProductCard product={product} />
+            </div>
+          ))}
+        </div>
+
+        {hasMore && !failed && (
+          <div
+            ref={sentinelRef}
+            className="mt-8 flex min-h-10 items-center justify-center lg:mt-12"
+          >
+            {loading && <Loader />}
+          </div>
         )}
 
-        {products.map((product, index) => (
-          <div
-            key={product.id}
-            data-reveal="up"
-            style={{ "--reveal-delay": `${(index % 3) * 120}ms` }}
-          >
-            <ProductCard product={product} />
+        {failed && (
+          <div className="mt-8 flex flex-col items-center gap-3 lg:mt-12">
+            <p className="text-sm text-[#818181]">Could not load more products.</p>
+            <button
+              type="button"
+              onClick={loadMore}
+              className="rounded-full border border-[#958487] bg-[#F4F4F5] px-5 py-2 text-sm text-[#202020] hover:bg-white"
+            >
+              Try again
+            </button>
           </div>
-        ))}
-      </div>
-
-      {hasMore && !failed && (
-        <div ref={sentinelRef} className="mt-8 flex min-h-10 items-center justify-center lg:mt-12">
-          {loading && <Loader />}
-        </div>
-      )}
-
-      {failed && (
-        <div className="mt-8 flex flex-col items-center gap-3 lg:mt-12">
-          <p className="text-sm text-[#818181]">Could not load more products.</p>
-          <button
-            type="button"
-            onClick={loadMore}
-            className="rounded-full border border-[#958487] bg-[#F4F4F5] px-5 py-2 text-sm text-[#202020] hover:bg-white"
-          >
-            Try again
-          </button>
-        </div>
-      )}
-    </section>
+        )}
+      </section>
+      {(!hasMore || failed) && footer}
+    </>
   );
 }
