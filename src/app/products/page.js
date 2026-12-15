@@ -16,7 +16,7 @@ export default async function ProductsPage() {
       </header>
 
       <ProductsHeader />
-      <ProductGrid initialProducts={products} totalPages={result?.totalPages ?? 1} />
+
       <ProductGrid
         initialProducts={products}
         totalPages={result?.totalPages ?? 1}

@@ -39,7 +39,7 @@ export default function ProductGrid({ initialProducts = [], totalPages = 1, foot
     setFailed(false);
 
     try {
-      const [result] = await loadProductsPage(page + 1);
+      const result = await loadProductsPage(page + 1);
       if (!result) throw new Error("Could not load products");
 
       setProducts((current) => {
