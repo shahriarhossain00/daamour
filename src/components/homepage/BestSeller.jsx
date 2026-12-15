@@ -34,7 +34,7 @@ export default function BestSeller({ product, layers = [] }) {
 
   const items = notes.map((note) => {
     const layer = layers.find((item) => capitalize(item.layer_type) === note.title);
-    const value = toArray(layer?.notes).join(", ");
+    const value = toArray(layer?.product_ingredients ?? layer?.notes).join(", ");
     return { ...note, value: value || note.value };
   });
 

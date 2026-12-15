@@ -28,6 +28,7 @@ export default function Navbar({ variant = "dark", activeHref = "/" }) {
           alt="d'Aamour Logo"
           width={66}
           height={40}
+          loading="eager"
           className={`h-10 w-[65.83px] ${isLight ? "brightness-0" : ""}`}
         />
       </Link>

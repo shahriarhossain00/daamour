@@ -2,12 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
-
-const images = [
-  "/images/products/perfume-01.png",
-  "/images/products/perfume-02.png",
-  "/images/products/perfume-03.png",
-];
+import { isRemote } from "@/lib/api";
 
 function SliderArrow({ direction, onClick }) {
   const isPrevious = direction === "previous";
@@ -33,50 +28,61 @@ function SliderArrow({ direction, onClick }) {
   );
 }
 
-export default function ProductSlider() {
-  const [activeIndex, setActiveIndex] = useState(2);
+export default function ProductSlider({ images, name }) {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const count = images.length;
+  const hasMany = count > 1;
 
-  const getImageIndex = (offset) => (activeIndex + offset + images.length) % images.length;
+  const getImageIndex = (offset) => (activeIndex + offset + count) % count;
 
   const changeSlide = (direction) => {
-    setActiveIndex((current) => (current + direction + images.length) % images.length);
+    setActiveIndex((current) => (current + direction + count) % count);
   };
 
-  const renderThumbnail = (offset) => (
-    <div
-      key={offset}
-      className="relative flex size-[219px] shrink-0 items-center justify-center rounded-xl border border-black/10 bg-white"
-    >
-      <Image
-        src={images[getImageIndex(offset)]}
-        alt="Perfume preview"
-        width={186}
-        height={186}
-        className="h-[186px] w-[186px] object-contain"
-      />
-    </div>
-  );
+  const renderThumbnail = (offset) => {
+    const src = images[getImageIndex(offset)];
+
+    return (
+      <div
+        key={offset}
+        className="relative flex size-[219px] shrink-0 items-center justify-center rounded-xl border border-black/10 bg-white"
+      >
+        <Image
+          src={src}
+          alt={`${name} preview`}
+          width={186}
+          height={186}
+          unoptimized={isRemote(src)}
+          className="h-[186px] w-[186px] object-contain"
+        />
+      </div>
+    );
+  };
 
   return (
     <div className="flex w-full items-center justify-center gap-[34px] overflow-hidden">
-      <div className="flex shrink-0 gap-6">{[-2, -1].map(renderThumbnail)}</div>
+      {hasMany && <div className="flex shrink-0 gap-6">{[-2, -1].map(renderThumbnail)}</div>}
 
       <div className="relative h-[610px] w-[544px] shrink-0">
         <Image
           key={activeIndex}
           src={images[activeIndex]}
-          alt="Selected perfume"
+          alt={`${name} perfume`}
           width={518}
           height={620}
+          unoptimized={isRemote(images[activeIndex])}
           className="animate-slide-fade absolute top-[5px] left-1/2 h-[620px] w-[518px] -translate-x-1/2 object-contain"
         />
 
-        <SliderArrow direction="previous" onClick={() => changeSlide(-1)} />
-
-        <SliderArrow direction="next" onClick={() => changeSlide(1)} />
+        {hasMany && (
+          <>
+            <SliderArrow direction="previous" onClick={() => changeSlide(-1)} />
+            <SliderArrow direction="next" onClick={() => changeSlide(1)} />
+          </>
+        )}
       </div>
 
-      <div className="flex shrink-0 gap-6">{[1, 2].map(renderThumbnail)}</div>
+      {hasMany && <div className="flex shrink-0 gap-6">{[1, 2].map(renderThumbnail)}</div>}
     </div>
   );
 }

@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { productGallery } from "@/data/productDetails";
+import { isRemote } from "@/lib/api";
 
 function GalleryArrow({ direction, onClick }) {
   const isPrevious = direction === "previous";
@@ -29,9 +29,9 @@ function GalleryArrow({ direction, onClick }) {
   );
 }
 
-export default function ProductGallery({ className = "" }) {
+export default function ProductGallery({ images, name, className = "" }) {
   const [activeIndex, setActiveIndex] = useState(0);
-  const count = productGallery.length;
+  const count = images.length;
 
   const changeImage = (step) => setActiveIndex((current) => (current + step + count) % count);
 
@@ -40,44 +40,52 @@ export default function ProductGallery({ className = "" }) {
       <div className="relative aspect-square w-full">
         <Image
           key={activeIndex}
-          src={productGallery[activeIndex]}
-          alt="Noir Elixir perfume bottle"
+          src={images[activeIndex]}
+          alt={`${name} perfume bottle`}
           width={620}
           height={620}
           priority
+          unoptimized={isRemote(images[activeIndex])}
           className="animate-slide-fade size-full object-contain"
         />
-        <GalleryArrow direction="previous" onClick={() => changeImage(-1)} />
-        <GalleryArrow direction="next" onClick={() => changeImage(1)} />
+        {count > 1 && (
+          <>
+            <GalleryArrow direction="previous" onClick={() => changeImage(-1)} />
+            <GalleryArrow direction="next" onClick={() => changeImage(1)} />
+          </>
+        )}
       </div>
 
-      <ul className="grid grid-cols-4 gap-[15px] md:gap-2">
-        {productGallery.slice(1).map((image, index) => {
-          const imageIndex = index + 1;
-          const isActive = imageIndex === activeIndex;
-          return (
-            <li key={imageIndex}>
-              <button
-                type="button"
-                aria-label={`Show image ${imageIndex + 1}`}
-                aria-pressed={isActive}
-                onClick={() => setActiveIndex(imageIndex)}
-                className={`flex aspect-square w-full cursor-pointer items-center justify-center rounded-lg border bg-white transition-colors ${
-                  isActive ? "border-[#202020]" : "border-black/10"
-                }`}
-              >
-                <Image
-                  src={image}
-                  alt=""
-                  width={160}
-                  height={160}
-                  className="size-[80%] object-contain"
-                />
-              </button>
-            </li>
-          );
-        })}
-      </ul>
+      {count > 1 && (
+        <ul className="grid grid-cols-4 gap-[15px] md:gap-2">
+          {images.slice(1).map((image, index) => {
+            const imageIndex = index + 1;
+            const isActive = imageIndex === activeIndex;
+            return (
+              <li key={imageIndex}>
+                <button
+                  type="button"
+                  aria-label={`Show image ${imageIndex + 1}`}
+                  aria-pressed={isActive}
+                  onClick={() => setActiveIndex(imageIndex)}
+                  className={`flex aspect-square w-full cursor-pointer items-center justify-center rounded-lg border bg-white transition-colors ${
+                    isActive ? "border-[#202020]" : "border-black/10"
+                  }`}
+                >
+                  <Image
+                    src={image}
+                    alt=""
+                    width={160}
+                    height={160}
+                    unoptimized={isRemote(image)}
+                    className="size-[80%] object-contain"
+                  />
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      )}
     </div>
   );
 }

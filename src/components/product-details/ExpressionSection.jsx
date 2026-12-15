@@ -1,14 +1,9 @@
 import ProductCard from "@/components/ui/ProductCard";
 import AllProductsLink from "@/components/ui/AllProductsLink";
-import { recommendedProducts } from "@/data/products";
 
-const mobileExtra = {
-  ...recommendedProducts[0],
-  id: `${recommendedProducts[0].id}-mobile`,
-  slug: recommendedProducts[0].id,
-};
+export default function ExpressionSection({ products = [] }) {
+  if (products.length === 0) return null;
 
-export default function ExpressionSection() {
   return (
     <section className="section-x w-full bg-[#FDF6F6] py-10 text-[#202020] md:bg-white md:pt-12 md:pb-10 lg:bg-[#FDF6F6] lg:pt-[52px] lg:pb-16">
       <div className="flex w-full flex-col gap-2 lg:flex-row lg:items-start lg:justify-between lg:gap-8">
@@ -24,13 +19,8 @@ export default function ExpressionSection() {
       </div>
 
       <ul className="mt-6 grid w-full grid-cols-2 gap-x-3 gap-y-[11px] md:grid-cols-3 md:gap-4 lg:mt-12 lg:gap-6">
-        {[...recommendedProducts, mobileExtra].map((product, index) => (
-          <li
-            key={product.id}
-            data-reveal="up"
-            style={{ "--reveal-delay": `${index * 150}ms` }}
-            className={product === mobileExtra ? "md:hidden" : ""}
-          >
+        {products.map((product, index) => (
+          <li key={product.id} data-reveal="up" style={{ "--reveal-delay": `${index * 150}ms` }}>
             <ProductCard product={product} />
           </li>
         ))}

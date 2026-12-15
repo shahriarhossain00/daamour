@@ -2,9 +2,6 @@ import Navbar from "@/components/layout/Navbar";
 import ProductSlider from "@/components/product-details/ProductSlider";
 import ProductGallery from "@/components/product-details/ProductGallery";
 
-const description =
-  "A rich unisex fragrance where luminous spice meets warm florals and deep, sensual woods.";
-
 function ProductInfoCard({ title, description, icon }) {
   return (
     <div className="w-[316px] overflow-hidden rounded-xl bg-[#FDF6F6]">
@@ -55,7 +52,9 @@ const howToUseTitle = (
   </>
 );
 
-export default function ProductDetailsHero() {
+export default function ProductDetailsHero({ product }) {
+  const families = product.familyNames.slice(0, 2);
+
   return (
     <section className="relative w-full overflow-hidden bg-white text-[#202020] lg:min-h-[924px]">
       <div className="animate-in-down px-4 pt-8 md:px-6 lg:px-14 lg:pt-5">
@@ -68,38 +67,49 @@ export default function ProductDetailsHero() {
           className="animate-in-down flex flex-col gap-2 text-center md:col-start-2 md:row-start-1 md:text-left"
         >
           <h1 className="font-(family-name:--font-cormorant) text-4xl leading-none font-medium md:text-[40px]">
-            Noir Elixir
+            {product.name}
           </h1>
-          <p className="text-sm leading-[normal]">{description}</p>
+          <p className="text-sm leading-[normal]">{product.description}</p>
         </div>
 
         <div
           style={{ "--anim-delay": "400ms" }}
           className="animate-in-zoom md:col-start-1 md:row-span-3 md:row-start-1"
         >
-          <ProductGallery />
+          <ProductGallery images={product.images} name={product.name} />
         </div>
 
         <div
           style={{ "--anim-delay": "600ms" }}
           className="animate-in-up grid grid-cols-[1fr_auto] gap-x-4 gap-y-2 md:col-start-2 md:grid-cols-[186px_1fr] md:border-b md:border-[#202020]/10 md:pb-4"
         >
-          <p className="text-sm leading-[normal]">100 ML - Unisex</p>
+          <p className="text-sm leading-[normal]">{product.meta}</p>
           <p className="flex items-center gap-1.5 text-xs leading-[normal] md:row-span-2 md:flex-col md:items-start md:gap-2">
-            <span>Woody</span>
-            <span aria-hidden="true" className="size-1 rounded-full bg-[#D9D9D9] md:hidden" />
-            <span>Amber</span>
+            {families.map((name, index) => (
+              <span key={name} className="flex items-center gap-1.5">
+                {index > 0 && (
+                  <span aria-hidden="true" className="size-1 rounded-full bg-[#D9D9D9] md:hidden" />
+                )}
+                {name}
+              </span>
+            ))}
           </p>
-          <p className="text-[32px] leading-tight font-medium">৳2,650.00</p>
+          <p className="text-[32px] leading-tight font-medium">{product.price}</p>
         </div>
 
-        <div
-          style={{ "--anim-delay": "800ms" }}
-          className="animate-in-up flex flex-col gap-4 md:col-start-2"
-        >
-          <CompactInfoCard title="Benefit's" description={description} />
-          <CompactInfoCard title={howToUseTitle} description={description} />
-        </div>
+        {(product.benefits || product.howToUse) && (
+          <div
+            style={{ "--anim-delay": "800ms" }}
+            className="animate-in-up flex flex-col gap-4 md:col-start-2"
+          >
+            {product.benefits && (
+              <CompactInfoCard title="Benefit's" description={product.benefits} />
+            )}
+            {product.howToUse && (
+              <CompactInfoCard title={howToUseTitle} description={product.howToUse} />
+            )}
+          </div>
+        )}
       </div>
 
       <div className="mt-[37px] hidden flex-col items-center gap-2 px-4 text-center lg:flex">
@@ -107,14 +117,14 @@ export default function ProductDetailsHero() {
           style={{ "--anim-delay": "200ms" }}
           className="animate-in-down font-(family-name:--font-cormorant) text-[56px] leading-none font-medium"
         >
-          Noir Elixir
+          {product.name}
         </h1>
 
         <p
           style={{ "--anim-delay": "400ms" }}
           className="animate-in-up w-full max-w-[432px] text-base leading-[normal]"
         >
-          {description}
+          {product.description}
         </p>
       </div>
 
@@ -123,37 +133,44 @@ export default function ProductDetailsHero() {
           style={{ "--anim-delay": "800ms" }}
           className="animate-in-left absolute top-0 right-[calc(50%+306px)] z-10 hidden w-[174px] flex-col gap-2 lg:flex"
         >
-          <p className="text-base leading-[22px]">100 ML - Unisex</p>
+          <p className="text-base leading-[22px]">{product.meta}</p>
 
-          <p className="text-[32px] leading-tight font-medium">৳2,650.00</p>
+          <p className="text-[32px] leading-tight font-medium">{product.price}</p>
         </div>
 
         <div
           style={{ "--anim-delay": "800ms" }}
           className="animate-in-right absolute top-0 left-[calc(50%+306px)] z-10 hidden flex-col gap-2 lg:flex"
         >
-          <p className="text-base leading-[normal]">Woody</p>
-          <p className="text-base leading-[normal]">Amber</p>
+          {families.map((name) => (
+            <p key={name} className="text-base leading-[normal]">
+              {name}
+            </p>
+          ))}
         </div>
 
         <div style={{ "--anim-delay": "500ms" }} className="animate-in-zoom">
-          <ProductSlider />
+          <ProductSlider images={product.images} name={product.name} />
         </div>
       </div>
 
-      <div
-        style={{ "--anim-delay": "1100ms" }}
-        className="animate-in-up absolute right-[calc(50%+306px)] bottom-[92px] hidden lg:block"
-      >
-        <ProductInfoCard title="Benefit's" description={description} icon="arrow" />
-      </div>
+      {product.benefits && (
+        <div
+          style={{ "--anim-delay": "1100ms" }}
+          className="animate-in-up absolute right-[calc(50%+306px)] bottom-[92px] hidden lg:block"
+        >
+          <ProductInfoCard title="Benefit's" description={product.benefits} icon="arrow" />
+        </div>
+      )}
 
-      <div
-        style={{ "--anim-delay": "1250ms" }}
-        className="animate-in-up absolute bottom-[92px] left-[calc(50%+306px)] hidden lg:block"
-      >
-        <ProductInfoCard title={howToUseTitle} description={description} icon="question" />
-      </div>
+      {product.howToUse && (
+        <div
+          style={{ "--anim-delay": "1250ms" }}
+          className="animate-in-up absolute bottom-[92px] left-[calc(50%+306px)] hidden lg:block"
+        >
+          <ProductInfoCard title={howToUseTitle} description={product.howToUse} icon="question" />
+        </div>
+      )}
     </section>
   );
 }

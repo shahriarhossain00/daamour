@@ -1,7 +1,29 @@
 import Image from "next/image";
 import { noteLayers } from "@/data/productDetails";
+import { isRemote, mediaUrl, toArray } from "@/lib/api";
 
-export default function NotesSection() {
+const fallbackImage = "/images/product-details/notes-bottle.png";
+
+export default function NotesSection({ layers = [], discoverImage = "" }) {
+  const notes = noteLayers
+    .map((meta) => {
+      const layer = layers.find((item) => item.layer_type === meta.id);
+      if (!layer) return null;
+
+      return {
+        ...meta,
+        title: layer.title || meta.title,
+        description: layer.description || "",
+        ingredients: toArray(layer.product_ingredients),
+        icon: mediaUrl(layer.small_pic) || meta.icon,
+      };
+    })
+    .filter(Boolean);
+
+  if (notes.length === 0) return null;
+
+  const bottle = discoverImage || fallbackImage;
+
   return (
     <section className="section-x w-full bg-[#FDF6F6] py-10 text-[#202020] md:py-12 lg:pt-[54px] lg:pb-[57px]">
       <h2
@@ -27,7 +49,7 @@ export default function NotesSection() {
           />
 
           <ol className="flex flex-col gap-4 lg:gap-10">
-            {noteLayers.map((note, index) => (
+            {notes.map((note, index) => (
               <li
                 key={note.id}
                 data-reveal="left"
@@ -40,6 +62,7 @@ export default function NotesSection() {
                     alt=""
                     width={note.iconSize.width}
                     height={note.iconSize.height}
+                    unoptimized={isRemote(note.icon)}
                     className="hidden h-6 w-auto shrink-0 object-contain lg:block"
                   />
                   <p className="flex flex-col gap-1 whitespace-nowrap lg:gap-0.5">
@@ -77,10 +100,11 @@ export default function NotesSection() {
         </div>
 
         <Image
-          src="/images/product-details/notes-bottle.png"
-          alt="Perfume bottle with orchid flowers"
+          src={bottle}
+          alt="Perfume layers"
           width={435}
           height={533}
+          unoptimized={isRemote(bottle)}
           data-reveal="right"
           className="order-first aspect-[361/320] w-full shrink-0 rounded-xl object-cover md:order-none md:aspect-auto md:h-[433px] md:w-auto md:flex-1 lg:aspect-[435/533] lg:h-auto lg:w-[435px] lg:flex-none lg:rounded-lg"
         />

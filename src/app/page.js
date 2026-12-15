@@ -11,9 +11,12 @@ async function getBestSeller() {
   const id = typeof record?.products === "object" ? record.products?.id : record?.products;
   if (!id) return { product: null, layers: [] };
 
-  const product = record.product_details ?? (await orNull(api.products.get(id)));
+  const [product, layers] = await Promise.all([
+    record.product_details ?? orNull(api.products.get(id)),
+    orNull(api.products.layers(id)),
+  ]);
 
-  return { product, layers: product?.fragrance_layers };
+  return { product, layers: toArray(layers) };
 }
 
 export default async function Home() {
