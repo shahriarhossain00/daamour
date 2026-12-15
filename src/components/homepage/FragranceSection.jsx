@@ -53,6 +53,7 @@ export default function FragranceSection() {
       <div className="absolute top-[0.398%] left-[-157.761%] h-[114.874%] w-[391.094%] md:top-[-5.167%] md:left-[-56.901%] md:h-[149.167%] md:w-[206.901%] lg:hidden">
         <Image
           src="/images/homepage/fragrance-bg-full.png"
+          loading="eager"
           alt=""
           fill
           sizes="(min-width: 768px) 207vw, 392vw"

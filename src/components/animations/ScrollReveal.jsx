@@ -30,8 +30,7 @@ export default function ScrollReveal() {
   const pathname = usePathname();
 
   useEffect(() => {
-    const hidden = () =>
-      [...document.querySelectorAll("[data-reveal]")].filter((element) => !revealed.has(element));
+    const watched = new WeakSet();
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -45,19 +44,31 @@ export default function ScrollReveal() {
       { threshold: 0.01 },
     );
 
-    hidden().forEach((element) => observer.observe(element));
+    const watchAll = () => {
+      document.querySelectorAll("[data-reveal]").forEach((element) => {
+        if (revealed.has(element) || watched.has(element)) return;
+        watched.add(element);
+        observer.observe(element);
+      });
+    };
+
+    watchAll();
+
+    const mutations = new MutationObserver(watchAll);
+    mutations.observe(document.body, { childList: true, subtree: true });
 
     const revealAllAtPageEnd = () => {
       const atEnd =
         window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
 
-      if (atEnd) hidden().forEach(reveal);
+      if (atEnd) document.querySelectorAll("[data-reveal]").forEach(reveal);
     };
 
     window.addEventListener("scroll", revealAllAtPageEnd, { passive: true });
 
     return () => {
       observer.disconnect();
+      mutations.disconnect();
       window.removeEventListener("scroll", revealAllAtPageEnd);
     };
   }, [pathname]);

@@ -31,3 +31,19 @@ body {
     cursor: pointer;
   }
 }
+@keyframes page-in {
+  from {
+    opacity: 0;
+    filter: blur(12px);
+  }
+}
+
+.page-in {
+  animation: page-in 0.6s ease-out backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-in {
+    animation: none;
+  }
+}

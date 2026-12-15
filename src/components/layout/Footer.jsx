@@ -10,6 +10,16 @@ const footerLinks = [
   { label: "Story", href: "/story", desktopOrder: "md:order-4" },
 ];
 
+const routes = {
+  home: "/",
+  fragrance: "/fragrances",
+  fragrances: "/fragrances",
+  product: "/product",
+  products: "/products",
+  story: "/story",
+  contact: "/contact",
+};
+
 const socialIcons = [
   { name: "Facebook", icon: "/icons/facebook.svg", field: "fb_link" },
   { name: "Instagram", icon: "/icons/instagram.svg", field: "insta_link" },
@@ -32,9 +42,18 @@ function LinkIcon() {
 }
 
 function getLinks(data) {
-  const entries = Object.entries(data?.footer_links ?? {});
-  if (!entries.length) return footerLinks;
-  return entries.map(([label, href]) => ({ label: capitalize(label), href, desktopOrder: "" }));
+  const raw = data?.footer_links;
+  const items = Array.isArray(raw)
+    ? raw.map((label) => [String(label), routes[String(label).toLowerCase()] ?? "/"])
+    : Object.entries(raw ?? {});
+
+  if (!items.length) return footerLinks;
+
+  return items.map(([label, href], index) => ({
+    label: capitalize(label),
+    href,
+    desktopOrder: footerLinks[index]?.desktopOrder ?? "",
+  }));
 }
 
 function getSocials(data) {
@@ -60,6 +79,7 @@ export default async function Footer() {
         src={logo}
         alt="d'Aamour"
         unoptimized={isRemote(logo)}
+        style={{ height: "auto" }}
         width={229}
         height={139}
         data-reveal="zoom"
@@ -96,11 +116,17 @@ export default async function Footer() {
       <div
         data-reveal="up"
         style={{ "--reveal-delay": "200ms" }}
-        className="absolute top-[227px] left-[calc(50%+16.5px)] flex flex-col gap-2 md:top-[316px] md:left-[calc(75%-55px)] md:gap-3 lg:top-[21.319vw] lg:left-[66.111vw] lg:gap-[1.111vw]"
+        className="absolute top-[227px] left-[calc(50%+16.5px)] flex w-[164px] flex-col gap-2 md:top-[316px] md:left-[calc(75%-55px)] md:w-auto md:gap-3 lg:top-[21.319vw] lg:left-[66.111vw] lg:gap-[1.111vw]"
       >
         <h3 className={headingClass}>Contact</h3>
-        <p className="text-xs leading-[normal] whitespace-nowrap md:text-base lg:text-[1.111vw]">
-          Email Us: {data?.email ?? "Info@d’Aamour.Com"}
+        <p className="flex flex-col text-xs leading-[normal] md:flex-row md:gap-1 md:whitespace-nowrap md:text-base lg:text-[1.111vw]">
+          <span>Email Us:</span>
+          <a
+            href={`mailto:${data?.email ?? "info@daamour.com"}`}
+            className="break-all md:break-normal"
+          >
+            {data?.email ?? "Info@d’Aamour.Com"}
+          </a>
         </p>
       </div>
 
@@ -141,7 +167,12 @@ export default async function Footer() {
                 {icon}
               </a>
             ) : (
-              <button key={social.name} type="button" aria-label={social.name} className={className}>
+              <button
+                key={social.name}
+                type="button"
+                aria-label={social.name}
+                className={className}
+              >
                 {icon}
               </button>
             );

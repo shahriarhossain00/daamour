@@ -1,4 +1,4 @@
-import HeroSection from "@/components/homepage/HeroSection";
+﻿import HeroSection from "@/components/homepage/HeroSection";
 import RecommendedProducts from "@/components/homepage/RecommendedProducts";
 import AboutSection from "@/components/homepage/AboutSection";
 import BestSeller from "@/components/homepage/BestSeller";
@@ -13,7 +13,7 @@ async function getBestSeller() {
 
   const product = record.product_details ?? (await orNull(api.products.get(id)));
 
-  return { product, layers: [] };
+  return { product, layers: product?.fragrance_layers };
 }
 
 export default async function Home() {

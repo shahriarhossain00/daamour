@@ -62,7 +62,7 @@ export const dashboardGroups = [
           { name: "insta_link", label: "Instagram Link", type: "url" },
           { name: "twitter_link", label: "Twitter Link", type: "url" },
           { name: "ticktock_link", label: "TikTok Link", type: "url" },
-          { name: "footer_links", label: "Footer Links", type: "links", required: true },
+          { name: "footer_links", label: "Footer Links", type: "tags", required: true },
           { name: "footer_logo", label: "Footer Logo", type: "image", required: true },
           { name: "daamour_logo", label: "Footer Image", type: "image", required: true },
         ],

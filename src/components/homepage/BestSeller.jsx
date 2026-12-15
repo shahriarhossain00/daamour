@@ -6,19 +6,19 @@ const notes = [
   {
     title: "Top",
     value: "Bergamot, Pink Pepper",
-    mobileWidth: "w-[67px]",
+    mobileAlign: "items-start text-left",
     position: "md:top-0 md:left-[21px] lg:top-[111px] lg:left-[54px]",
   },
   {
     title: "Heart",
     value: "Neroli, Jasmine",
-    mobileWidth: "w-[50px]",
+    mobileAlign: "items-center text-center",
     position: "md:top-[114px] md:left-0 lg:top-[225px] lg:left-0",
   },
   {
     title: "Base",
     value: "Cedarwood, Musk",
-    mobileWidth: "w-[63px]",
+    mobileAlign: "items-end text-right",
     position: "md:top-[228px] md:left-[34px] lg:top-[339px] lg:left-[54px]",
   },
 ];
@@ -40,7 +40,7 @@ export default function BestSeller({ product, layers = [] }) {
 
   return (
     <section className="w-full overflow-hidden bg-[#FDF6F6]">
-      <div className="relative mx-auto h-[702px] w-full max-w-[1440px] md:h-[447px] lg:h-[496px] lg:max-w-none">
+      <div className="relative mx-auto h-[740px] w-full max-w-[1440px] md:h-[447px] lg:h-[496px] lg:max-w-none">
         <div
           data-reveal="left"
           className="absolute top-8 left-1/2 flex w-[361px] -translate-x-1/2 flex-col items-start gap-4 md:top-[calc(50%-16px)] md:left-6 md:w-[226px] md:translate-x-0 md:-translate-y-1/2 md:gap-8 lg:top-[61px] lg:left-[8.333vw] lg:w-[423px] lg:translate-y-0 lg:gap-12"
@@ -121,12 +121,12 @@ export default function BestSeller({ product, layers = [] }) {
           {items.map((note) => (
             <div
               key={note.title}
-              className={`absolute hidden flex-col gap-1 md:flex lg:w-[146px] ${note.position}`}
+              className={`absolute hidden flex-col gap-1 md:flex md:w-[110px] lg:w-[146px] ${note.position}`}
             >
               <span className="text-sm leading-[normal] font-medium text-[#202020] lg:text-base">
                 {note.title}
               </span>
-              <span className="text-xs leading-[normal] whitespace-nowrap text-[#737373] lg:text-sm">
+              <span className="text-xs leading-[normal] text-[#737373] lg:text-sm">
                 {note.value}
               </span>
             </div>
@@ -135,22 +135,26 @@ export default function BestSeller({ product, layers = [] }) {
 
         <div
           data-reveal="up"
-          className="absolute top-[591px] left-1/2 flex w-[360px] -translate-x-1/2 items-center justify-between md:hidden"
+          className="absolute top-[591px] left-1/2 flex w-[361px] -translate-x-1/2 items-stretch gap-3 md:hidden"
         >
           {items.map((note, index) => (
             <div key={note.title} className="contents">
-              {index > 0 && <span className="h-12 w-0 border-l border-[#202020]/15" />}
-              <div className={`flex flex-col gap-1 ${note.mobileWidth}`}>
+              {index > 0 && (
+                <span className="w-0 shrink-0 self-stretch border-l border-[#202020]/15" />
+              )}
+              <div className={`flex min-w-0 flex-1 flex-col gap-1 ${note.mobileAlign}`}>
                 <span className="text-sm leading-[normal] font-medium text-[#202020]">
                   {note.title}
                 </span>
-                <span className="text-xs leading-[normal] text-[#737373]">{note.value}</span>
+                <span className="text-xs leading-[normal] break-words text-[#737373]">
+                  {note.value}
+                </span>
               </div>
             </div>
           ))}
         </div>
 
-        <div className="absolute top-[662px] left-1/2 flex -translate-x-1/2 items-center gap-2.5 md:top-[391px] lg:top-[427px]">
+        <div className="absolute top-[705px] left-1/2 flex -translate-x-1/2 items-center gap-2.5 md:top-[391px] lg:top-[427px]">
           <span className="size-2 rounded-full border border-[#CCCCCC]" />
           <span className="h-2 w-8 rounded-full bg-[#202020]" />
           <span className="size-2 rounded-full border border-[#CCCCCC]" />

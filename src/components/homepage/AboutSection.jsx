@@ -49,7 +49,9 @@ export default function AboutSection({ data }) {
               {data?.title ?? (
                 <>
                   <span className="font-normal italic lg:block">Know More About</span>{" "}
-                  <span className="tracking-[-0.04em] lg:block lg:tracking-[-0.01em]">d’Aamour</span>
+                  <span className="tracking-[-0.04em] lg:block lg:tracking-[-0.01em]">
+                    d’Aamour
+                  </span>
                 </>
               )}
             </h2>
@@ -74,7 +76,7 @@ export default function AboutSection({ data }) {
         <div className="absolute top-[441px] left-1/2 grid w-[361px] -translate-x-1/2 grid-cols-2 gap-y-6 md:top-[389px] md:flex md:w-auto md:items-center md:gap-14 lg:top-[490px] lg:gap-[88px]">
           {items.map((feature, index) => (
             <div
-              key={feature.label}
+              key={index}
               data-reveal="up"
               style={{ "--reveal-delay": `${index * 120}ms` }}
               className="flex flex-col items-center gap-0.5 md:gap-2"

@@ -1,4 +1,7 @@
-export const API_URL = (process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000").replace(/\/$/, "");
+export const API_URL = (process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000").replace(
+  /\/$/,
+  "",
+);
 
 export const TOKEN_KEY = "daamour_tokens";
 export const AUTH_EVENT = "daamour-auth";
@@ -104,11 +107,11 @@ export const api = {
     refresh: (refresh) => request("/api/token/refresh/", { method: "POST", body: { refresh } }),
   },
 
-  hero: singleton("/Hero/hero_page_data/"),
-  footer: singleton("/Hero/footer/"),
-  recommendations: singleton("/Hero/our_recommendations/"),
-  brandStory: singleton("/Hero/brand_story_section/"),
-  bestSellers: singleton("/Hero/our_best_sellers/"),
+  hero: singleton("/Home/hero_page_data/"),
+  footer: singleton("/Home/footer/"),
+  recommendations: singleton("/Home/our_recommendations/"),
+  brandStory: singleton("/Home/brand_story_section/"),
+  bestSellers: singleton("/Home/our_best_sellers/"),
 
   products: {
     list: () => get("/Perfumes/product/"),
@@ -157,7 +160,8 @@ export function formatPrice(price) {
 }
 
 export function productPictures(product) {
-  return toArray(product?.pictures)
+  const list = product?.pictures ?? product?.pics;
+  return toArray(Array.isArray(list) ? list : list ? [list] : [])
     .map((picture) =>
       typeof picture === "string"
         ? { id: null, image: mediaUrl(picture) }
@@ -167,16 +171,21 @@ export function productPictures(product) {
 }
 
 export function toProductCard(product) {
+  const notes = toArray(product.signature_notes);
+  const families = toArray(product.fragrance_families)
+    .map((family) => family?.name)
+    .filter(Boolean);
+
   return {
     id: product.id,
     slug: product.id,
     name: product.name,
-    notes: toArray(product.signature_notes).slice(0, 3),
+    notes: (notes.length ? notes : families).slice(0, 3),
     price: formatPrice(product.price),
     image:
       productPictures(product)[0]?.image ||
       mediaUrl(product.image ?? product.picture) ||
-      "/images/products/perfume-03.png",
+      "/images/products/aurewood.png",
     imageHeight: "100%",
     badge: product.new_arrival ? "New Arrival" : null,
   };

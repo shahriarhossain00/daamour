@@ -1,3 +1,5 @@
+"use client";
+import { useRef, useState } from "react";
 import Image from "next/image";
 import Navbar from "@/components/layout/Navbar";
 import ExploreCollectionButton from "@/components/ui/ExploreCollectionButton";
@@ -13,6 +15,20 @@ export default function HeroSection({ data }) {
   const heroBackground = `url('${background}')`;
   const video = mediaUrl(data?.hero_video);
   const videoText = data?.hero_video_description;
+  const videoRef = useRef(null);
+  const [playing, setPlaying] = useState(true);
+
+  const toggleVideo = () => {
+    const player = videoRef.current;
+    if (!player) return;
+    if (player.paused) {
+      player.play();
+      setPlaying(true);
+    } else {
+      player.pause();
+      setPlaying(false);
+    }
+  };
 
   return (
     <section className="relative aspect-[393/628] w-full overflow-hidden bg-[#07080b] text-white md:aspect-[768/519] lg:aspect-auto lg:h-svh">
@@ -83,11 +99,13 @@ export default function HeroSection({ data }) {
 
       <div
         style={{ "--anim-delay": "1000ms" }}
-        className="animate-in-right absolute top-[48.555%] right-[3.063%] hidden h-62.5 w-67.5 origin-top-right scale-[0.624] md:block lg:top-[47.26%] lg:right-[6.81%] lg:scale-100"
+        className="animate-in-right absolute top-[48.555%] right-[3.063%] hidden h-62.5 w-67.5 origin-top-right scale-[0.624] md:block lg:top-[47.26%] lg:right-[6.81%] lg:scale-100 2xl:scale-[1.25] 2xl:top-[50%]"
       >
         {video ? (
           <video
+            ref={videoRef}
             src={video}
+            suppressHydrationWarning
             autoPlay
             muted
             loop
@@ -107,10 +125,19 @@ export default function HeroSection({ data }) {
         <div className="absolute top-14.25 left-26 inline-flex h-34 w-41.5 items-center -space-x-2.5">
           <button
             type="button"
-            aria-label="View product details"
+            onClick={toggleVideo}
+            aria-label={playing ? "Pause video" : "Play video"}
             className="relative z-10 flex size-10 shrink-0 cursor-pointer items-center rounded-full bg-white/30 p-1"
           >
-            <Image src="/icons/play-icon.svg" alt="" width={32} height={32} />
+            {video && playing ? (
+              <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+                <circle cx="16" cy="16" r="16" fill="#202020" />
+                <rect x="11" y="10" width="3.5" height="12" rx="1" fill="white" />
+                <rect x="17.5" y="10" width="3.5" height="12" rx="1" fill="white" />
+              </svg>
+            ) : (
+              <Image src="/icons/play-icon.svg" alt="" width={32} height={32} />
+            )}
           </button>
 
           <div className="flex size-34 shrink-0 items-center justify-center rounded-full bg-white px-4">

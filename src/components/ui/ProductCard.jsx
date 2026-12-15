@@ -16,8 +16,8 @@ export default function ProductCard({ product }) {
           unoptimized={isRemote(product.image)}
           width={516}
           height={1030}
-          style={{ height: product.imageHeight }}
-          className="pointer-events-none absolute right-0 bottom-0 w-auto max-w-none origin-bottom-right transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+
+          className="pointer-events-none absolute right-0 bottom-0 h-[88%] w-[58%] object-cover object-bottom transition-transform duration-500 ease-out group-hover:scale-[1.04]"
         />
 
         {product.badge && (
