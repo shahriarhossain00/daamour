@@ -3,11 +3,18 @@ import Footer from "@/components/layout/Footer";
 import ProductsHeader from "@/components/products/ProductsHeader";
 import ProductGrid from "@/components/products/ProductGrid";
 import FilterPanel from "@/components/products/FilterPanel";
-import { PRODUCTS_PER_PAGE, getProductsPage, orNull, toProductCard } from "@/lib/api";
+import { PRODUCTS_PER_PAGE, api, getProductsPage, orNull, toArray, toProductCard } from "@/lib/api";
 
 export default async function ProductsPage() {
-  const result = await orNull(getProductsPage(1, PRODUCTS_PER_PAGE));
+  const [result, families] = await Promise.all([
+    orNull(getProductsPage(1, PRODUCTS_PER_PAGE)),
+    orNull(api.families()),
+  ]);
   const products = (result?.items ?? []).map(toProductCard);
+  const familyOptions = toArray(families).map((family) => ({
+    value: family.id,
+    label: family.name,
+  }));
 
   return (
     <main className="min-h-screen bg-white">
@@ -23,7 +30,7 @@ export default async function ProductsPage() {
         footer={<Footer />}
       />
 
-      <FilterPanel />
+      <FilterPanel families={familyOptions} />
     </main>
   );
 }

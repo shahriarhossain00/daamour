@@ -38,7 +38,6 @@ export default function ContactForm() {
 
   function handleSubmit(event) {
     event.preventDefault();
-    
   }
 
   return (

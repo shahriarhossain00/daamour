@@ -1,6 +1,12 @@
 "use server";
 
-import { PRODUCTS_PER_PAGE, getProductsPage, orNull, toProductCard } from "@/lib/api";
+import {
+  PRODUCTS_PER_PAGE,
+  getAllProducts,
+  getProductsPage,
+  orNull,
+  toProductCard,
+} from "@/lib/api";
 
 export async function loadProductsPage(page) {
   const result = await orNull(getProductsPage(page, PRODUCTS_PER_PAGE));
@@ -11,4 +17,9 @@ export async function loadProductsPage(page) {
     page: result.page,
     totalPages: result.totalPages,
   };
+}
+
+export async function loadAllProducts() {
+  const items = await orNull(getAllProducts());
+  return items ? items.map(toProductCard) : null;
 }

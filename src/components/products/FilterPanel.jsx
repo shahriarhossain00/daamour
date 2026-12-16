@@ -23,19 +23,7 @@ const sortOptions = [
 const genderOptions = [
   { value: "women", label: "For Women" },
   { value: "men", label: "For Men" },
-  { value: "universal", label: "Universal" },
-];
-
-const familyOptions = [
-  { value: "floral", label: "Floral" },
-  { value: "woody", label: "Woody" },
-  { value: "amber", label: "Amber" },
-  { value: "chypre", label: "Chypre" },
-  { value: "leather", label: "Leather" },
-  { value: "aldehyde", label: "Aldehyde" },
-  { value: "spicy", label: "Spicy" },
-  { value: "gourmand", label: "Gourmand" },
-  { value: "fougere", label: "Fougere" },
+  { value: "unisex", label: "Universal" },
 ];
 
 function FilterSection({ id, title, children }) {
@@ -87,7 +75,7 @@ function OptionRow({ type, name, label, checked, onChange }) {
   );
 }
 
-export default function FilterPanel() {
+export default function FilterPanel({ families: familyOptions = [] }) {
   const dispatch = useDispatch();
   const { isOpen, sortBy, gender, families } = useSelector((state) => state.productFilter);
 
@@ -147,18 +135,20 @@ export default function FilterPanel() {
           ))}
         </FilterSection>
 
-        <FilterSection id="filter-family" title="Fragrance Family">
-          {familyOptions.map((option) => (
-            <OptionRow
-              key={option.value}
-              type="checkbox"
-              name="family"
-              label={option.label}
-              checked={families.includes(option.value)}
-              onChange={() => dispatch(toggleFamily(option.value))}
-            />
-          ))}
-        </FilterSection>
+        {familyOptions.length > 0 && (
+          <FilterSection id="filter-family" title="Fragrance Family">
+            {familyOptions.map((option) => (
+              <OptionRow
+                key={option.value}
+                type="checkbox"
+                name="family"
+                label={option.label}
+                checked={families.includes(option.value)}
+                onChange={() => dispatch(toggleFamily(option.value))}
+              />
+            ))}
+          </FilterSection>
+        )}
       </div>
     </Drawer>
   );

@@ -58,19 +58,21 @@ function Divider() {
   return <span aria-hidden="true" className="hidden h-6 w-px bg-[#202020]/10 lg:block" />;
 }
 
-export default function ContactInfoBar() {
+export default function ContactInfoBar({ info, links }) {
+  const email = info?.email || "support@daamour.com";
+
   return (
     <section className="section-x w-full bg-white py-8 md:py-10 lg:py-[2.78vw]">
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:flex lg:flex-nowrap lg:items-center lg:justify-between">
         <InfoItem icon={<LocationIcon />} label="Address">
-          Office Location Goes Here
+          {info?.address || "Office Location Goes Here"}
         </InfoItem>
 
         <Divider />
 
         <InfoItem icon={<MailIcon />} label="You can email here" delay="150ms">
-          <a href="mailto:support@daamour.com" className="hover:underline">
-            support@daamour.com
+          <a href={`mailto:${email}`} className="hover:underline">
+            {email}
           </a>
         </InfoItem>
 
@@ -81,7 +83,7 @@ export default function ContactInfoBar() {
           style={{ "--reveal-delay": "300ms" }}
           className="md:col-span-2 lg:col-auto"
         >
-          <SocialLinks variant="onLight" />
+          <SocialLinks links={links} variant="onLight" />
         </div>
       </div>
     </section>

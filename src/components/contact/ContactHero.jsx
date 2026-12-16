@@ -1,8 +1,13 @@
 import Image from "next/image";
 import Navbar from "@/components/layout/Navbar";
 import SocialLinks from "@/components/contact/SocialLinks";
+import { isRemote, mediaUrl } from "@/lib/api";
 
-export default function ContactHero() {
+export default function ContactHero({ data, links }) {
+  const words = (data?.title || "Get In Touch").trim().split(" ");
+  const lastWord = words.pop();
+  const banner = mediaUrl(data?.banner_image) || "/images/contact/Hero-2.png";
+
   return (
     <section className="w-full bg-[#fdf6f6] text-[#202020]">
       <div className="animate-in-down px-4 py-4 md:px-6 lg:px-[3.89%]">
@@ -26,20 +31,20 @@ export default function ContactHero() {
               style={{ "--anim-delay": "200ms" }}
               className="animate-in-left font-['Cormorant_Garamond',serif] text-4xl leading-none md:text-[2.75rem] lg:text-[length:clamp(2.25rem,3.89vw,4.5rem)]"
             >
-              <span className="font-medium">Get In </span>
-              <i className="font-normal">Touch</i>
+              {words.length > 0 && <span className="font-medium">{words.join(" ")} </span>}
+              <i className="font-normal">{lastWord}</i>
             </h1>
 
             <p
               style={{ "--anim-delay": "400ms" }}
               className="animate-in-left font-['Manrope',sans-serif] text-xs md:text-sm lg:text-[length:clamp(0.875rem,1.11vw,1.25rem)]"
             >
-              Have questions about our products, skincare routines, collaborations, or orders? Our
-              team is here to help you with everything you need. At skin’O, we believe every
-              skincare journey deserves support, care, and real communication.
+              {data?.description ||
+                "Have questions about our products, skincare routines, collaborations, or orders? Our team is here to help you with everything you need. At skin’O, we believe every skincare journey deserves support, care, and real communication."}
             </p>
 
             <SocialLinks
+              links={links}
               variant="onDark"
               style={{ "--anim-delay": "600ms" }}
               className="animate-in-up mt-3 md:mt-1"
@@ -51,8 +56,9 @@ export default function ContactHero() {
             className="animate-in-right relative ml-auto h-[210px] w-[90%] md:absolute md:top-0 md:right-0 md:bottom-0 md:ml-0 md:h-full md:w-[42%] lg:w-[34.44vw]"
           >
             <Image
-              src="/images/contact/Hero-2.png"
+              src={banner}
               alt="Perfume bottle on a dark background"
+              unoptimized={isRemote(banner)}
               fill
               priority
               sizes="(min-width: 1024px) 35vw, (min-width: 768px) 42vw, 70vw"

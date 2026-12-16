@@ -2,12 +2,8 @@ import Image from "next/image";
 
 const MAP_IMAGE = "/images/contact/Map.png";
 const PLACE_NAME = "The Beauty Science";
-const ADDRESS =
+const DEFAULT_ADDRESS =
   "Chardike Limited, Floor 11 (Lift 10), 163-164, Sonargaon Road, Hatirpool, Dhaka 1205";
-
-const mapsQuery = encodeURIComponent(`${PLACE_NAME}, ${ADDRESS}`);
-const VIEW_ON_MAP_URL = `https://www.google.com/maps/search/?api=1&query=${mapsQuery}`;
-const DIRECTIONS_URL = `https://www.google.com/maps/dir/?api=1&destination=${mapsQuery}`;
 
 function StarIcon() {
   return (
@@ -25,7 +21,9 @@ function DirectionsIcon() {
   );
 }
 
-export default function ContactLocation() {
+export default function ContactLocation({ address = DEFAULT_ADDRESS }) {
+  const mapsQuery = encodeURIComponent(`${PLACE_NAME}, ${address}`);
+
   return (
     <section className="section-x w-full bg-white pb-8 md:pb-10 lg:pt-[2.78vw] lg:pb-[2.78vw]">
       <div data-reveal="up" className="relative flex flex-col gap-4 md:gap-6">
@@ -45,7 +43,7 @@ export default function ContactLocation() {
               {PLACE_NAME}
             </b>
             <p className="font-['Manrope',sans-serif] text-xs leading-5 tracking-[-0.02em] lg:text-[length:clamp(0.75rem,0.97vw,1rem)]">
-              {ADDRESS}
+              {address}
             </p>
 
             <div className="flex flex-wrap items-center gap-2 font-['Manrope',sans-serif]">
@@ -64,7 +62,7 @@ export default function ContactLocation() {
           </div>
 
           <a
-            href={VIEW_ON_MAP_URL}
+            href={`https://www.google.com/maps/search/?api=1&query=${mapsQuery}`}
             target="_blank"
             rel="noopener noreferrer"
             className="w-fit rounded-lg border border-[#6f7f3e] px-4 py-2 font-['Manrope',sans-serif] text-sm transition-colors hover:bg-[#6f7f3e] hover:text-white md:text-base lg:col-start-1 lg:row-start-2"
@@ -73,7 +71,7 @@ export default function ContactLocation() {
           </a>
 
           <a
-            href={DIRECTIONS_URL}
+            href={`https://www.google.com/maps/dir/?api=1&destination=${mapsQuery}`}
             target="_blank"
             rel="noopener noreferrer"
             className="hover-lift flex items-center gap-1.5 font-['Manrope',sans-serif] text-sm leading-[26px] tracking-[-0.02em] md:text-base lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:w-[75px] lg:flex-col lg:gap-1 lg:self-start"

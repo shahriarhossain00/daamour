@@ -4,7 +4,7 @@ const initialState = {
   isOpen: false,
   sortBy: "most-relevant",
   gender: null,
-  families: ["floral"],
+  families: [],
 };
 
 const productFilterSlice = createSlice({

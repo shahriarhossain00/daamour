@@ -29,6 +29,14 @@ export const api = {
   impressions: {
     list: () => get("/Perfumes/product-impression-section/"),
   },
+
+  families: () => get("/Perfumes/fragrance-family/"),
+
+  contact: {
+    hero: () => get("/contact/hero/"),
+    info: () => get("/contact/information/"),
+    links: () => get("/contact/links/"),
+  },
 };
 
 export const orNull = (promise) => promise.catch(() => null);
@@ -73,7 +81,7 @@ export function toProductCard(product) {
     price: formatPrice(product.price),
     priceValue: Number(product.price) || 0,
     gender: product.gender ?? null,
-    familyIds: toArray(product.fragrance_families),
+    familyIds: toArray(product.fragrance_families).map((family) => family?.id ?? family),
     bestSelling: Boolean(product.best_selling),
     newArrival: Boolean(product.new_arrival),
     image:
@@ -116,7 +124,7 @@ export function toProductDetails(product) {
 export const PRODUCTS_PER_PAGE = 9;
 const PRODUCTS_PATH = "/Perfumes/product/";
 
-async function collectAllProducts() {
+export async function getAllProducts() {
   let items = [];
   let page = 1;
   let data;
@@ -157,7 +165,7 @@ export async function getProductsPage(pageParam = 1, perPage = 9) {
     }
   }
 
-  const all = Array.isArray(first) ? first : await collectAllProducts();
+  const all = Array.isArray(first) ? first : await getAllProducts();
   const totalPages = Math.max(1, Math.ceil(all.length / perPage));
   const page = Math.min(current, totalPages);
 
