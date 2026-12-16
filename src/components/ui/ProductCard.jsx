@@ -5,7 +5,7 @@ import { isRemote } from "@/lib/api";
 export default function ProductCard({ product }) {
   return (
     <Link
-      href={`/products/${product.slug ?? product.id}`}
+      href={`/products/${product.id}`}
       aria-label={`${product.name}, ${product.price}`}
       className="group block rounded-[12.2px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#202020] md:rounded-2xl"
     >
