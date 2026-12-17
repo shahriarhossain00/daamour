@@ -37,7 +37,6 @@ export default function HeroSection({ data }) {
               style={{ "--anim-delay": "300ms" }}
               className="animate-in-left max-w-[361px] font-(family-name:--font-cormorant) text-[32px] leading-none font-medium md:max-w-[520px] md:text-[40px] lg:max-w-[46.806vw] lg:text-[5.833vw]"
             >
-              Born from emotion.
               {titleTop}
               {titleBottom && (
                 <>
