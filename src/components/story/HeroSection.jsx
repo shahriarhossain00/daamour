@@ -48,7 +48,7 @@ export default function HeroSection({ data }) {
 
             <p
               style={{ "--anim-delay": "550ms" }}
-              className="animate-in-left max-w-[361px] text-xs leading-[normal] md:max-w-[420px] md:text-sm lg:max-w-[46.806vw] lg:text-base"
+              className="animate-in-left max-w-[361px] text-xs leading-[normal] font-normal antialiased md:max-w-[420px] md:text-sm lg:max-w-[46.806vw] lg:text-[1.111vw]"
             >
               {data?.description ||
                 "d’Aamour began with a simple belief: fragrance should feel personal. A scent can hold a memory, reflect a mood, and become part of the way we express ourselves."}
