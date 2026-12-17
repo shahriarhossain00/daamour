@@ -3,13 +3,10 @@ import Footer from "@/components/layout/Footer";
 import ProductsHeader from "@/components/products/ProductsHeader";
 import ProductGrid from "@/components/products/ProductGrid";
 import FilterPanel from "@/components/products/FilterPanel";
-import { PRODUCTS_PER_PAGE, api, getProductsPage, orNull, toArray, toProductCard } from "@/lib/api";
+import { api, getProductsPage, orNull, toArray, toProductCard } from "@/lib/api";
 
 export default async function ProductsPage() {
-  const [result, families] = await Promise.all([
-    orNull(getProductsPage(1, PRODUCTS_PER_PAGE)),
-    orNull(api.families()),
-  ]);
+  const [result, families] = await Promise.all([orNull(getProductsPage()), orNull(api.families())]);
   const products = (result?.items ?? []).map(toProductCard);
   const familyOptions = toArray(families).map((family) => ({
     value: family.id,
@@ -26,7 +23,7 @@ export default async function ProductsPage() {
 
       <ProductGrid
         initialProducts={products}
-        totalPages={result?.totalPages ?? 1}
+        hasNext={result?.hasNext ?? false}
         footer={<Footer />}
       />
 

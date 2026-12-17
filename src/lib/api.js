@@ -79,11 +79,7 @@ export function toProductCard(product) {
     name: product.name,
     notes: (notes.length ? notes : familyNames).slice(0, 3),
     price: formatPrice(product.price),
-    priceValue: Number(product.price) || 0,
-    gender: product.gender ?? null,
-    familyIds: toArray(product.fragrance_families).map((family) => family?.id ?? family),
-    bestSelling: Boolean(product.best_selling),
-    newArrival: Boolean(product.new_arrival),
+    
     image:
       productPictures(product)[0]?.image ||
       mediaUrl(product.image ?? product.picture) ||
@@ -121,59 +117,21 @@ export function toProductDetails(product) {
   };
 }
 
-export const PRODUCTS_PER_PAGE = 9;
-const PRODUCTS_PATH = "/Perfumes/product/";
+const PRODUCTS_PATH = "/Perfumes/get-products-for-home/";
 
-export async function getAllProducts() {
-  let items = [];
-  let page = 1;
-  let data;
+const orderingParams = {
+  "best-selling": "-best_selling,-created_at,id",
+  "new-arrival": "-new_arrival,-created_at,id",
+  "price-low-high": "price,id",
+  "price-high-low": "-price,id",
+};
 
-  do {
-    data = await get(`${PRODUCTS_PATH}?page=${page}`);
-    if (Array.isArray(data)) return data;
-    items = items.concat(toArray(data));
-    page += 1;
-  } while (data?.next && page <= 100);
+export async function getProductsPage({ page = 1, gender, families = [], sortBy } = {}) {
+  const params = new URLSearchParams({ page: String(page) });
+  if (gender) params.set("gender", gender);
+  families.forEach((id) => params.append("fragrance_families", id));
+  if (orderingParams[sortBy]) params.set("ordering", orderingParams[sortBy]);
 
-  return items;
-}
-
-export async function getProductsPage(pageParam = 1, perPage = 9) {
-  const current = Math.max(1, Number.parseInt(pageParam, 10) || 1);
-
-  let first = null;
-  try {
-    first = await get(`${PRODUCTS_PATH}?page=${current}&page_size=${perPage}`);
-  } catch (error) {
-    if (error?.status !== 404) throw error;
-  }
-
-  if (first && !Array.isArray(first) && Array.isArray(first.results)) {
-    const count = first.count ?? first.results.length;
-    const honored =
-      first.results.length === perPage || (!first.next && current === Math.ceil(count / perPage));
-
-    if (honored) {
-      return {
-        items: first.results,
-        page: current,
-        perPage,
-        total: count,
-        totalPages: Math.max(1, Math.ceil(count / perPage)),
-      };
-    }
-  }
-
-  const all = Array.isArray(first) ? first : await getAllProducts();
-  const totalPages = Math.max(1, Math.ceil(all.length / perPage));
-  const page = Math.min(current, totalPages);
-
-  return {
-    items: all.slice((page - 1) * perPage, page * perPage),
-    page,
-    perPage,
-    total: all.length,
-    totalPages,
-  };
+  const data = await get(PRODUCTS_PATH+"?"+ {params});
+  return { items: toArray(data), hasNext: Boolean(data?.next) };
 }

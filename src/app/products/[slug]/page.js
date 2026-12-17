@@ -29,7 +29,7 @@ async function getExpressionProducts(productId) {
 
   if (similar.length > 0) return similar.slice(0, 3);
 
-  const fallback = await orNull(getProductsPage(1, 4));
+  const fallback = await orNull(getProductsPage());
   return (fallback?.items ?? [])
     .map(toProductCard)
     .filter((item) => String(item.id) !== String(productId))
