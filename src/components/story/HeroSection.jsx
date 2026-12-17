@@ -1,12 +1,19 @@
 import Image from "next/image";
 import Navbar from "@/components/layout/Navbar";
 import ExploreCollectionButton from "@/components/ui/ExploreCollectionButton";
+import { isRemote, mediaUrl, titleLines } from "@/lib/api";
 
-export default function HeroSection() {
+export default function HeroSection({ data }) {
+  const [titleTop, titleBottom] = titleLines(
+    data?.title,
+    "Born from emotion.\nCreated for expression.",
+  );
+  const image = mediaUrl(data?.background_image) || "/images/story/HeroImage.png";
   return (
     <section className="relative flex h-[630px] w-full flex-col overflow-hidden bg-black text-white md:h-[520px] lg:h-svh lg:min-h-[640px]">
       <Image
-        src="/images/story/HeroImage.png"
+        src={image}
+        unoptimized={isRemote(image)}
         alt=""
         fill
         priority
@@ -31,21 +38,26 @@ export default function HeroSection() {
               className="animate-in-left max-w-[361px] font-(family-name:--font-cormorant) text-[32px] leading-none font-medium md:max-w-[520px] md:text-[40px] lg:max-w-[46.806vw] lg:text-[5.833vw]"
             >
               Born from emotion.
-              <br />
-              <span className="font-normal italic">Created for expression.</span>
+              {titleTop}
+              {titleBottom && (
+                <>
+                  <br />
+                  <span className="font-normal italic">{titleBottom}</span>
+                </>
+              )}
             </h1>
 
             <p
               style={{ "--anim-delay": "550ms" }}
               className="animate-in-left max-w-[361px] text-xs leading-[normal] md:max-w-[420px] md:text-sm lg:max-w-[46.806vw] lg:text-base"
             >
-              d’Aamour began with a simple belief: fragrance should feel personal. A scent can hold
-              a memory, reflect a mood, and become part of the way we express ourselves.
+              {data?.description ||
+                "d’Aamour began with a simple belief: fragrance should feel personal. A scent can hold a memory, reflect a mood, and become part of the way we express ourselves."}
             </p>
           </div>
 
           <div style={{ "--anim-delay": "800ms" }} className="animate-in-up">
-            <ExploreCollectionButton />
+            <ExploreCollectionButton label={data?.button_text || "Explore Collection"} />
           </div>
         </div>
       </div>

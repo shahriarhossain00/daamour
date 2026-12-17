@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { isRemote, mediaUrl } from "@/lib/api";
 
 const cards = [
   {
@@ -24,7 +25,27 @@ const cards = [
   },
 ];
 
-export default function FWD() {
+function getCards(data) {
+  if (!data) return cards;
+  const fields = [
+    ["title1", "description_1", "pic_1"],
+    ["title_2", "description_2", "pic_2"],
+    ["title_3", "description_3", "pic_3"],
+  ];
+  return cards.map((card, index) => {
+    const [title, description, pic] = fields[index];
+    return {
+      ...card,
+      title: data[title] || card.title,
+      description: data[description] || card.description,
+      small: mediaUrl(data[pic]) || card.small,
+    };
+  });
+}
+
+export default function FWD({ data }) {
+  const items = getCards(data);
+
   return (
     <section className="section-x w-full overflow-hidden bg-[#fdf6f6] py-10 text-[#202020] md:py-12 lg:pt-[3.89vw] lg:pb-[4vw]">
       <h2
@@ -39,11 +60,11 @@ export default function FWD() {
       </h2>
 
       <div className="grid grid-cols-1 gap-6 md:grid-cols-3 md:gap-4 lg:gap-[1.67vw]">
-        {cards.map((card, index) => (
+        {items.map((card, index) => (
           <article
-            key={card.title}
+            key={index}
             data-reveal="up"
-            style={{ "--reveal-delay": `${150 + index * 150}ms` }}
+            style={{ "--reveal-delay": 150 + index * 150 + "ms" }}
             className="group flex flex-col gap-3 md:gap-4"
           >
             <div className="relative aspect-square w-full overflow-hidden rounded-2xl bg-white shadow-[0_0_0_rgba(32,32,32,0)] transition-shadow duration-500 group-hover:shadow-[0_24px_48px_-16px_rgba(32,32,32,0.28)] motion-reduce:transition-none">
@@ -64,6 +85,7 @@ export default function FWD() {
                 <Image
                   src={card.small}
                   alt={card.alt}
+                  unoptimized={isRemote(card.small)}
                   fill
                   sizes="(min-width: 768px) 16vw, 60vw"
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"

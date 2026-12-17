@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-export default function ExploreCollectionButton({ className = "" }) {
+export default function ExploreCollectionButton({ className = "", label = "Explore Collection" }) {
   return (
     <Link
       href="/products"
@@ -14,7 +14,7 @@ export default function ExploreCollectionButton({ className = "" }) {
         aria-hidden="true"
         className="pointer-events-none absolute -right-3 -bottom-13 size-18 rounded-full bg-[radial-gradient(80%_80%_at_50%_50%,#0B0D12_0%,transparent_100%)] blur-[40px]"
       />
-      <span className="relative z-10 translate-y-px">Explore Collection</span>
+      <span className="relative z-10 translate-y-px">{label}</span>
     </Link>
   );
 }

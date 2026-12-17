@@ -39,6 +39,14 @@ export const api = {
     characters: () => get("/fragrances/find-the-characters-that-speak-to-you/"),
   },
 
+  story: {
+    hero: () => get("/story/hero/"),
+    feeling: () => get("/story/feeling/"),
+    boundaries: () => get("/story/boundaries/"),
+    expression: () => get("/story/expression/"),
+    world: () => get("/story/world/"),
+  },
+  
   contact: {
     hero: () => get("/contact/hero/"),
     info: () => get("/contact/information/"),

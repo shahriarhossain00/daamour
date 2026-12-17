@@ -1,24 +1,39 @@
 import Image from "next/image";
+import { isRemote, mediaUrl, titleLines } from "@/lib/api";
 
-function StatPill({ className = "", reverse = false, delay = "0ms" }) {
+const defaultParagraphs = [
+  "d’Aamour was imagined as a fragrance house where scent is experienced beyond labels. Inspired by the connection between fragrance, memory, and emotion, we set out to create compositions that feel distinctive yet deeply personal.",
+  "Rather than defining who should wear a fragrance, we focus on how it makes someone feel the confidence it brings, the memory it recalls, or the presence it leaves behind.",
+];
+
+function StatPill({ count, className = "", reverse = false, delay = "0ms" }) {
   return (
     <div
       data-reveal="zoom"
       style={{ "--reveal-delay": delay }}
-      className={`absolute z-10 flex items-center gap-2 rounded-full bg-[#f3eded]/90 px-3 py-2 backdrop-blur-sm ${
-        reverse ? "flex-row-reverse" : ""
-      } ${className}`}
+      className={
+        "absolute z-10 flex items-center gap-2 rounded-full bg-[#f3eded]/90 px-3 py-2 backdrop-blur-sm " +
+        (reverse ? "flex-row-reverse " : "") +
+        className
+      }
     >
       <span className="block size-[clamp(1.75rem,3vw,2.75rem)] rounded-full bg-[#202020]" />
       <div className="flex flex-col leading-tight text-[#202020] font-['Manrope',sans-serif]">
-        <span className="text-[length:clamp(0.8rem,1.1vw,1.1rem)] font-medium">24+</span>
+        <span className="text-[length:clamp(0.8rem,1.1vw,1.1rem)] font-medium">{count}+</span>
         <span className="text-[length:clamp(0.55rem,0.7vw,0.8rem)]">Fragrances</span>
       </div>
     </div>
   );
 }
 
-export default function FeelingSection() {
+export default function FeelingSection({ data }) {
+  const [titleStart, titleEnd] = titleLines(data?.title, "It started with\na feeling.");
+  const paragraphs = data?.description
+    ? data.description.split(/\n\s*\n/).filter((text) => text.trim())
+    : defaultParagraphs;
+  const count = data?.fragrances_count || 24;
+  const image = mediaUrl(data?.image) || "/images/story/feeling.png";
+
   return (
     <section className="relative flex w-full flex-col overflow-hidden bg-[#fdf6f6] text-[#202020] md:flex-row md:items-center lg:min-h-[32.5vw]">
       <div className="relative z-10 w-full px-4 pt-10 pb-6 md:w-[55%] md:shrink-0 md:px-6 md:py-12 md:pr-4 lg:w-full lg:max-w-[49.5vw] lg:py-[3vw] lg:pr-0 lg:pl-[8.33vw]">
@@ -26,7 +41,7 @@ export default function FeelingSection() {
           data-reveal="up"
           className="mb-4 font-['Cormorant_Garamond',serif] text-[32px] font-medium leading-none md:text-[length:clamp(2rem,3.89vw,4.5rem)] lg:whitespace-nowrap"
         >
-          It started with <i className="font-normal">a feeling.</i>
+          {titleStart} {titleEnd && <i className="font-normal">{titleEnd}</i>}
         </h2>
 
         <div
@@ -34,15 +49,9 @@ export default function FeelingSection() {
           style={{ "--reveal-delay": "150ms" }}
           className="flex flex-col gap-[1.366em] font-['Manrope',sans-serif] text-xs md:text-sm lg:text-[length:clamp(0.9rem,1.11vw,1.25rem)]"
         >
-          <p>
-            d’Aamour was imagined as a fragrance house where scent is experienced beyond labels.
-            Inspired by the connection between fragrance, memory, and emotion, we set out to create
-            compositions that feel distinctive yet deeply personal.
-          </p>
-          <p>
-            Rather than defining who should wear a fragrance, we focus on how it makes someone feel
-            the confidence it brings, the memory it recalls, or the presence it leaves behind.
-          </p>
+          {paragraphs.map((text) => (
+            <p key={text}>{text}</p>
+          ))}
         </div>
 
         <blockquote
@@ -60,14 +69,16 @@ export default function FeelingSection() {
         className="relative aspect-[1104/936] w-full md:w-[45%] lg:absolute lg:right-0 lg:top-0 lg:aspect-auto lg:h-full lg:w-[38.3vw]"
       >
         <Image
-          src="/images/story/feeling.png"
+          src={image}
           alt="Fragrance bottle resting on driftwood with wild flowers"
+          unoptimized={isRemote(image)}
           fill
           sizes="(min-width: 1024px) 38vw, 100vw"
           className="object-cover object-right-bottom"
         />
-        <StatPill className="right-[12%] top-[27%]" delay="700ms" />
+        <StatPill count={count} className="right-[12%] top-[27%]" delay="700ms" />
         <StatPill
+          count={count}
           reverse
           className="left-[4%] top-[47%] md:-left-[6%] lg:-left-[18%]"
           delay="900ms"

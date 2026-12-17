@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { isRemote, mediaUrl, titleLines } from "@/lib/api";
 
 const steps = [
   {
@@ -29,11 +30,12 @@ function ImageBox({ src, alt, sizes, className = "", delay = "0ms", animation = 
     <div
       data-reveal={animation}
       style={{ "--reveal-delay": delay }}
-      className={`group relative w-full overflow-hidden rounded-2xl ${className}`}
+      className={"group relative w-full overflow-hidden rounded-2xl " + className}
     >
       <Image
         src={src}
         alt={alt}
+        unoptimized={isRemote(src)}
         fill
         sizes={sizes}
         className="object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
@@ -42,7 +44,19 @@ function ImageBox({ src, alt, sizes, className = "", delay = "0ms", animation = 
   );
 }
 
-export default function IdeaToExpressionSection() {
+function getSteps(data) {
+  if (!data) return steps;
+  return steps.map((step, index) => ({
+    title: data["title_" + (index + 1)] || step.title + " " + step.subtitle,
+    subtitle: "",
+    text: data["description_" + (index + 1)] || step.text,
+  }));
+}
+
+export default function IdeaToExpressionSection({ data }) {
+  const [titleTop, titleBottom] = titleLines(data?.page_title, "From an idea\nto an expression.");
+  const items = getSteps(data);
+
   return (
     <section className="section-x grid w-full grid-cols-1 overflow-hidden bg-[#fdf6f6] py-10 text-[#202020] md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] md:grid-rows-[auto_auto_1fr] md:gap-x-6 md:py-12 lg:grid-cols-[1fr_47.92vw] lg:gap-x-0 lg:py-[3.89vw]">
       <h2
@@ -50,10 +64,10 @@ export default function IdeaToExpressionSection() {
         className="font-['Cormorant_Garamond',serif] text-[32px] leading-none md:col-start-1 md:row-start-1 md:text-[40px] lg:text-[length:clamp(2.25rem,3.89vw,4.5rem)] lg:whitespace-nowrap"
       >
         <span className="font-medium">
-          From an idea
-          <br />
+          {titleTop}
+          {titleBottom && <br />}
         </span>
-        <i className="font-normal">to an expression.</i>
+        {titleBottom && <i className="font-normal">{titleBottom}</i>}
       </h2>
 
       <div
@@ -63,7 +77,7 @@ export default function IdeaToExpressionSection() {
       >
         <Link
           href="/products"
-          className="hover-lift flex items-center justify-center gap-2 rounded-full bg-[#202020] px-6 py-2 font-['Manrope',sans-serif] text-base leading-[135%] font-medium text-white md:py-3 lg:px-8 lg:py-4 shadow-[0px_8px_20px_rgba(107,24,50,0.2),7px_5px_12px_rgba(255,255,255,0.2)_inset,-7px_-5px_12px_#000_inset]"
+          className="hover-lift flex items-center justify-center gap-2 rounded-full bg-[#202020] px-6 py-2 font-['Manrope',sans-serif] text-base leading-[135%] font-medium text-white md:py-3 lg:px-8 lg:py-4 shadow-[0px_8px_20px_rgba(107,24,50,0.2),7px_5px_12px_rgba(255,255,255,0.2)inset,-7px-5px_12px_#000_inset]"
         >
           All Products
           <svg
@@ -82,12 +96,12 @@ export default function IdeaToExpressionSection() {
       </div>
 
       <ol className="mt-6 flex flex-col gap-4 md:col-start-1 md:row-start-3 md:mt-8 md:gap-5 lg:mt-[4vw] lg:max-w-[25.5vw] lg:gap-6">
-        {steps.map((step, index) => (
+        {items.map((step, index) => (
           <li
-            key={step.title}
+            key={index}
             data-reveal="up"
-            style={{ "--reveal-delay": `${300 + index * 150}ms` }}
-            className={`flex flex-col gap-2 ${index === 0 ? "text-[#202020]" : "text-[#737373]"}`}
+            style={{ "--reveal-delay": 300 + index * 150 + "ms" }}
+            className={"flex flex-col gap-2 " + (index === 0 ? "text-[#202020]" : "text-[#737373]")}
           >
             <div className="flex items-center gap-1 font-['Cormorant_Garamond',serif] text-lg leading-[105%] md:text-xl lg:text-[length:clamp(1.25rem,1.67vw,2rem)]">
               <span
@@ -107,7 +121,7 @@ export default function IdeaToExpressionSection() {
 
       <div className="mt-6 flex flex-col gap-3 md:col-start-2 md:row-span-3 md:row-start-1 md:mt-0 md:gap-4 lg:gap-[1.67vw]">
         <ImageBox
-          src="/images/story/idea-1.png"
+          src={mediaUrl(data?.main_pic) || "/images/story/idea-1.png"}
           alt="Fragrance bottle among wild flowers in a meadow"
           sizes="(min-width: 1024px) 48vw, (min-width: 768px) 56vw, 100vw"
           className="aspect-[690/370]"
@@ -117,14 +131,14 @@ export default function IdeaToExpressionSection() {
 
         <div className="grid grid-cols-2 gap-3 md:gap-4 lg:gap-[1.67vw]">
           <ImageBox
-            src="/images/story/idea-2.png"
+            src={mediaUrl(data?.small_pic_1) || "/images/story/idea-2.png"}
             alt="Golden perfume bottle surrounded by soft flowers"
             sizes="(min-width: 1024px) 23vw, (min-width: 768px) 28vw, 50vw"
             className="aspect-[333/218]"
             delay="400ms"
           />
           <ImageBox
-            src="/images/story/idea-3.png"
+            src={mediaUrl(data?.small_pic_2) || "/images/story/idea-3.png"}
             alt="Hand holding a perfume bottle"
             sizes="(min-width: 1024px) 23vw, (min-width: 768px) 28vw, 50vw"
             className="aspect-[333/218]"
