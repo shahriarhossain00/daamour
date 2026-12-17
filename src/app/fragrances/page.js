@@ -5,19 +5,27 @@ import MoodSection from "@/components/fragrances/MoodSection";
 import FragranceNotesSection from "@/components/fragrances/FragranceNotesSection";
 import MadeForYouSection from "@/components/fragrances/MadeForYouSection";
 import Footer from "@/components/layout/Footer";
+import { api, firstItem, orNull } from "@/lib/api";
 
 export const metadata = {
   title: "Fragrances | d'Aamour",
 };
 
-export default function FragrancesPage() {
+export default async function FragrancesPage() {
+  const [hero, impression, notes, characters] = await Promise.all([
+    orNull(api.fragrances.hero()),
+    orNull(api.fragrances.impression()),
+    orNull(api.fragrances.notes()),
+    orNull(api.fragrances.characters()),
+  ]);
+
   return (
     <main className="min-h-screen bg-white">
-      <FragrancesHero />
-      <ScentJourneySection />
-      <CharacterCarousel />
+      <FragrancesHero data={hero} />
+      <ScentJourneySection data={impression} />
+      <CharacterCarousel data={characters ? firstItem(characters) : null} />
       <MoodSection />
-      <FragranceNotesSection />
+      <FragranceNotesSection data={notes} />
       <MadeForYouSection />
       <Footer />
     </main>

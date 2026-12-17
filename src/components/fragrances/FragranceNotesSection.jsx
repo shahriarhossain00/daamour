@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { isRemote, mediaUrl, titleLines } from "@/lib/api";
 
 const leftNotes = [
   {
@@ -73,11 +74,14 @@ function NoteItem({ note, align, index }) {
   );
 }
 
-export default function FragranceNotesSection() {
+export default function FragranceNotesSection({ data }) {
+  const [titleTop, titleBottom] = titleLines(data?.title, "Meet the notes behind\nthe fragrance.");
+  const image = mediaUrl(data?.image) || "/images/fragrances/notes-background.png";
   return (
     <section className="section-x relative w-full overflow-hidden bg-[#FDF6F6] py-10 text-[#202020] md:py-12 lg:h-[45.07vw] lg:bg-[#2a1a12] lg:pt-[3.333vw] lg:pb-0 lg:text-white">
       <Image
-        src="/images/fragrances/notes-background.png"
+        src={image}
+        unoptimized={isRemote(image)}
         alt=""
         width={2880}
         height={1298}
@@ -89,9 +93,13 @@ export default function FragranceNotesSection() {
           data-reveal="down"
           className="text-center font-(family-name:--font-cormorant) text-[32px] leading-none font-medium md:text-[40px] lg:text-[56px]"
         >
-          Meet the notes behind
-          <br />
-          <span className="font-normal italic">the fragrance.</span>
+          {titleTop}
+          {titleBottom && (
+            <>
+              <br />
+              <span className="font-normal italic">{titleBottom}</span>
+            </>
+          )}
         </h2>
 
         <svg
@@ -113,7 +121,8 @@ export default function FragranceNotesSection() {
 
         <div className="mt-6 flex flex-col gap-4 lg:hidden">
           <Image
-            src="/images/fragrances/notes-background.png"
+            src={image}
+            unoptimized={isRemote(image)}
             alt="Perfume bottle on a table"
             width={2880}
             height={1298}

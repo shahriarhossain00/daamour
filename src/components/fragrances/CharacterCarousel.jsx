@@ -1,7 +1,9 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { isRemote, toArray, toProductCard } from "@/lib/api";
 
 const characters = [
   {
@@ -23,6 +25,23 @@ const characters = [
     image: "/images/fragrances/character-floral.png",
   },
 ];
+
+function toCharacter(product) {
+  const card = toProductCard(product);
+  const families = toArray(product.all_fragrance_families)
+    .map((family) => family?.name)
+    .filter(Boolean);
+
+  return {
+    id: card.id,
+    name: card.name,
+    tagline: families.join(" & "),
+    description: product.description ?? "",
+    notes: card.notes,
+    image: card.image,
+    href: "/products/" + card.id,
+  };
+}
 
 function CarouselArrow({ direction, disabled, onClick }) {
   const isPrevious = direction === "previous";
@@ -48,7 +67,11 @@ function CarouselArrow({ direction, disabled, onClick }) {
   );
 }
 
-export default function CharacterCarousel() {
+export default function CharacterCarousel({ data }) {
+  const products = [data?.product_1_details, data?.product_2_details, data?.product_3_details]
+    .filter((product) => product?.id)
+    .map(toCharacter);
+  const items = products.length ? products : characters;
   const trackRef = useRef(null);
   const [canGoBack, setCanGoBack] = useState(false);
   const [canGoNext, setCanGoNext] = useState(true);
@@ -80,12 +103,11 @@ export default function CharacterCarousel() {
         <div className="flex flex-col gap-6 lg:justify-between lg:pr-10">
           <div data-reveal="left" className="flex flex-col gap-4 lg:gap-6">
             <h2 className="font-(family-name:--font-cormorant) text-[32px] leading-none font-medium md:text-[40px] lg:text-[56px]">
-              Find the character <br className="hidden lg:block" />
-              that speaks to you.
+              {data?.title || "Find the character that speaks to you."}
             </h2>
             <p className="text-sm leading-[normal] text-[#818181] lg:max-w-[393px]">
-              Not sure where to begin? Start with how you want your fragrance to feel and explore
-              the characters that shape the d&apos;Aamour collection.
+              {data?.description ||
+                "Not sure where to begin? Start with how you want your fragrance to feel and explore the characters that shape the d’Aamour collection."}
             </p>
           </div>
 
@@ -105,9 +127,9 @@ export default function CharacterCarousel() {
           data-reveal="up"
           className="flex flex-col gap-8 lg:snap-x lg:snap-mandatory lg:flex-row lg:gap-6 lg:overflow-x-auto lg:[scrollbar-width:none] lg:[&::-webkit-scrollbar]:hidden"
         >
-          {characters.map((character) => (
+          {items.map((character, index) => (
             <li
-              key={character.id}
+              key={index}
               className="flex w-full gap-3 md:gap-4 lg:w-[502px] lg:shrink-0 lg:snap-start"
             >
               <Image
@@ -115,6 +137,7 @@ export default function CharacterCarousel() {
                 alt={`${character.name} fragrance bottle`}
                 width={504}
                 height={670}
+                unoptimized={isRemote(character.image)}
                 className="h-[183px] w-[137px] shrink-0 rounded-xl object-cover md:h-[311px] md:w-[234px] lg:h-[335px] lg:w-[252px]"
               />
 
@@ -140,8 +163,8 @@ export default function CharacterCarousel() {
                   </p>
                 </div>
 
-                <button
-                  type="button"
+                <Link
+                  href={character.href ?? "/products"}
                   className="group flex w-fit cursor-pointer items-center gap-2 font-(family-name:--font-cormorant) text-xl leading-none font-medium"
                 >
                   Explore {character.name}
@@ -161,7 +184,7 @@ export default function CharacterCarousel() {
                       strokeLinejoin="round"
                     />
                   </svg>
-                </button>
+                </Link>
               </div>
             </li>
           ))}

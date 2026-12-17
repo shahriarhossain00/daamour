@@ -32,6 +32,13 @@ export const api = {
 
   families: () => get("/Perfumes/fragrance-family/"),
 
+  fragrances: {
+    hero: () => get("/fragrances/fragrance-page-hero/edit/"),
+    impression: () => get("/fragrances/first-impression/edit/"),
+    notes: () => get("/fragrances/notes/edit/"),
+    characters: () => get("/fragrances/find-the-characters-that-speak-to-you/"),
+  },
+
   contact: {
     hero: () => get("/contact/hero/"),
     info: () => get("/contact/information/"),
@@ -79,13 +86,18 @@ export function toProductCard(product) {
     name: product.name,
     notes: (notes.length ? notes : familyNames).slice(0, 3),
     price: formatPrice(product.price),
-    
+
     image:
       productPictures(product)[0]?.image ||
       mediaUrl(product.image ?? product.picture) ||
       "/images/products/aurewood.png",
     badge: product.new_arrival ? "New Arrival" : null,
   };
+}
+
+export function titleLines(title, fallback) {
+  const [first, ...rest] = String(title || fallback).split("\n");
+  return [first.trim(), rest.join(" ").trim()];
 }
 
 export const capitalize = (text = "") => text.charAt(0).toUpperCase() + text.slice(1);
@@ -132,6 +144,6 @@ export async function getProductsPage({ page = 1, gender, families = [], sortBy 
   families.forEach((id) => params.append("fragrance_families", id));
   if (orderingParams[sortBy]) params.set("ordering", orderingParams[sortBy]);
 
-  const data = await get(PRODUCTS_PATH+"?"+ {params});
+  const data = await get(PRODUCTS_PATH + "?" + params);
   return { items: toArray(data), hasNext: Boolean(data?.next) };
 }
