@@ -6,6 +6,10 @@ import ProductCard from "@/components/ui/ProductCard";
 import { loadProductsPage } from "@/app/products/actions";
 
 const DEFAULT_KEY = JSON.stringify({ sortBy: "most-relevant", gender: null, families: [] });
+const STEP = 9;
+const LOADER_TIME = 1000;
+
+const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 function Loader() {
   return (
@@ -32,6 +36,7 @@ export default function ProductGrid({
 }) {
   const { sortBy, gender, families } = useSelector((state) => state.productFilter);
   const [products, setProducts] = useState(initialProducts);
+  const [shown, setShown] = useState(STEP);
   const [page, setPage] = useState(1);
   const [hasNext, setHasNext] = useState(initialHasNext);
   const [loading, setLoading] = useState(false);
@@ -43,22 +48,15 @@ export default function ProductGrid({
 
   const filterKey = JSON.stringify({ sortBy, gender, families });
   const filtering = filterKey !== DEFAULT_KEY;
+  const visible = products.slice(0, shown);
+  const canShowMore = shown < products.length || hasNext;
 
-  const load = useCallback(
+  const fetchPage = useCallback(
     async (nextPage) => {
       const id = ++requestId.current;
-      setLoading(true);
-      setFailed(false);
-      if (nextPage === 1) setProducts([]);
-
       const result = await loadProductsPage({ page: nextPage, sortBy, gender, families });
-      if (id !== requestId.current) return;
-
-      setLoading(false);
-      if (!result) {
-        setFailed(true);
-        return;
-      }
+      if (id !== requestId.current) return null;
+      if (!result) return false;
 
       if (nextPage === 1) seenIds.current = new Set();
       const fresh = result.items.filter((product) => !seenIds.current.has(product.id));
@@ -67,30 +65,58 @@ export default function ProductGrid({
       setProducts((current) => (nextPage === 1 ? fresh : [...current, ...fresh]));
       setPage(nextPage);
       setHasNext(result.hasNext && fresh.length > 0);
+      return true;
     },
     [sortBy, gender, families],
   );
 
+  const reload = useCallback(async () => {
+    setLoading(true);
+    setFailed(false);
+    setProducts([]);
+    setShown(STEP);
+    const ok = await fetchPage(1);
+    if (ok === null) return;
+    setLoading(false);
+    if (!ok) setFailed(true);
+  }, [fetchPage]);
+
+  const showMore = useCallback(async () => {
+    setLoading(true);
+    setFailed(false);
+
+    const needsFetch = shown + STEP > products.length && hasNext;
+    const [ok] = await Promise.all([needsFetch ? fetchPage(page + 1) : true, wait(LOADER_TIME)]);
+    if (ok === null) return;
+
+    setLoading(false);
+    if (!ok) {
+      setFailed(true);
+      return;
+    }
+    setShown((count) => count + STEP);
+  }, [shown, products.length, hasNext, fetchPage, page]);
+
   useEffect(() => {
     if (filterKey === lastKey.current) return;
     lastKey.current = filterKey;
-    load(1);
-  }, [filterKey, load]);
+    reload();
+  }, [filterKey, reload]);
 
   useEffect(() => {
     const node = sentinelRef.current;
-    if (!node || !hasNext || loading || failed) return;
+    if (!node || !canShowMore || loading || failed) return;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) load(page + 1);
+        if (entry.isIntersecting) showMore();
       },
       { rootMargin: "100px" },
     );
 
     observer.observe(node);
     return () => observer.disconnect();
-  }, [hasNext, loading, failed, load, page]);
+  }, [canShowMore, loading, failed, showMore]);
 
   return (
     <>
@@ -102,7 +128,7 @@ export default function ProductGrid({
             </p>
           )}
 
-          {products.map((product, index) => (
+          {visible.map((product, index) => (
             <div
               key={product.id}
               data-reveal="up"
@@ -113,7 +139,7 @@ export default function ProductGrid({
           ))}
         </div>
 
-        {(hasNext || loading) && !failed && (
+        {(canShowMore || loading) && !failed && (
           <div
             ref={sentinelRef}
             className="mt-8 flex min-h-10 items-center justify-center lg:mt-12"
@@ -127,7 +153,7 @@ export default function ProductGrid({
             <p className="text-sm text-[#818181]">Could not load products.</p>
             <button
               type="button"
-              onClick={() => load(products.length ? page + 1 : 1)}
+              onClick={() => (products.length ? showMore() : reload())}
               className="rounded-full border border-[#958487] bg-[#F4F4F5] px-5 py-2 text-sm text-[#202020] hover:bg-white"
             >
               Try again
@@ -136,7 +162,7 @@ export default function ProductGrid({
         )}
       </section>
 
-      {((!hasNext && !loading) || failed) && footer}
+      {((!canShowMore && !loading) || failed) && footer}
     </>
   );
 }

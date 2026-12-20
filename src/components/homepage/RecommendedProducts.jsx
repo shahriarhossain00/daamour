@@ -1,9 +1,9 @@
 import ProductCard from "@/components/ui/ProductCard";
 import AllProductsLink from "@/components/ui/AllProductsLink";
+import ProductScroller from "@/components/homepage/ProductScroller";
 
 export default function RecommendedProducts({ products = [] }) {
-  const visible = products.slice(0, 3);
-  const mobileExtra = products[3];
+  const scrollable = products.length > 3;
 
   return (
     <section className="section-x w-full bg-[#FDF6F6] pt-6 pb-[59px] md:py-12 lg:py-15">
@@ -21,25 +21,29 @@ export default function RecommendedProducts({ products = [] }) {
           <AllProductsLink className="hidden md:flex" />
         </div>
 
-        <div className="grid w-full grid-cols-2 gap-x-3 gap-y-[11px] md:grid-cols-3 md:gap-4 lg:gap-6">
-          {visible.length === 0 && (
-            <p className="col-span-full py-10 text-center text-sm text-[#818181]">
-              Products will appear here soon.
-            </p>
-          )}
+        {scrollable ? (
+          <div data-reveal="up" className="w-full">
+            <ProductScroller products={products} />
+          </div>
+        ) : (
+          <div className="grid w-full grid-cols-2 gap-x-3 gap-y-[11px] md:grid-cols-3 md:gap-4 lg:gap-6">
+            {products.length === 0 && (
+              <p className="col-span-full py-10 text-center text-sm text-[#818181]">
+                Products will appear here soon.
+              </p>
+            )}
 
-          {visible.map((product, index) => (
-            <div key={product.id} data-reveal="up" style={{ "--reveal-delay": `${index * 120}ms` }}>
-              <ProductCard product={product} />
-            </div>
-          ))}
-
-          {mobileExtra && (
-            <div data-reveal="up" style={{ "--reveal-delay": "360ms" }} className="md:hidden">
-              <ProductCard product={mobileExtra} />
-            </div>
-          )}
-        </div>
+            {products.map((product, index) => (
+              <div
+                key={product.id}
+                data-reveal="up"
+                style={{ "--reveal-delay": index * 120 + "ms" }}
+              >
+                <ProductCard product={product} />
+              </div>
+            ))}
+          </div>
+        )}
 
         <AllProductsLink className="flex md:hidden" />
       </div>
