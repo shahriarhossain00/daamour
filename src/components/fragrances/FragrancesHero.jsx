@@ -32,7 +32,9 @@ const photoBox =
 export default function FragrancesHero({ data }) {
   const [titleTop, titleBottom] = titleLines(data?.title, "Discover a scent\nthat feels like you.");
   const image = mediaUrl(data?.background_image) || "/images/fragrances/fragrance-hero.png";
-  const keywords = [data?.keyword_1, data?.keyword_2, data?.keyword_3].filter(Boolean);
+  const keywords = [data?.keyword_1, data?.keyword_2, data?.keyword_3, data?.keyword_4].filter(
+    Boolean,
+  );
   const chips = data
     ? keywords.map((label, index) => ({ ...scentChips[index], label }))
     : scentChips;
@@ -59,7 +61,7 @@ export default function FragrancesHero({ data }) {
             >
               <span
                 style={{ "--float-delay": chip.delay }}
-                className="animate-float flex items-center justify-center rounded-[100px] border border-black/20 bg-black/10 px-3 py-1.5 text-sm leading-[normal] backdrop-blur-[4px] lg:w-[98px] lg:px-4 lg:py-2 lg:text-xl"
+                className="animate-float flex items-center justify-center rounded-[100px] border border-black/20 bg-black/10 px-3 py-1.5 text-sm leading-[normal] backdrop-blur-[4px] lg:min-w-[98px] lg:px-4 lg:py-2 lg:text-xl"
               >
                 {chip.label}
               </span>
