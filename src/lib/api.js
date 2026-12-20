@@ -54,6 +54,26 @@ export const api = {
   },
 };
 
+export async function sendContactMessage(values) {
+  const body = new FormData();
+  body.append("full_name", values.fullName.trim());
+  body.append("email", values.email.trim());
+  body.append("subject", values.subject.trim());
+  body.append("message", values.message.trim());
+
+  const response = await fetch(API_URL + "/contact/lets-talk/", { method: "POST", body });
+  const data = await response.json().catch(() => ({}));
+
+  if (!response.ok) {
+    throw Object.assign(new Error("Request failed (" + response.status + ")"), {
+      status: response.status,
+      data,
+    });
+  }
+
+  return data;
+}
+
 export const orNull = (promise) => promise.catch(() => null);
 
 export const toArray = (data) => (Array.isArray(data) ? data : (data?.results ?? []));
