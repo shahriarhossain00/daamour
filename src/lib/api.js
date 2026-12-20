@@ -1,16 +1,16 @@
 const API_URL = (process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000").replace(/\/$/, "");
 
 async function get(path) {
-  const response = await fetch(`${API_URL}${path}`, { cache: "no-store" });
+  const response = await fetch(API_URL + path, { cache: "no-store" });
   if (!response.ok) {
-    throw Object.assign(new Error(`Request failed (${response.status})`), {
+    throw Object.assign(new Error("Request failed (" + response.status + ")"), {
       status: response.status,
     });
   }
   return response.json();
 }
 
-const singleton = (base) => ({ get: () => get(`${base}edit/`) });
+const singleton = (base) => ({ get: () => get(base + "edit/") });
 
 export const api = {
   hero: singleton("/Home/hero-page-data/"),
@@ -18,12 +18,14 @@ export const api = {
   recommendations: singleton("/Home/our-recommendations/"),
   brandStory: singleton("/Home/brand-story-section/"),
   bestSellers: singleton("/Home/our-best-sellers/"),
+  discoverMore: singleton("/Home/discover-more-section/"),
 
   products: {
-    get: (id) => get(`/Perfumes/product/${id}/`),
-    similar: (id) => get(`/Perfumes/find-similar-products/${id}/`),
-    layers: (id) => get(`/Perfumes/product-fragrance-layers/${id}/`),
-    discoverPic: (id) => get(`/Perfumes/discover-layer-pic/${id}/`),
+    get: (id) => get("/Perfumes/product/" + id + "/"),
+    pictures: (id) => get("/Perfumes/All-Pics-Of-Product/" + id + "/"),
+    similar: (id) => get("/Perfumes/Find-Similar-Products/" + id + "/"),
+    layers: (id) => get("/Perfumes/product-fragrance-layers/" + id + "/"),
+    discoverPic: (id) => get("/Perfumes/discover-layer_pic/" + id + "/"),
   },
 
   impressions: {
@@ -36,6 +38,7 @@ export const api = {
     hero: () => get("/fragrances/fragrance-page-hero/edit/"),
     impression: () => get("/fragrances/first-impression/edit/"),
     notes: () => get("/fragrances/notes/edit/"),
+    feeling: () => get("/fragrances/every-scent-begins-with-a-feeling/edit/"),
     characters: () => get("/fragrances/find-the-characters-that-speak-to-you/"),
   },
 
@@ -48,21 +51,24 @@ export const api = {
   },
 
   contact: {
-    hero: () => get("/contact/hero/"),
-    info: () => get("/contact/information/"),
-    links: () => get("/contact/links/"),
+    hero: () => get("/contact/hero/edit/"),
+    info: () => get("/contact/information/edit/"),
+    links: () => get("/contact/links/edit/"),
   },
 };
 
 export async function sendContactMessage(values) {
-  const body = new FormData();
-  body.append("full_name", values.fullName.trim());
-  body.append("email", values.email.trim());
-  body.append("phone", values.phone.trim());
-  body.append("subject", values.subject.trim());
-  body.append("message", values.message.trim());
-
-  const response = await fetch(API_URL + "/contact/lets-talk/", { method: "POST", body });
+  const response = await fetch(API_URL + "/contact/lets-talk/", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      full_name: values.fullName.trim(),
+      email: values.email.trim(),
+      phone: values.phone.trim(),
+      subject: values.subject.trim(),
+      message: values.message.trim(),
+    }),
+  });
   const data = await response.json().catch(() => ({}));
 
   if (!response.ok) {
@@ -75,6 +81,9 @@ export async function sendContactMessage(values) {
   return data;
 }
 
+export const missingOrNull = (promise) =>
+  promise.catch((error) => (error?.status === 404 ? "missing" : null));
+
 export const orNull = (promise) => promise.catch(() => null);
 
 export const toArray = (data) => (Array.isArray(data) ? data : (data?.results ?? []));
@@ -83,7 +92,7 @@ export function mediaUrl(path) {
   if (!path) return "";
   if (typeof path !== "string") return path.image ? mediaUrl(path.image) : "";
   if (/^(https?:|blob:|data:)/.test(path)) return path;
-  return path.startsWith("/media") ? `${API_URL}${path}` : path;
+  return path.startsWith("/media") ? API_URL + path : path;
 }
 
 export const isRemote = (src) => typeof src === "string" && /^(https?:|blob:)/.test(src);
@@ -91,7 +100,9 @@ export const isRemote = (src) => typeof src === "string" && /^(https?:|blob:)/.t
 export function formatPrice(price) {
   const value = Number(price);
   if (Number.isNaN(value)) return price ?? "";
-  return `৳${value.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  return (
+    "৳" + value.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+  );
 }
 
 export function productPictures(product) {
@@ -140,7 +151,7 @@ export const firstItem = (data) =>
   (Array.isArray(data) ? data[0] : (data?.results?.[0] ?? data)) ?? null;
 
 export function toProductDetails(product) {
-  const families = toArray(product.all_fragrance_families);
+  const families = toArray(product.all_fragrance_families ?? product.fragrance_families);
   const images = productPictures(product).map((picture) => picture.image);
 
   return {
@@ -149,7 +160,7 @@ export function toProductDetails(product) {
     description: product.description ?? "",
     price: formatPrice(product.price),
     meta: [
-      product.size ? `${product.size} ML` : null,
+      product.size ? product.size + " ML" : null,
       product.gender ? capitalize(product.gender) : null,
     ]
       .filter(Boolean)

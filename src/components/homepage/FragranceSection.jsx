@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { isRemote, mediaUrl, titleLines, toArray } from "@/lib/api";
 
 const circles = [
   {
@@ -48,7 +49,40 @@ const chips = [
   { label: "Musk", mobileOrder: "order-4" },
 ];
 
-export default function FragranceSection() {
+const isExternal = (href) => /^https?:/.test(href);
+
+export default function FragranceSection({ data }) {
+  const product = data?.product_details ?? null;
+  const families = toArray(product?.fragrance_families ?? product?.all_fragrance_families);
+  const [titleTop, titleBottom] = titleLines(data?.title1, "A fragrance\nwith a presence.");
+  const description =
+    data?.description1 ||
+    "A refined composition created to represent the character, vision, and creative spirit of d’Aamour.";
+  const productName = product?.name || "Noir Élixir";
+  const productText =
+    product?.description ||
+    "A refined composition created to represent the character, vision and creative direction of the brand.";
+  const ctaTitle = data?.cta_title || "Discover More";
+  const ctaLink = data?.cta_link || "/products";
+
+  const circleItems = circles.map((circle, index) => {
+    const family = families[index];
+    if (!data) return circle;
+    if (!family) return null;
+    return {
+      ...circle,
+      label: family.name,
+      image: mediaUrl(family.picture) || circle.image,
+    };
+  });
+
+  const keywords = [
+    ...new Set(families.flatMap((family) => toArray(family.keywords)).filter(Boolean)),
+  ].slice(0, 5);
+  const chipItems = data
+    ? keywords.map((label, index) => ({ label, mobileOrder: chips[index]?.mobileOrder ?? "" }))
+    : chips;
+
   return (
     <section className="relative aspect-[393/753] w-full overflow-hidden text-white md:aspect-[768/600] lg:aspect-[1440/640]">
       <div className="absolute top-[0.398%] left-[-157.761%] h-[114.874%] w-[391.094%] md:top-[-5.167%] md:left-[-56.901%] md:h-[149.167%] md:w-[206.901%] lg:hidden">
@@ -77,13 +111,12 @@ export default function FragranceSection() {
         className="absolute top-[8.142vw] left-[5.089vw] flex w-[54.198vw] flex-col gap-[4.071vw] md:top-[6.25vw] md:left-[3.125vw] md:w-[28.646vw] md:gap-[2.083vw] lg:top-[4.444vw] lg:left-[8.333vw] lg:w-[29.236vw] lg:gap-[1.111vw]"
       >
         <h2 className="w-[57.252vw] font-(family-name:--font-cormorant) text-[8.142vw] leading-none font-medium md:w-[29.297vw] md:text-[5.208vw] lg:w-[24.444vw] lg:text-[3.889vw]">
-          A fragrance <br className="hidden md:block" />
-          <span className="font-normal italic">with a presence.</span>
+          {titleTop} {titleBottom && <br className="hidden md:block" />}
+          {titleBottom && <span className="font-normal italic">{titleBottom}</span>}
         </h2>
 
         <p className="text-[3.053vw] leading-[1.5] md:text-[1.563vw] lg:w-[22.986vw] lg:text-[1.111vw]">
-          A refined composition created to represent the character, vision, and creative spirit of
-          d’Aamour.
+          {description}
         </p>
       </div>
 
@@ -93,57 +126,68 @@ export default function FragranceSection() {
         className="absolute hidden md:top-[51.953vw] md:left-[3.125vw] md:flex md:w-[25.781vw] md:flex-col md:gap-[1.563vw] lg:top-[30.486vw] lg:left-[8.333vw] lg:w-[22.986vw] lg:gap-[0.833vw]"
       >
         <h3 className="font-(family-name:--font-cormorant) text-[3.125vw] leading-none font-medium lg:text-[1.667vw]">
-          Noir Élixir
+          {productName}
         </h3>
 
-        <p className="text-[1.563vw] leading-[1.5] lg:text-[1.111vw]">
-          A refined composition created to represent the character, vision and creative direction of
-          the brand.
-        </p>
+        <p className="text-[1.563vw] leading-[1.5] lg:text-[1.111vw]">{productText}</p>
       </div>
 
-      {lines.map((line) => (
-        <span
-          key={line.id}
-          aria-hidden="true"
-          className={`pointer-events-none absolute h-0 border-t border-dashed border-white ${line.position}`}
-        />
-      ))}
+      {lines.map((line, index) =>
+        circleItems[index] === null ? null : (
+          <span
+            key={line.id}
+            aria-hidden="true"
+            className={
+              "pointer-events-none absolute h-0 border-t border-dashed border-white " +
+              line.position
+            }
+          />
+        ),
+      )}
 
-      {circles.map((circle, index) => (
-        <div
-          key={circle.label}
-          data-reveal="zoom"
-          style={{ "--reveal-delay": `${200 + index * 150}ms` }}
-          className={`absolute flex size-[24.427vw] items-center justify-center rounded-full bg-white/30 p-[2.036vw] md:size-[13.542vw] md:p-[1.042vw] lg:size-[7.222vw] lg:p-[0.556vw] ${circle.position}`}
-        >
+      {circleItems.map((circle, index) =>
+        !circle ? null : (
           <div
-            style={{ "--float-delay": `${index * 0.6}s` }}
-            className="animate-float flex size-full flex-col items-center justify-center rounded-full bg-white"
+            key={circle.label + index}
+            data-reveal="zoom"
+            style={{ "--reveal-delay": 200 + index * 150 + "ms" }}
+            className={
+              "absolute flex size-[24.427vw] items-center justify-center rounded-full bg-white/30 p-[2.036vw] md:size-[13.542vw] md:p-[1.042vw] lg:size-[7.222vw] lg:p-[0.556vw] " +
+              circle.position
+            }
           >
-            <Image
-              src={circle.image}
-              alt=""
-              width={40}
-              height={40}
-              className="size-[6.361vw] object-contain md:size-[4.167vw] lg:size-[2.222vw]"
-            />
-            <span className="text-[3.053vw] leading-[1.5] text-[#202020] md:text-[1.823vw] lg:text-[0.972vw]">
-              {circle.label}
-            </span>
+            <div
+              style={{ "--float-delay": index * 0.6 + "s" }}
+              className="animate-float flex size-full flex-col items-center justify-center rounded-full bg-white"
+            >
+              <Image
+                src={circle.image}
+                alt=""
+                unoptimized={isRemote(circle.image)}
+                width={40}
+                height={40}
+                className="size-[6.361vw] object-contain md:size-[4.167vw] lg:size-[2.222vw]"
+              />
+              <span className="text-[3.053vw] leading-[1.5] text-[#202020] md:text-[1.823vw] lg:text-[0.972vw]">
+                {circle.label}
+              </span>
+            </div>
           </div>
-        </div>
-      ))}
+        ),
+      )}
 
       <div
         data-reveal="right"
         style={{ "--reveal-delay": "300ms" }}
         className="absolute top-[144.275vw] left-1/2 flex w-[76.59vw] -translate-x-1/2 flex-wrap justify-center gap-[1.018vw] md:top-[51.953vw] md:left-[66.667vw] md:w-[30.208vw] md:translate-x-0 md:justify-start md:gap-[0.521vw] lg:top-[29.722vw] lg:left-[74.444vw] lg:w-[18.889vw] lg:gap-[0.278vw]"
       >
-        {chips.map((chip) => (
+        {chipItems.map((chip) => (
           <span
             key={chip.label}
-            className={`rounded-full border border-white/15 bg-white/5 px-[4.071vw] py-[2.036vw] text-[3.562vw] leading-[normal] font-light whitespace-nowrap backdrop-blur-[4px] md:order-none md:px-[2.083vw] md:py-[1.042vw] md:text-[1.823vw] lg:px-[1.111vw] lg:py-[0.556vw] lg:text-[1.111vw] ${chip.mobileOrder}`}
+            className={
+              "rounded-full border border-white/15 bg-white/5 px-[4.071vw] py-[2.036vw] text-[3.562vw] leading-[normal] font-light whitespace-nowrap backdrop-blur-[4px] md:order-none md:px-[2.083vw] md:py-[1.042vw] md:text-[1.823vw] lg:px-[1.111vw] lg:py-[0.556vw] lg:text-[1.111vw] " +
+              chip.mobileOrder
+            }
           >
             {chip.label}
           </span>
@@ -151,7 +195,9 @@ export default function FragranceSection() {
       </div>
 
       <Link
-        href="/products"
+        href={ctaLink}
+        target={isExternal(ctaLink) ? "_blank" : undefined}
+        rel={isExternal(ctaLink) ? "noreferrer" : undefined}
         data-reveal="down"
         className="absolute top-[173.028vw] left-1/2 flex h-[10.178vw] w-[48.346vw] -translate-x-1/2 cursor-pointer items-center justify-center overflow-hidden rounded-full border border-white bg-white text-[3.562vw] leading-[1.35] font-medium tracking-[-0.02em] whitespace-nowrap text-[#202020] md:top-[6.25vw] md:left-[76.953vw] md:h-auto md:w-auto md:translate-x-0 md:px-[3.125vw] md:py-[1.563vw] md:text-[2.083vw] lg:top-[4.792vw] lg:left-[81.319vw] lg:px-[2.222vw] lg:py-[1.111vw] lg:text-[1.111vw] lg:tracking-normal"
       >
@@ -163,7 +209,7 @@ export default function FragranceSection() {
           aria-hidden="true"
           className="pointer-events-none absolute -right-[10%] -bottom-[110%] aspect-square h-[180%] rounded-full bg-[#0B0D12]/40 blur-xl"
         />
-        <span className="relative z-10">Discover More</span>
+        <span className="relative z-10">{ctaTitle}</span>
       </Link>
     </section>
   );

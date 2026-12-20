@@ -12,10 +12,11 @@ export const metadata = {
 };
 
 export default async function FragrancesPage() {
-  const [hero, impression, notes, characters] = await Promise.all([
+  const [hero, impression, notes, feeling, characters] = await Promise.all([
     orNull(api.fragrances.hero()),
     orNull(api.fragrances.impression()),
     orNull(api.fragrances.notes()),
+    orNull(api.fragrances.feeling()),
     orNull(api.fragrances.characters()),
   ]);
 
@@ -24,7 +25,7 @@ export default async function FragrancesPage() {
       <FragrancesHero data={hero} />
       <ScentJourneySection data={impression} />
       <CharacterCarousel data={characters ? firstItem(characters) : null} />
-      <MoodSection />
+      <MoodSection data={feeling} />
       <FragranceNotesSection data={notes} />
       <MadeForYouSection />
       <Footer />

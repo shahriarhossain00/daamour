@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { characterCards } from "@/data/productDetails";
-import { isRemote, mediaUrl } from "@/lib/api";
+import { isRemote, mediaUrl, toArray } from "@/lib/api";
 
 const countWords = ["", "One side", "Two sides", "Three sides"];
 
@@ -14,7 +14,7 @@ export default function CharacterSection({ product }) {
   const cards = families.map((family, index) => ({
     id: family.id ?? index,
     name: family.name || "",
-    mood: family.title || "",
+    mood: toArray(family.keywords).slice(0, 2).join(" & ") || family.title || "",
     description: family.description || "",
     image:
       mediaUrl(family.picture) || fallbackImages[String(family.name || "").toLowerCase()] || "",

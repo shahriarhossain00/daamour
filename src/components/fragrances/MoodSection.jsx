@@ -2,11 +2,13 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { capitalize, formatPrice, titleLines, toArray } from "@/lib/api";
 
 const moods = [
   {
     id: "light",
     label: "Light",
+    title: "Mood",
     tagline: "Fresh & Luminous",
     description:
       "Bright citrus and airy notes create a clean, effortless character with an uplifting presence.",
@@ -15,6 +17,7 @@ const moods = [
   {
     id: "soft",
     label: "Soft",
+    title: "Mood",
     tagline: "Fresh & Luminous",
     description:
       "Bright citrus and airy notes create a clean, effortless character with an uplifting presence.",
@@ -23,6 +26,7 @@ const moods = [
   {
     id: "deep",
     label: "Deep",
+    title: "Mood",
     tagline: "Fresh & Luminous",
     description:
       "Bright citrus and airy notes create a clean, effortless character with an uplifting presence.",
@@ -53,12 +57,27 @@ function MoodArrow({ direction, onClick }) {
   );
 }
 
-export default function MoodSection() {
+function toMood(product) {
+  const mood = capitalize(product.mood || "");
+  return {
+    id: product.id,
+    label: mood || product.name,
+    title: product.name,
+    tagline: [mood, product.price ? formatPrice(product.price) : ""].filter(Boolean).join(" • "),
+    description: product.description || "",
+    notes: toArray(product.signature_notes),
+  };
+}
+
+export default function MoodSection({ data }) {
   const [activeIndex, setActiveIndex] = useState(0);
-  const mood = moods[activeIndex];
+  const fromApi = toArray(data?.products_details).map(toMood);
+  const items = fromApi.length ? fromApi : moods;
+  const mood = items[Math.min(activeIndex, items.length - 1)];
+  const [titleTop, titleBottom] = titleLines(data?.title, "Every scent begins\nwith a feeling.");
 
   const changeMood = (step) =>
-    setActiveIndex((current) => (current + step + moods.length) % moods.length);
+    setActiveIndex((current) => (current + step + items.length) % items.length);
 
   return (
     <section className="section-x w-full bg-[#FDF6F6] py-10 text-[#202020] md:py-12 lg:py-14">
@@ -67,9 +86,13 @@ export default function MoodSection() {
           data-reveal="down"
           className="font-(family-name:--font-cormorant) text-[32px] leading-none font-medium md:col-span-2 md:text-[40px] lg:col-span-1 lg:col-start-2 lg:row-start-1 lg:pl-[120px] lg:text-[56px]"
         >
-          Every scent begins
-          <br />
-          <span className="font-normal italic">with a feeling.</span>
+          {titleTop}
+          {titleBottom && (
+            <>
+              <br />
+              <span className="font-normal italic">{titleBottom}</span>
+            </>
+          )}
         </h2>
 
         <div
@@ -97,7 +120,7 @@ export default function MoodSection() {
           data-reveal="right"
           className="flex gap-2 md:col-start-2 md:row-start-2 lg:col-start-3 lg:row-span-3 lg:row-start-1 lg:mt-[176px] lg:flex-col lg:gap-4 lg:self-start"
         >
-          {moods.map((item, index) => {
+          {items.map((item, index) => {
             const isActive = index === activeIndex;
             return (
               <li key={item.id} className="flex-1 lg:flex-none">
@@ -105,11 +128,12 @@ export default function MoodSection() {
                   type="button"
                   aria-pressed={isActive}
                   onClick={() => setActiveIndex(index)}
-                  className={`w-full cursor-pointer rounded-full border px-4 py-1.5 text-sm leading-[normal] transition-colors lg:w-[120px] ${
-                    isActive
+                  className={
+                    "w-full cursor-pointer truncate rounded-full border px-4 py-1.5 text-sm leading-[normal] transition-colors lg:w-[120px] " +
+                    (isActive
                       ? "border-black/10 bg-white text-[#202020] shadow-sm"
-                      : "border-transparent text-[#818181] hover:text-[#202020]"
-                  }`}
+                      : "border-transparent text-[#818181] hover:text-[#202020]")
+                  }
                 >
                   {item.label}
                 </button>
@@ -124,17 +148,19 @@ export default function MoodSection() {
         >
           <div className="flex flex-col gap-2">
             <h3 className="font-(family-name:--font-cormorant) text-2xl leading-none font-medium lg:text-[32px]">
-              Mood
+              {mood.title}
             </h3>
             <p className="text-xs leading-[normal] text-[#818181]">{mood.tagline}</p>
           </div>
           <p className="text-sm leading-[normal] text-[#818181]">{mood.description}</p>
-          <div className="flex flex-col gap-1">
-            <h4 className="font-(family-name:--font-cormorant) text-lg leading-none font-medium">
-              Signature Notes
-            </h4>
-            <p className="text-xs leading-[normal] text-[#818181]">{mood.notes.join(" • ")}</p>
-          </div>
+          {mood.notes.length > 0 && (
+            <div className="flex flex-col gap-1">
+              <h4 className="font-(family-name:--font-cormorant) text-lg leading-none font-medium">
+                Signature Notes
+              </h4>
+              <p className="text-xs leading-[normal] text-[#818181]">{mood.notes.join(" • ")}</p>
+            </div>
+          )}
         </div>
 
         <div className="flex gap-6 md:col-start-2 md:row-start-4 md:self-end lg:col-start-2 lg:row-start-3 lg:pl-[120px]">

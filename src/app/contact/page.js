@@ -21,7 +21,7 @@ export default async function ContactPage() {
   return (
     <main className="min-h-screen bg-white">
       <ContactHero data={hero} links={links} />
-      <ContactFormSection />
+      <ContactFormSection data={hero} />
       <ContactInfoBar info={info} links={links} />
       <ContactLocation address={info?.address} />
       <Footer />

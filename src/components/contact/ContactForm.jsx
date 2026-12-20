@@ -164,6 +164,7 @@ export default function ContactForm() {
               {...fieldProps("phone")}
               type="tel"
               inputMode="tel"
+              maxLength={20}
               autoComplete="tel"
               placeholder="+880"
               className={inputClass + inputState(errors.phone)}

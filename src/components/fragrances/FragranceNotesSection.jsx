@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { isRemote, mediaUrl, titleLines } from "@/lib/api";
+import { isRemote, mediaUrl, titleLines, toArray } from "@/lib/api";
 
 const leftNotes = [
   {
@@ -37,14 +37,19 @@ const rightNotes = [
     description: "A soft sweetness that brings warmth and a smooth, comforting finish.",
   },
 ];
-
-const allNotes = [...leftNotes, ...rightNotes];
+function toNote(family) {
+  return {
+    name: family.name,
+    tags: toArray(family.keywords),
+    description: family.description || "",
+  };
+}
 
 function NoteCard({ note, index }) {
   return (
     <li
       data-reveal="up"
-      style={{ "--reveal-delay": `${(index % 3) * 120}ms` }}
+      style={{ "--reveal-delay": (index % 3) * 120 + "ms" }}
       className="flex flex-col gap-1 rounded-lg bg-white p-3"
     >
       <h3 className="font-(family-name:--font-cormorant) text-xl leading-none font-medium">
@@ -62,8 +67,8 @@ function NoteItem({ note, align, index }) {
   return (
     <li
       data-reveal={isRight ? "right" : "left"}
-      style={{ "--reveal-delay": `${index * 150}ms` }}
-      className={`flex h-[9.583vw] flex-col gap-1 ${isRight ? "items-end text-right" : ""}`}
+      style={{ "--reveal-delay": index * 150 + "ms" }}
+      className={"flex h-[9.583vw] flex-col gap-1 " + (isRight ? "items-end text-right" : "")}
     >
       <h3 className="font-(family-name:--font-cormorant) text-xl leading-none font-medium">
         {note.name}
@@ -77,6 +82,10 @@ function NoteItem({ note, align, index }) {
 export default function FragranceNotesSection({ data }) {
   const [titleTop, titleBottom] = titleLines(data?.title, "Meet the notes behind\nthe fragrance.");
   const image = mediaUrl(data?.image) || "/images/fragrances/notes-background.png";
+  const fromApi = toArray(data?.fragrance_families).slice(0, 6).map(toNote);
+  const left = fromApi.length ? fromApi.slice(0, 3) : leftNotes;
+  const right = fromApi.length ? fromApi.slice(3, 6) : rightNotes;
+  const allNotes = [...left, ...right];
   return (
     <section className="section-x relative w-full overflow-hidden bg-[#FDF6F6] py-10 text-[#202020] md:py-12 lg:h-[45.07vw] lg:bg-[#2a1a12] lg:pt-[3.333vw] lg:pb-0 lg:text-white">
       <Image

@@ -28,7 +28,7 @@ const characters = [
 
 function toCharacter(product) {
   const card = toProductCard(product);
-  const families = toArray(product.all_fragrance_families)
+  const families = toArray(product.all_fragrance_families ?? product.fragrance_families)
     .map((family) => family?.name)
     .filter(Boolean);
 
