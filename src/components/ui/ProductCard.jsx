@@ -5,8 +5,8 @@ import { isRemote } from "@/lib/api";
 export default function ProductCard({ product }) {
   return (
     <Link
-      href={`/products/${product.id}`}
-      aria-label={`${product.name}, ${product.price}`}
+      href={"/products/" + product.id}
+      aria-label={product.name + ", " + product.price}
       className="group block rounded-[12.2px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#202020] md:rounded-2xl"
     >
       <article className="relative aspect-[174.5/238.5] overflow-hidden rounded-[12.2px] bg-white md:rounded-2xl lg:aspect-[384/515]">
@@ -16,7 +16,6 @@ export default function ProductCard({ product }) {
           unoptimized={isRemote(product.image)}
           width={516}
           height={1030}
-
           className="pointer-events-none absolute right-0 bottom-0 h-[88%] w-[58%] object-cover object-bottom transition-transform duration-500 ease-out group-hover:scale-[1.04]"
         />
 
@@ -26,15 +25,17 @@ export default function ProductCard({ product }) {
           </span>
         )}
 
-        <div className="absolute top-[44.4%] left-3 z-10 flex flex-col gap-[22px] md:top-[53.15%] md:left-4 md:gap-[29px] lg:top-auto lg:bottom-8 lg:left-6 lg:gap-12">
-          <div className="flex flex-col gap-[7.4px] whitespace-nowrap md:gap-[9.7px] lg:gap-4">
-            <h3 className="font-(family-name:--font-cormorant) text-base leading-none font-bold text-[#202020] md:text-xl lg:text-[32px]">
+        <div className="absolute top-[44.4%] left-3 z-10 flex w-[46%] flex-col gap-[22px] md:top-[53.15%] md:left-4 md:gap-[29px] lg:top-auto lg:bottom-8 lg:left-6 lg:gap-12">
+          <div className="flex flex-col gap-[7.4px] md:gap-[9.7px] lg:gap-4">
+            <h3 className="line-clamp-2 font-(family-name:--font-cormorant) text-base leading-[1.05] font-bold break-words text-[#202020] md:text-xl lg:text-[32px]">
               {product.name}
             </h3>
 
             <ul className="flex flex-col gap-[3.7px] text-[10px] leading-[1.35] text-[#818181] md:gap-[5px] lg:gap-2 lg:text-sm">
               {product.notes.map((note) => (
-                <li key={note}>{note}</li>
+                <li key={note} className="truncate">
+                  {note}
+                </li>
               ))}
             </ul>
           </div>

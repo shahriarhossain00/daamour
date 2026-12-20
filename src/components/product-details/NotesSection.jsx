@@ -34,18 +34,18 @@ export default function NotesSection({ layers = [], discoverImage = "" }) {
       </h2>
 
       <div className="mt-6 flex w-full flex-col gap-6 md:flex-row md:items-start lg:mt-8 lg:items-center lg:justify-between lg:gap-8">
-        <div className="relative w-full md:max-w-[392px] lg:max-w-[610px] lg:py-[54px]">
+        <div className="relative w-full md:max-w-[392px] lg:max-w-[700px] lg:flex-1 lg:py-[54px]">
           <span
             aria-hidden="true"
-            className="absolute top-0 bottom-0 left-[180px] hidden w-px bg-[#202020]/10 lg:block"
+            className="absolute top-0 bottom-0 left-[225px] hidden w-px bg-[#202020]/10 lg:block"
           />
           <span
             aria-hidden="true"
-            className="absolute top-0 left-[176.5px] hidden size-2 rounded-full bg-[#D9D9D9] lg:block"
+            className="absolute top-0 left-[221.5px] hidden size-2 rounded-full bg-[#D9D9D9] lg:block"
           />
           <span
             aria-hidden="true"
-            className="absolute bottom-0 left-[176.5px] hidden size-2 rounded-full bg-[#D9D9D9] lg:block"
+            className="absolute bottom-0 left-[221.5px] hidden size-2 rounded-full bg-[#D9D9D9] lg:block"
           />
 
           <ol className="flex flex-col gap-4 lg:gap-10">
@@ -53,10 +53,10 @@ export default function NotesSection({ layers = [], discoverImage = "" }) {
               <li
                 key={note.id}
                 data-reveal="left"
-                style={{ "--reveal-delay": `${index * 150}ms` }}
+                style={{ "--reveal-delay": index * 150 + "ms" }}
                 className="flex flex-col gap-3 border-b border-[#202020]/10 pb-4 last:border-b-0 last:pb-0 lg:flex-row lg:items-center lg:gap-0 lg:border-b-0 lg:pb-0"
               >
-                <div className="flex items-center gap-2 lg:w-[118px] lg:shrink-0">
+                <div className="flex items-center gap-2 lg:w-[200px] lg:shrink-0">
                   <Image
                     src={note.icon}
                     alt=""
@@ -65,11 +65,11 @@ export default function NotesSection({ layers = [], discoverImage = "" }) {
                     unoptimized={isRemote(note.icon)}
                     className="hidden h-6 w-auto shrink-0 object-contain lg:block"
                   />
-                  <p className="flex flex-col gap-1 whitespace-nowrap lg:gap-0.5">
-                    <span className="text-base leading-none lg:text-sm lg:font-medium">
+                  <p className="flex min-w-0 flex-col gap-1 lg:gap-1">
+                    <span className="text-base leading-none whitespace-nowrap lg:text-sm lg:font-medium">
                       {note.label}
                     </span>
-                    <span className="font-(family-name:--font-cormorant) text-lg leading-none italic lg:text-2xl">
+                    <span className="font-(family-name:--font-cormorant) text-lg leading-tight italic lg:text-2xl lg:leading-[1.1]">
                       {note.title}
                     </span>
                   </p>
@@ -77,13 +77,13 @@ export default function NotesSection({ layers = [], discoverImage = "" }) {
 
                 <span
                   aria-hidden="true"
-                  className="relative hidden w-[3px] shrink-0 self-stretch rounded-full bg-[#D9D9D9] lg:ml-[61px] lg:block"
+                  className="relative hidden w-[3px] shrink-0 self-stretch rounded-full bg-[#D9D9D9] lg:ml-6 lg:block"
                 />
 
-                <div className="flex flex-col gap-3 lg:ml-8 lg:w-[396px]">
+                <div className="flex min-w-0 flex-col gap-3 lg:ml-8 lg:flex-1">
                   <p className="text-sm leading-[normal]">{note.description}</p>
 
-                  <ul className="flex flex-wrap gap-2" aria-label={`${note.label} ingredients`}>
+                  <ul className="flex flex-wrap gap-2" aria-label={note.label + " ingredients"}>
                     {note.ingredients.map((ingredient) => (
                       <li
                         key={ingredient}
