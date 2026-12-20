@@ -58,6 +58,7 @@ export async function sendContactMessage(values) {
   const body = new FormData();
   body.append("full_name", values.fullName.trim());
   body.append("email", values.email.trim());
+  body.append("phone", values.phone.trim())
   body.append("subject", values.subject.trim());
   body.append("message", values.message.trim());
 

@@ -14,12 +14,14 @@ const initialValues = {
 const backendNames = {
   full_name: "fullName",
   email: "email",
+  phone: "phone",
   subject: "subject",
   message: "message",
 };
 
 const SUCCESS_TEXT = "Thank you for reaching out! Your message has been received.";
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const PHONE_PATTERN = /^\+?[\d\s-]{6,20}$/;
 
 const inputClass =
   "w-full rounded-lg border bg-[#fdfdfe] px-3 py-4 font-['Manrope',sans-serif] text-[length:clamp(0.8rem,0.97vw,1rem)] leading-5 tracking-[-0.02em] text-[#202020] transition-colors placeholder:text-[#667085] focus:ring-1 focus:outline-none disabled:opacity-60";
@@ -34,6 +36,9 @@ function validate(values) {
   if (!values.fullName.trim()) errors.fullName = "Please enter your full name.";
   if (!values.email.trim()) errors.email = "Please enter your email.";
   else if (!EMAIL_PATTERN.test(values.email.trim())) errors.email = "Please enter a valid email.";
+  if (!values.phone.trim()) errors.phone = "Please enter your phone number.";
+  else if (!PHONE_PATTERN.test(values.phone.trim()))
+    errors.phone = "Please enter a valid phone number.";
   if (!values.subject.trim()) errors.subject = "Please enter a subject.";
   if (!values.message.trim()) errors.message = "Please write a message.";
   return errors;
@@ -46,13 +51,13 @@ function readBackendErrors(data) {
   Object.entries(data && typeof data === "object" ? data : {}).forEach(([key, value]) => {
     const text = [].concat(value).join(" ");
     if (backendNames[key]) errors[backendNames[key]] = text;
-    else general = general ? general + " " + text : text;
+    else general = (general ? general + " " : "") + key + ": " + text;
   });
 
   return { errors, general };
 }
 
-function Field({ id, label, error, required = true, children }) {
+function Field({ id, label, error, children }) {
   return (
     <div className="flex w-full flex-col gap-2">
       <label
@@ -60,7 +65,7 @@ function Field({ id, label, error, required = true, children }) {
         className="font-['Plus_Jakarta_Sans',sans-serif] text-sm leading-5 tracking-[-0.02em] text-[#667085]"
       >
         {label}
-        {required && <span className="text-[#ef4444]"> *</span>}
+        <span className="text-[#ef4444]"> *</span>
       </label>
       {children}
       {error && (
@@ -154,7 +159,7 @@ export default function ContactForm() {
             />
           </Field>
 
-          <Field id="phone" label="Phone" required={false}>
+          <Field id="phone" label="Phone" error={errors.phone}>
             <input
               {...fieldProps("phone")}
               type="tel"
