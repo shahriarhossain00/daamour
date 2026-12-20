@@ -46,7 +46,7 @@ export const api = {
     expression: () => get("/story/expression/"),
     world: () => get("/story/world/"),
   },
-  
+
   contact: {
     hero: () => get("/contact/hero/"),
     info: () => get("/contact/information/"),
@@ -58,7 +58,7 @@ export async function sendContactMessage(values) {
   const body = new FormData();
   body.append("full_name", values.fullName.trim());
   body.append("email", values.email.trim());
-  body.append("phone", values.phone.trim())
+  body.append("phone", values.phone.trim());
   body.append("subject", values.subject.trim());
   body.append("message", values.message.trim());
 
@@ -105,17 +105,22 @@ export function productPictures(product) {
     .filter((picture) => picture.image);
 }
 
+const namesOf = (list) =>
+  toArray(list)
+    .map((item) => (item && typeof item === "object" ? item.name : item))
+    .filter((name) => typeof name === "string" && name.trim() !== "");
+
 export function toProductCard(product) {
-  const notes = toArray(product.signature_notes);
-  const families = toArray(product.all_fragrance_families);
-  const familyNames = families.map((family) => family?.name).filter(Boolean);
+  const ingredients = namesOf(product.ingredients ?? product.all_ingredients);
+  const signature = namesOf(product.signature_notes);
+  const families = namesOf(product.all_fragrance_families ?? product.fragrance_families);
+  const notes = ingredients.length ? ingredients : signature.length ? signature : families;
 
   return {
     id: product.id,
     name: product.name,
-    notes: (notes.length ? notes : familyNames).slice(0, 3),
+    notes: notes.slice(0, 3),
     price: formatPrice(product.price),
-
     image:
       productPictures(product)[0]?.image ||
       mediaUrl(product.image ?? product.picture) ||
