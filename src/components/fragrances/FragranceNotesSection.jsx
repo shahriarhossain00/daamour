@@ -80,7 +80,10 @@ function NoteItem({ note, align, index }) {
 }
 
 export default function FragranceNotesSection({ data }) {
-  const [titleTop, titleBottom] = titleLines(data?.title, "Meet the notes behind\nthe fragrance.");
+  const [titleTop, titleBottom] = titleLines(
+    data?.image_title,
+    "Meet the notes behind\nthe fragrance.",
+  );
   const image = mediaUrl(data?.image) || "/images/fragrances/notes-background.png";
   const fromApi = toArray(data?.fragrance_families).slice(0, 6).map(toNote);
   const left = fromApi.length ? fromApi.slice(0, 3) : leftNotes;

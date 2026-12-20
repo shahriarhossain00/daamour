@@ -27,7 +27,7 @@ export default async function FragrancesPage() {
       <CharacterCarousel data={characters ? firstItem(characters) : null} />
       <MoodSection data={feeling} />
       <FragranceNotesSection data={notes} />
-      <MadeForYouSection />
+      <MadeForYouSection data={notes} />
       <Footer />
     </main>
   );
