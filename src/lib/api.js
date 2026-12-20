@@ -80,6 +80,15 @@ export async function sendContactMessage(values) {
 
   return data;
 }
+export async function getFeelingProducts(mood) {
+  const data = await get(
+    "/fragrances/every-scent-begins-with-a-feeling/?product__mood=" + encodeURIComponent(mood),
+  );
+  const record = Array.isArray(data) ? data[0] : (data?.results?.[0] ?? data);
+  return toArray(record?.products_details).filter(
+    (product) => !product.mood || product.mood === mood,
+  );
+}
 
 export const missingOrNull = (promise) =>
   promise.catch((error) => (error?.status === 404 ? "missing" : null));
