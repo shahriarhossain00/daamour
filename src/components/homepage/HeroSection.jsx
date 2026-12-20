@@ -1,6 +1,7 @@
 "use client";
 import { useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import Navbar from "@/components/layout/Navbar";
 import ExploreCollectionButton from "@/components/ui/ExploreCollectionButton";
 import { mediaUrl } from "@/lib/api";
@@ -88,12 +89,12 @@ export default function HeroSection({ data }) {
         <div className="flex w-full flex-col gap-2 md:flex-row md:items-center md:gap-4">
           <ExploreCollectionButton className="w-full md:w-auto" />
 
-          <button
-            type="button"
+          <Link
+            href="/story"
             className="flex h-10 w-full cursor-pointer items-center justify-center rounded-[50px] border border-white/30 bg-white/10 px-5 text-sm leading-[1.35] font-medium tracking-[-0.02em] whitespace-nowrap text-white md:h-auto md:w-auto md:px-6 md:py-3 md:text-base lg:px-8 lg:py-4 lg:font-normal lg:tracking-normal"
           >
             <span className="translate-y-px">About Us</span>
-          </button>
+          </Link>
         </div>
       </div>
 

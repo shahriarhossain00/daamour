@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 const circles = [
   {
@@ -149,8 +150,8 @@ export default function FragranceSection() {
         ))}
       </div>
 
-      <button
-        type="button"
+      <Link
+        href="/products"
         data-reveal="down"
         className="absolute top-[173.028vw] left-1/2 flex h-[10.178vw] w-[48.346vw] -translate-x-1/2 cursor-pointer items-center justify-center overflow-hidden rounded-full border border-white bg-white text-[3.562vw] leading-[1.35] font-medium tracking-[-0.02em] whitespace-nowrap text-[#202020] md:top-[6.25vw] md:left-[76.953vw] md:h-auto md:w-auto md:translate-x-0 md:px-[3.125vw] md:py-[1.563vw] md:text-[2.083vw] lg:top-[4.792vw] lg:left-[81.319vw] lg:px-[2.222vw] lg:py-[1.111vw] lg:text-[1.111vw] lg:tracking-normal"
       >
@@ -163,7 +164,7 @@ export default function FragranceSection() {
           className="pointer-events-none absolute -right-[10%] -bottom-[110%] aspect-square h-[180%] rounded-full bg-[#0B0D12]/40 blur-xl"
         />
         <span className="relative z-10">Discover More</span>
-      </button>
+      </Link>
     </section>
   );
 }

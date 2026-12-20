@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { isRemote, mediaUrl } from "@/lib/api";
 
 const features = [
@@ -62,12 +63,12 @@ export default function AboutSection({ data }) {
             </p>
           </div>
 
-          <button
-            type="button"
+          <Link
+            href="/story"
             className="hover-lift flex cursor-pointer items-center justify-center rounded-full border border-white/30 bg-white/10 px-5 py-2 text-base leading-[1.35] font-medium text-white md:px-6 md:py-3 lg:h-14 lg:w-[153px] lg:p-0"
           >
             Learn More
-          </button>
+          </Link>
         </div>
 
         <div className="absolute top-[471px] left-1/2 h-[150px] w-0 border-l border-white/10 md:hidden" />
