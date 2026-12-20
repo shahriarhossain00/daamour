@@ -25,9 +25,9 @@ export default function ProductCard({ product }) {
           </span>
         )}
 
-        <div className="absolute top-[44.4%] left-3 z-10 flex w-[46%] flex-col gap-[22px] md:top-[53.15%] md:left-4 md:gap-[29px] lg:top-auto lg:bottom-8 lg:left-6 lg:gap-12">
+        <div className="absolute top-[44.4%] right-[calc(58%+0.5rem)] left-3 z-10 flex flex-col gap-[22px] md:top-[53.15%] md:left-4 md:gap-[29px] lg:top-auto lg:bottom-8 lg:left-6 lg:gap-12">
           <div className="flex flex-col gap-[7.4px] md:gap-[9.7px] lg:gap-4">
-            <h3 className="line-clamp-2 font-(family-name:--font-cormorant) text-base leading-[1.05] font-bold break-words text-[#202020] md:text-xl lg:text-[32px]">
+            <h3 className="line-clamp-2 font-(family-name:--font-cormorant) text-base leading-[1.05] font-bold break-words text-[#202020] md:text-xl lg:text-[28px] xl:text-[32px]">
               {product.name}
             </h3>
 
