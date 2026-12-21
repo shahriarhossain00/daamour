@@ -2,8 +2,20 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
-import { formatPrice, getFeelingProducts, titleLines, toArray } from "@/lib/api";
+import { useEffect, useState } from "react";
+import {
+  api,
+  formatPrice,
+  getFeelingProducts,
+  isRemote,
+  mediaUrl,
+  productPictures,
+  titleLines,
+  toArray,
+} from "@/lib/api";
+
+const fallbackMain = "/images/fragrances/mood-main.png";
+const fallbackDetail = "/images/fragrances/mood-detail.png";
 
 const moodTabs = [
   { id: "light", label: "Light" },
@@ -61,12 +73,38 @@ export default function MoodSection({ data }) {
     light: initial.filter((product) => product.mood === "light"),
   }));
   const [index, setIndex] = useState(0);
-  const [loading, setLoading] = useState(false);
+  const [pictures, setPictures] = useState({});
   const [titleTop, titleBottom] = titleLines(data?.title, "Every scent begins\nwith a feeling.");
 
   const products = lists[mood] ?? [];
   const cards = data ? products.map(toCard) : [fallback];
   const card = cards[Math.min(index, cards.length - 1)];
+  const product = data ? products[Math.min(index, products.length - 1)] : null;
+  const productId = product?.id;
+  const loaded = productId == null || pictures[productId] !== undefined;
+
+  useEffect(() => {
+    if (loaded) return;
+    let alive = true;
+    api.products
+      .pictures(productId)
+      .then((list) => toArray(list).map((picture) => mediaUrl(picture.image)))
+      .catch(() => [])
+      .then((images) => {
+        if (alive) setPictures((current) => ({ ...current, [productId]: images.filter(Boolean) }));
+      });
+    return () => {
+      alive = false;
+    };
+  }, [productId, loaded]);
+
+  const ownImages = (productId != null && pictures[productId]) || [];
+  const listImages = productPictures({ pictures: product?.pictures ?? product?.picture }).map(
+    (picture) => picture.image,
+  );
+  const images = ownImages.length ? ownImages : listImages;
+  const mainImage = images[0] || fallbackMain;
+  const detailImage = images[1] || images[0] || fallbackDetail;
 
   const chooseMood = async (next) => {
     setMood(next);
@@ -110,21 +148,24 @@ export default function MoodSection({ data }) {
           data-reveal="left"
           className="relative h-[360px] md:row-span-3 md:row-start-2 md:h-[408px] lg:col-start-1 lg:row-span-3 lg:row-start-1 lg:h-[496px] lg:w-[524px]"
         >
-          <Image
-            src="/images/fragrances/mood-main.png"
-            alt="Perfume bottle on a rock with orange peel and spices"
+           <Image
+            key={"main-" + mainImage}
+            src={mainImage}
+            unoptimized={isRemote(mainImage)}
+            alt={card?.title ? card.title + " perfume" : "Perfume bottle"}
             width={732}
             height={992}
-            className="h-full w-[77%] rounded-xl object-cover md:w-[83%] lg:w-[366px]"
+            className="animate-slide-fade h-full w-[77%] rounded-xl object-cover md:w-[83%] lg:w-[366px]"
           />
           <Image
-            src="/images/fragrances/mood-detail.png"
-            alt="Small perfume bottle against the sky"
+            key={"detail-" + detailImage}
+            src={detailImage}
+            unoptimized={isRemote(detailImage)}
+            alt={card?.title ? card.title + " detail" : "Perfume detail"}
             width={364}
             height={538}
-            className="absolute top-[19%] right-0 h-[57%] w-[39%] rounded-xl object-cover shadow-lg md:top-[18%] md:h-[52%] md:w-[42%] lg:top-[114px] lg:right-auto lg:left-[280px] lg:h-[269px] lg:w-[182px]"
+            className="animate-slide-fade absolute top-[19%] right-0 h-[57%] w-[39%] rounded-xl object-cover shadow-lg md:top-[18%] md:h-[52%] md:w-[42%] lg:top-[114px] lg:right-auto lg:left-[280px] lg:h-[269px] lg:w-[182px]"
           />
-        </div>
 
         <ul
           aria-label="Choose a mood"
