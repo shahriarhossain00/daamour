@@ -51,7 +51,7 @@ const chips = [
 
 const isExternal = (href) => /^https?:/.test(href);
 
-export default function FragranceSection({ data }) {
+export default function FragranceSection({ data, image }) {
   const product = data?.product_details ?? null;
   const families = toArray(product?.fragrance_families ?? product?.all_fragrance_families);
   const [titleTop, titleBottom] = titleLines(data?.title1, "A fragrance\nwith a presence.");
@@ -87,7 +87,8 @@ export default function FragranceSection({ data }) {
     <section className="relative aspect-[393/753] w-full overflow-hidden text-white md:aspect-[768/600] lg:aspect-[1440/640]">
       <div className="absolute top-[0.398%] left-[-157.761%] h-[114.874%] w-[391.094%] md:top-[-5.167%] md:left-[-56.901%] md:h-[149.167%] md:w-[206.901%] lg:hidden">
         <Image
-          src="/images/homepage/fragrance-bg-full.png"
+          src={image || "/images/homepage/fragrance-bg-full.png"}
+          unoptimized={isRemote(image)}
           loading="eager"
           alt=""
           fill
@@ -97,7 +98,8 @@ export default function FragranceSection({ data }) {
       </div>
 
       <Image
-        src="/images/homepage/fragrance-bg.png"
+        src={image || "/images/homepage/fragrance-bg.png"}
+        unoptimized={isRemote(image)}
         alt=""
         fill
         sizes="100vw"
