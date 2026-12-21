@@ -113,6 +113,28 @@
   animation: slide-fade 0.8s cubic-bezier(0.2, 0.65, 0.3, 1) both;
 }
 
+@keyframes slide-from-right {
+  from {
+    opacity: 0;
+    transform: translateX(48px);
+  }
+}
+
+@keyframes slide-from-left {
+  from {
+    opacity: 0;
+    transform: translateX(-48px);
+  }
+}
+
+.animate-slide-from-right {
+  animation: slide-from-right 0.5s cubic-bezier(0.2, 0.65, 0.3, 1) both;
+}
+
+.animate-slide-from-left {
+  animation: slide-from-left 0.5s cubic-bezier(0.2, 0.65, 0.3, 1) both;
+}
+
 @keyframes float {
   0%,
   100% {

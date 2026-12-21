@@ -49,6 +49,7 @@ const fallbackImages = Object.fromEntries(
 export default function CharacterSection({ product }) {
   const families = product.families;
   const [active, setActive] = useState(1);
+  const [direction, setDirection] = useState(1);
 
   const cards = families.map((family, index) => ({
     id: family.id ?? index,
@@ -60,6 +61,11 @@ export default function CharacterSection({ product }) {
   }));
 
   if (cards.length === 0) return null;
+
+  const move = (step) => {
+    setDirection(step);
+    setActive((value) => value + step);
+  };
 
   const total = cards.length;
   const slider = total > 3;
@@ -89,6 +95,11 @@ export default function CharacterSection({ product }) {
             style={slider ? undefined : { "--reveal-delay": index * 150 + "ms" }}
             className={
               "relative flex w-full items-center gap-4 overflow-hidden rounded-xl bg-[#FDF6F6] p-4 md:max-w-[420px] md:flex-1 md:flex-col md:items-stretch md:gap-6 md:px-5 md:pt-6 md:pb-5 lg:px-6 lg:pb-6 " +
+              (slider
+                ? direction > 0
+                  ? "animate-slide-from-right "
+                  : "animate-slide-from-left "
+                : "") +
               (card.id === featuredId ? "lg:min-h-[500px]" : "lg:min-h-[412px]")
             }
           >
@@ -138,11 +149,11 @@ export default function CharacterSection({ product }) {
 
       {slider && (
         <div className="mt-6 flex items-center justify-center gap-6 lg:mt-8">
-          <Arrow direction="previous" onClick={() => setActive((value) => value - 1)} />
+          <Arrow direction="previous" onClick={() => move(-1)} />
           <span className="text-xs text-[#818181]">
             {center + 1} / {total}
           </span>
-          <Arrow direction="next" onClick={() => setActive((value) => value + 1)} />
+          <Arrow direction="next" onClick={() => move(1)} />
         </div>
       )}
     </section>
