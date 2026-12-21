@@ -83,11 +83,24 @@ export default function MoodSection({ data }) {
   const card = cards[Math.min(index, cards.length - 1)];
   const product = data ? products[Math.min(index, products.length - 1)] : null;
   const productIds = data
-    ? products
+    ? Object.values(lists)
+        .flat()
         .map((item) => item.id)
         .filter((id) => id != null)
         .join(",")
     : "";
+  useEffect(() => {
+    if (!data) return;
+    moodTabs.forEach(({ id }) => {
+      if (id === "light" || requested.current.has("mood-" + id)) return;
+      requested.current.add("mood-" + id);
+      getFeelingProducts(id)
+        .then((found) =>
+          setLists((current) => (current[id] ? current : { ...current, [id]: found })),
+        )
+        .catch(() => {});
+    });
+  }, [data]);
 
   useEffect(() => {
     if (!productIds) return;
@@ -107,8 +120,10 @@ export default function MoodSection({ data }) {
     (picture) => picture.image,
   );
   const images = ownImages.length ? ownImages : listImages;
+  const waiting = Boolean(data) && (loading || !product);
   const pending =
-    Boolean(product) && pictures[String(product.id)] === undefined && listImages.length === 0;
+    waiting ||
+    (Boolean(product) && pictures[String(product.id)] === undefined && listImages.length === 0);
   const mainImage = images[0] || fallbackMain;
   const detailImage = images[1] || images[0] || fallbackDetail;
 
