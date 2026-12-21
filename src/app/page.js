@@ -4,7 +4,7 @@ import AboutSection from "@/components/homepage/AboutSection";
 import BestSeller from "@/components/homepage/BestSeller";
 import FragranceSection from "@/components/homepage/FragranceSection";
 import Footer from "@/components/layout/Footer";
-import { api, firstItem, mediaUrl, missingOrNull, orNull, toArray, toProductCard } from "@/lib/api";
+import { api, mediaUrl, missingOrNull, orNull, toArray, toProductCard } from "@/lib/api";
 
 async function getBestSeller() {
   const record = await orNull(api.bestSellers.get());
@@ -17,14 +17,9 @@ async function getBestSeller() {
   return { product, layers: toArray(layers) };
 }
 
-async function getDiscoverImage(record) {
+function getDiscoverImage(record) {
   if (!record || record === "missing") return null;
-  const id =
-    record.product_details?.id ??
-    (typeof record.product === "object" ? record.product?.id : record.product);
-  if (!id) return null;
-  const pictures = await orNull(api.products.discoverPic(id));
-  return mediaUrl(firstItem(pictures)?.image) || null;
+  return mediaUrl(record.product_details?.picture) || null;
 }
 
 export default async function Home() {
@@ -36,7 +31,7 @@ export default async function Home() {
     missingOrNull(api.discoverMore.get()),
   ]);
 
-  const discoverImage = await getDiscoverImage(discoverMore);
+  const discoverImage = getDiscoverImage(discoverMore);
   const products = toArray(recommendations?.product_details).map(toProductCard);
 
   return (
