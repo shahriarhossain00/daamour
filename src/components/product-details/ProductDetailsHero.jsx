@@ -61,7 +61,7 @@ export default function ProductDetailsHero({ product }) {
         <Navbar variant="light" activeHref="/products" />
       </div>
 
-      <div className="mt-6 grid grid-cols-1 gap-6 px-4 pb-12 md:mt-8 md:grid-cols-[352px_352px] md:items-start md:justify-between md:gap-x-4 md:gap-y-4 md:px-6 lg:hidden">
+      <div className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-6 px-4 pb-12 md:mt-8 md:grid-cols-[352px_352px] md:items-start md:justify-between md:gap-x-4 md:gap-y-4 md:px-6 lg:hidden">
         <div
           style={{ "--anim-delay": "200ms" }}
           className="animate-in-down flex flex-col gap-2 text-center md:col-start-2 md:row-start-1 md:text-left"
@@ -74,7 +74,7 @@ export default function ProductDetailsHero({ product }) {
 
         <div
           style={{ "--anim-delay": "400ms" }}
-          className="animate-in-zoom md:col-start-1 md:row-span-3 md:row-start-1"
+          className="animate-in-zoom min-w-0 md:col-start-1 md:row-span-3 md:row-start-1"
         >
           <ProductGallery images={product.images} name={product.name} />
         </div>
