@@ -10,6 +10,16 @@ async function get(path) {
   return response.json();
 }
 
+async function readAll(path) {
+  const items = [];
+  for (let page = 1; page <= 50; page += 1) {
+    const data = await get(path + "?page=" + page);
+    items.push(...toArray(data));
+    if (Array.isArray(data) || !data?.next) break;
+  }
+  return items;
+}
+
 const singleton = (base) => ({ get: () => get(base + "edit/") });
 
 export const api = {
@@ -29,7 +39,7 @@ export const api = {
   },
 
   impressions: {
-    list: () => get("/Perfumes/product-impression-section/"),
+    list: () => readAll("/Perfumes/product-impression-section/"),
   },
 
   families: () => get("/Perfumes/fragrance-family/"),
