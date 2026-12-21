@@ -23,7 +23,7 @@ export default function FragranceStorySection({ story, signatureCount = 0, layer
   ].filter(Boolean);
 
   return (
-    <section className="section-x relative flex h-[628px] w-full flex-col overflow-hidden bg-black pt-10 pb-10 text-white md:h-[520px] md:pt-8 lg:block lg:h-[max(767px, 53.264vw)] lg:pt-[max(237px, 16.458vw) ] lg:pb-0">
+    <section className="section-x relative flex h-[628px] w-full flex-col overflow-hidden bg-black pt-10 pb-10 text-white md:h-[520px] md:pt-8 lg:block lg:h-[max(767px,53.264vw)] lg:pt-[max(237px,16.458vw) ] lg:pb-0">
       <Image
         src={background}
         alt=""
@@ -70,7 +70,7 @@ export default function FragranceStorySection({ story, signatureCount = 0, layer
           <ul
             data-reveal="left"
             style={{ "--reveal-delay": "300ms" }}
-            className="mt-auto flex justify-between gap-4 md:justify-start md:gap-6 lg:mt-[max(143px, 9.931vw)]"
+            className="mt-auto flex justify-between gap-4 md:justify-start md:gap-6 lg:mt-[max(143px,9.931vw)]"
           >
             {stats.map((stat) => (
               <li
