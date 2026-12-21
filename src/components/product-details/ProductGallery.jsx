@@ -46,7 +46,7 @@ export default function ProductGallery({ images, name, className = "" }) {
           height={620}
           priority
           unoptimized={isRemote(images[activeIndex])}
-          className="animate-slide-fade size-full object-contain"
+          className="animate-slide-fade absolute inset-0 size-full object-contain"
         />
         {count > 1 && (
           <>
