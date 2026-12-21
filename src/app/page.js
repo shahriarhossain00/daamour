@@ -19,7 +19,7 @@ async function getBestSeller() {
 
 function getDiscoverImage(record) {
   if (!record || record === "missing") return null;
-  return mediaUrl(record.product_details?.picture) || null;
+  return mediaUrl(record.background_image) || null;
 }
 
 export default async function Home() {
