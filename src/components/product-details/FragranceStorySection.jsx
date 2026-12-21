@@ -6,11 +6,11 @@ const fallbackImage = "/images/product-details/fragrance-story.png";
 
 function Title({ text }) {
   const words = text.trim().split(" ");
-  const last = words.pop();
+  const italic = words.splice(words.length > 2 ? -2 : -1).join(" ");
 
   return (
     <>
-      {words.join(" ")} <span className="font-light italic">{last}</span>
+      {words.join(" ")} <span className="font-light italic">{italic}</span>
     </>
   );
 }
@@ -18,8 +18,8 @@ function Title({ text }) {
 export default function FragranceStorySection({ story, signatureCount = 0, layerCount = 0 }) {
   const background = story.image || fallbackImage;
   const stats = [
-    signatureCount > 0 && { value: String(signatureCount), label: "Signature Notes" },
-    layerCount > 0 && { value: String(layerCount), label: "Fragrance Layers" },
+    signatureCount > 0 && { value: signatureCount + "+", label: "Signature Notes" },
+    layerCount > 0 && { value: layerCount + "+", label: "Fragrance Layers" },
   ].filter(Boolean);
 
   return (
@@ -50,12 +50,15 @@ export default function FragranceStorySection({ story, signatureCount = 0, layer
           <ul
             data-reveal="left"
             style={{ "--reveal-delay": "150ms" }}
-            className="mt-6 flex w-full max-w-[300px] gap-2 lg:mt-10"
+            className="mt-6 flex w-full flex-wrap gap-2 lg:mt-10"
           >
             {story.moods.map((mood) => (
               <li
                 key={mood}
-                className={`flex flex-1 items-center justify-center px-4 py-2 text-sm leading-[normal] ${pillClass}`}
+                className={
+                  "flex min-w-[140px] items-center justify-center px-6 py-2 text-sm leading-[normal] " +
+                  pillClass
+                }
               >
                 {mood}
               </li>
