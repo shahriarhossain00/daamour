@@ -86,7 +86,7 @@ export default function MoodMemorySection({ data }) {
     data?.page_title,
     "A world shaped by\nmood and memory.",
   );
-  const pictures = [data?.pic1, data?.pic_2, data?.pic_3];
+  const pictures = [data?.pic_1, data?.pic_2, data?.pic_3];
   const items = moods.map((mood, index) => ({
     ...mood,
     src: mediaUrl(pictures[index]) || mood.src,
