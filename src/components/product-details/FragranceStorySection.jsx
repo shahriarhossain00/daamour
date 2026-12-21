@@ -30,7 +30,7 @@ export default function FragranceStorySection({ story, signatureCount = 0, layer
         width={2880}
         height={1534}
         unoptimized={isRemote(background)}
-        className="absolute inset-0 size-full object-cover object-[65%_center] lg:object-contain lg:object-right"
+        className="absolute inset-0 size-full object-cover object-[65%_center] lg:inset-suto lg:top-[-52px] lg:left-1/2 lg:h-[968px] lg:w-[1612] lg:max-w-none lg:-translate-x-1/2 "
       />
 
       <span
