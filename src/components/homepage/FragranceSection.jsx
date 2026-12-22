@@ -51,6 +51,18 @@ const chips = [
 
 const isExternal = (href) => /^https?:/.test(href);
 
+function toHref(link, product) {
+  if (product?.id) return "/products/" + product.id;
+  const value = String(link || "").trim();
+  if (!value) return "/products";
+  if (/^https?:\/\//.test(value)) {
+    const sameSite = /^https?:\/\/(localhost|127\.0\.0\.1|192\.168\.)/.test(value);
+    return sameSite ? value.replace(/^https?:\/\/[^/]+/, "") || "/" : value;
+  }
+  const path = value.replace(/^(localhost|127\.0\.0\.1|192\.168\.[\d.]+)(:\d+)?/, "");
+  return path.startsWith("/") ? path : "/" + path;
+}
+
 export default function FragranceSection({ data, image }) {
   const product = data?.product_details ?? null;
   const families = toArray(product?.fragrance_families ?? product?.all_fragrance_families);
@@ -63,7 +75,7 @@ export default function FragranceSection({ data, image }) {
     product?.description ||
     "A refined composition created to represent the character, vision and creative direction of the brand.";
   const ctaTitle = data?.cta_title || "Discover More";
-  const ctaLink = data?.cta_link || "/products";
+  const ctaLink = toHref(data?.cta_link, product);
 
   const circleItems = circles.map((circle, index) => {
     const family = families[index];

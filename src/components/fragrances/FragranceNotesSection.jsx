@@ -41,13 +41,15 @@ const rightNotes = [
   },
 ];
 const notePaths = [
-  { side: "left", delay: 0, d: "M0 245 H284 C380 245 410 280 486 300" },
-  { side: "left", delay: 150, d: "M0 379 H284 C380 379 400 410 459 429" },
-  { side: "left", delay: 300, d: "M0 529 H299 C390 529 420 495 478 476" },
-  { side: "right", delay: 0, d: "M1200 245 H949 C850 245 810 280 744 300" },
-  { side: "right", delay: 150, d: "M1200 379 H949 C850 379 820 410 770 429" },
-  { side: "right", delay: 300, d: "M1200 529 H956 C860 529 830 495 755 476" },
+  { side: "left", delay: 0, y: 245, d: "M0 245 H284 C380 245 410 280 486 300" },
+  { side: "left", delay: 150, y: 379, d: "M0 379 H284 C380 379 400 410 459 429" },
+  { side: "left", delay: 300, y: 529, d: "M0 529 H299 C390 529 420 495 478 476" },
+  { side: "right", delay: 0, y: 245, d: "M1200 245 H949 C850 245 810 280 744 300" },
+  { side: "right", delay: 150, y: 379, d: "M1200 379 H949 C850 379 820 410 770 429" },
+  { side: "right", delay: 300, y: 529, d: "M1200 529 H956 C860 529 830 495 755 476" },
 ];
+
+const lineBottom = (y) => "calc(" + ((1 - y / 601) * 100).toFixed(3) + "% + 10px)";
 
 function toNote(family) {
   return {
@@ -73,18 +75,18 @@ function NoteCard({ note, index }) {
   );
 }
 
-function NoteItem({ note, align, index, onHover }) {
+function NoteItem({ note, align, index, y, onHover }) {
   const isRight = align === "right";
 
   return (
     <li
       data-reveal={isRight ? "right" : "left"}
-      style={{ "--reveal-delay": index * 150 + "ms" }}
-      onMouseEnter={onHover}
-      onMouseLeave={() => onHover && onHover(null)}
+      style={{ "--reveal-delay": index * 150 + "ms", bottom: lineBottom(y) }}
+      onMouseEnter={() => onHover(true)}
+      onMouseLeave={() => onHover(false)}
       className={
-        "group flex h-[9.583vw] cursor-default flex-col gap-1 " +
-        (isRight ? "items-end text-right" : "")
+        "group absolute flex w-[310px] cursor-default flex-col " +
+        (isRight ? "right-0 items-end text-right" : "left-0")
       }
     >
       <h3
@@ -95,8 +97,12 @@ function NoteItem({ note, align, index, onHover }) {
       >
         {note.name}
       </h3>
-      <p className="text-sm leading-[normal] text-white/80">{note.tags.join(" • ")}</p>
-      <p className="mt-4 max-w-[310px] text-sm leading-[normal] lg:text-base">{note.description}</p>
+      {note.tags.length > 0 && (
+        <p className="mt-1.5 text-sm leading-[normal] text-white/85">{note.tags.join(" • ")}</p>
+      )}
+      {note.description && (
+        <p className="mt-3 text-sm leading-[1.35] text-white">{note.description}</p>
+      )}
     </li>
   );
 }
@@ -108,8 +114,9 @@ export default function FragranceNotesSection({ data }) {
   );
   const image = mediaUrl(data?.image) || "/images/fragrances/notes-background.png";
   const fromApi = toArray(data?.fragrance_families).slice(0, 6).map(toNote);
-  const left = fromApi.length ? fromApi.slice(0, 3) : leftNotes;
-  const right = fromApi.length ? fromApi.slice(3, 6) : rightNotes;
+  const half = Math.ceil(fromApi.length / 2);
+  const left = fromApi.length ? fromApi.slice(0, half) : leftNotes;
+  const right = fromApi.length ? fromApi.slice(half) : rightNotes;
   const allNotes = [...left, ...right];
   const [hovered, setHovered] = useState(null);
   return (
@@ -137,27 +144,29 @@ export default function FragranceNotesSection({ data }) {
           )}
         </h2>
 
-        {notePaths.map((path, index) => (
-          <svg
-            key={path.d}
-            aria-hidden="true"
-            viewBox="0 0 1200 601"
-            preserveAspectRatio="none"
-            fill="none"
-            data-reveal={path.side}
-            style={{ "--reveal-delay": path.delay + "ms" }}
-            className="pointer-events-none absolute inset-0 hidden size-full lg:block"
-          >
-            <path
-              d={path.d}
-              stroke="white"
-              strokeOpacity="0.7"
-              strokeWidth="1"
-              vectorEffect="non-scaling-stroke"
-              className={hovered === index ? "note-path note-path-active" : "note-path"}
-            />
-          </svg>
-        ))}
+        {notePaths.map((path, index) =>
+          (path.side === "left" ? index >= left.length : index - 3 >= right.length) ? null : (
+            <svg
+              key={path.d}
+              aria-hidden="true"
+              viewBox="0 0 1200 601"
+              preserveAspectRatio="none"
+              fill="none"
+              data-reveal={path.side}
+              style={{ "--reveal-delay": path.delay + "ms" }}
+              className="pointer-events-none absolute inset-0 hidden size-full lg:block"
+            >
+              <path
+                d={path.d}
+                stroke="white"
+                strokeOpacity="0.7"
+                strokeWidth="1"
+                vectorEffect="non-scaling-stroke"
+                className={hovered === index ? "note-path note-path-active" : "note-path"}
+              />
+            </svg>
+          ),
+        )}
 
         <div className="mt-6 flex flex-col gap-4 lg:hidden">
           <Image
@@ -176,30 +185,28 @@ export default function FragranceNotesSection({ data }) {
           </ul>
         </div>
 
-        <div className="hidden lg:block">
-          <ul className="absolute top-[9.722vw] left-0 flex flex-col">
-            {left.map((note, index) => (
-              <NoteItem
-                key={note.name}
-                note={note}
-                align="left"
-                index={index}
-                onHover={(value) => setHovered(value === null ? null : index)}
-              />
-            ))}
-          </ul>
-          <ul className="absolute top-[9.722vw] right-0 flex flex-col">
-            {right.map((note, index) => (
-              <NoteItem
-                key={note.name}
-                note={note}
-                align="right"
-                index={index}
-                onHover={(value) => setHovered(value === null ? null : index + 3)}
-              />
-            ))}
-          </ul>
-        </div>
+        <ul className="hidden lg:block">
+          {left.map((note, index) => (
+            <NoteItem
+              key={note.name}
+              note={note}
+              align="left"
+              index={index}
+              y={notePaths[index].y}
+              onHover={(on) => setHovered(on ? index : null)}
+            />
+          ))}
+          {right.map((note, index) => (
+            <NoteItem
+              key={note.name}
+              note={note}
+              align="right"
+              index={index}
+              y={notePaths[index + 3].y}
+              onHover={(on) => setHovered(on ? index + 3 : null)}
+            />
+          ))}
+        </ul>
       </div>
     </section>
   );
