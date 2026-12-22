@@ -22,7 +22,7 @@ function DirectionsIcon() {
 }
 
 export default function ContactLocation({ address = DEFAULT_ADDRESS }) {
-  const mapsQuery = encodeURIComponent(${PLACE_NAME}, ${address});
+  const mapsQuery = encodeURIComponent(PLACE_NAME + ", " + address);
 
   return (
     <section className="section-x w-full bg-white pb-8 md:pb-10 lg:pt-[2.78vw] lg:pb-[2.78vw]">
@@ -62,7 +62,7 @@ export default function ContactLocation({ address = DEFAULT_ADDRESS }) {
           </div>
 
           <a
-            href={https://www.google.com/maps/search/?api=1&query=${mapsQuery}}
+            href={"https://www.google.com/maps/search/?api=1&query=" + mapsQuery}
             target="_blank"
             rel="noopener noreferrer"
             className="hover-lift w-fit cursor-pointer rounded-lg border border-[#6f7f3e] px-4 py-2 font-['Manrope',sans-serif] text-sm hover:bg-[#6f7f3e] hover:text-white md:text-base lg:col-start-1 lg:row-start-2"
@@ -71,7 +71,7 @@ export default function ContactLocation({ address = DEFAULT_ADDRESS }) {
           </a>
 
           <a
-            href={https://www.google.com/maps/dir/?api=1&destination=${mapsQuery}}
+            href={"https://www.google.com/maps/dir/?api=1&destination=" + mapsQuery}
             target="_blank"
             rel="noopener noreferrer"
             className="hover-lift flex items-center gap-1.5 font-['Manrope',sans-serif] text-sm leading-[26px] tracking-[-0.02em] md:text-base lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:w-[75px] lg:flex-col lg:gap-1 lg:self-start"

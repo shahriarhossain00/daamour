@@ -12,7 +12,7 @@ function SliderArrow({ direction, onClick }) {
       type="button"
       onClick={onClick}
       aria-label={isPrevious ? "Previous image" : "Next image"}
-      className="absolute top-1/2 z-10 flex size-11 -translate-y-1/2 items-center justify-center rounded-full border-[0.5px] border-[#202020]/50 bg-[#202020]/30 backdrop-blur-[8px]"
+      className="absolute top-1/2 z-10 flex size-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border-[0.5px] border-[#202020]/50 bg-[#202020]/30 backdrop-blur-[8px] transition-colors duration-300 hover:bg-[#202020]"
       style={isPrevious ? { left: 0 } : { right: 0 }}
     >
       <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
@@ -49,7 +49,7 @@ export default function ProductSlider({ images, name }) {
       >
         <Image
           src={src}
-          alt={`${name} preview`}
+          alt={name + " preview"}
           width={186}
           height={186}
           unoptimized={isRemote(src)}
@@ -67,7 +67,7 @@ export default function ProductSlider({ images, name }) {
         <Image
           key={activeIndex}
           src={images[activeIndex]}
-          alt={`${name} perfume`}
+          alt={name + " perfume"}
           width={518}
           height={620}
           unoptimized={isRemote(images[activeIndex])}

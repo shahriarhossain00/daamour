@@ -29,7 +29,7 @@ export default function Navbar({ variant = "dark", activeHref = "/" }) {
           width={66}
           height={40}
           loading="eager"
-          className={`h-10 w-[65.83px] ${isLight ? "brightness-0" : ""}`}
+          className={"h-10 w-[65.83px] " + (isLight ? "brightness-0" : "")}
         />
       </Link>
 
@@ -39,16 +39,22 @@ export default function Navbar({ variant = "dark", activeHref = "/" }) {
             key={link.href}
             href={link.href}
             aria-current={link.href === activeHref ? "page" : undefined}
-            className={`flex items-center justify-center rounded-[50px] px-4 py-2 text-base leading-[normal] whitespace-nowrap ${linkColor(link.href === activeHref)}`}
+            className={
+              "flex items-center justify-center rounded-[50px] px-4 py-2 text-base leading-[normal] whitespace-nowrap " +
+              linkColor(link.href === activeHref)
+            }
           >
             {link.label}
           </Link>
         ))}
 
         <SearchButton
-          className={`flex cursor-pointer items-center justify-center gap-3 rounded-[50px] px-4 py-2 text-base leading-[normal] font-normal ${isLight ? "text-[#595959]" : "text-[#CCCCCC]"}`}
+          className={
+            "flex cursor-pointer items-center justify-center gap-3 rounded-[50px] px-4 py-2 text-base leading-[normal] font-normal " +
+            (isLight ? "text-[#595959]" : "text-[#CCCCCC]")
+          }
           iconClassName={isLight ? "opacity-65 brightness-0" : ""}
-          boxClassName="absolute top-full right-0 mt-0.5 w-[380px]"
+          boxClassName="absolute top-full right-0 mt-0.5 w-[420px]"
         />
       </div>
 
