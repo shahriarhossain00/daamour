@@ -62,7 +62,7 @@ export default function ProductScroller({ products }) {
     <div className="flex w-full flex-col gap-4">
       <div
         ref={trackRef}
-        className="no-scrollbar flex w-full snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth md:gap-4 lg:gap-6"
+        className="no-scrollbar -my-4 flex w-full snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth py-4 md:gap-4 lg:gap-6"
       >
         {products.map((product) => (
           <div

@@ -108,9 +108,7 @@ export default function FragranceSection({ data, image }) {
           {titleBottom && <span className="font-normal italic">{titleBottom}</span>}
         </h2>
 
-        <p className="text-[3.053vw] leading-[1.5] md:text-[1.563vw] lg:w-[22.986vw] lg:text-[1.111vw]">
-          {description}
-        </p>
+        <p className="text-sm leading-[1.5] lg:w-[22.986vw] lg:text-base">{description}</p>
       </div>
 
       <div
@@ -122,7 +120,7 @@ export default function FragranceSection({ data, image }) {
           {productName}
         </h3>
 
-        <p className="text-[1.563vw] leading-[1.5] lg:text-[1.111vw]">{productText}</p>
+        <p className="text-sm leading-[1.5] lg:text-base">{productText}</p>
       </div>
 
       {lines.map((line, index) =>
@@ -178,7 +176,7 @@ export default function FragranceSection({ data, image }) {
           <span
             key={chip.label}
             className={
-              "rounded-full border border-white/15 bg-white/5 px-[4.071vw] py-[2.036vw] text-[3.562vw] leading-[normal] font-light whitespace-nowrap backdrop-blur-[4px] md:order-none md:px-[2.083vw] md:py-[1.042vw] md:text-[1.823vw] lg:px-[1.111vw] lg:py-[0.556vw] lg:text-[1.111vw] " +
+              "hover-chip cursor-default rounded-full border border-white/15 bg-white/5 px-[4.071vw] py-[2.036vw] text-[3.562vw] leading-[normal] font-light whitespace-nowrap backdrop-blur-[4px] md:order-none md:px-[2.083vw] md:py-[1.042vw] md:text-[1.823vw] lg:px-[1.111vw] lg:py-[0.556vw] lg:text-[1.111vw] " +
               chip.mobileOrder
             }
           >
@@ -192,7 +190,7 @@ export default function FragranceSection({ data, image }) {
         target={isExternal(ctaLink) ? "_blank" : undefined}
         rel={isExternal(ctaLink) ? "noreferrer" : undefined}
         data-reveal="down"
-        className="absolute top-[173.028vw] left-1/2 flex h-[10.178vw] w-[48.346vw] -translate-x-1/2 cursor-pointer items-center justify-center overflow-hidden rounded-full border border-white bg-white text-[3.562vw] leading-[1.35] font-medium tracking-[-0.02em] whitespace-nowrap text-[#202020] md:top-[6.25vw] md:left-[76.953vw] md:h-auto md:w-auto md:translate-x-0 md:px-[3.125vw] md:py-[1.563vw] md:text-[2.083vw] lg:top-[4.792vw] lg:left-[81.319vw] lg:px-[2.222vw] lg:py-[1.111vw] lg:text-[1.111vw] lg:tracking-normal"
+        className="absolute top-[173.028vw] left-1/2 flex h-[10.178vw] w-[48.346vw] -translate-x-1/2 cursor-pointer items-center justify-center overflow-hidden rounded-full border border-white bg-white text-[3.562vw] leading-[1.35] font-medium tracking-[-0.02em] whitespace-nowrap transition-[scale,background-color,box-shadow] duration-300 hover:scale-[1.04] hover:bg-[#f3eeee] hover:shadow-[0_10px_24px_-8px_rgba(0,0,0,0.45)] text-[#202020] md:top-[6.25vw] md:left-[76.953vw] md:h-auto md:w-auto md:translate-x-0 md:px-[3.125vw] md:py-[1.563vw] md:text-[2.083vw] lg:top-[4.792vw] lg:left-[81.319vw] lg:px-[2.222vw] lg:py-[1.111vw] lg:text-[1.111vw] lg:tracking-normal"
       >
         <span
           aria-hidden="true"
