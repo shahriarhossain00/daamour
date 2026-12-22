@@ -55,12 +55,3 @@ body {
     display: none;
   }
 }
-::highlight(page-search) {
-  background-color: #f3d9a4;
-  color: #202020;
-}
-
-::highlight(page-search-active) {
-  background-color: #e9a23b;
-  color: #202020;
-}

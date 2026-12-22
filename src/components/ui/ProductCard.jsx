@@ -7,7 +7,7 @@ export default function ProductCard({ product }) {
     <Link
       href={"/products/" + product.id}
       aria-label={product.name + ", " + product.price}
-      className="group block rounded-[12.2px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#202020] md:rounded-2xl"
+      className="group hover-card block cursor-pointer rounded-[12.2px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#202020] md:rounded-2xl"
     >
       <article className="relative aspect-[174.5/238.5] overflow-hidden rounded-[12.2px] bg-white md:rounded-2xl lg:aspect-[384/515]">
         <Image
@@ -16,7 +16,7 @@ export default function ProductCard({ product }) {
           unoptimized={isRemote(product.image)}
           width={516}
           height={1030}
-          className="pointer-events-none absolute right-0 bottom-0 h-[88%] w-[58%] object-cover object-bottom transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+          className="pointer-events-none absolute right-0 bottom-0 h-[88%] w-[58%] object-cover object-bottom transition-transform duration-500 ease-out group-hover:scale-[1.07]"
         />
 
         {product.badge && (

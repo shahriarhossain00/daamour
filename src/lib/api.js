@@ -211,3 +211,8 @@ export async function getProductsPage({ page = 1, gender, families = [], sortBy 
   const data = await get(PRODUCTS_PATH + "?" + params);
   return { items: toArray(data), hasNext: Boolean(data?.next) };
 }
+
+export async function getAllProducts() {
+  const items = await readAll(PRODUCTS_PATH);
+  return items.map(toProductCard);
+}

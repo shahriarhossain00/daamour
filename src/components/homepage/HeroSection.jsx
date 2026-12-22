@@ -13,7 +13,7 @@ const imageBox =
 
 export default function HeroSection({ data }) {
   const background = mediaUrl(data?.hero_pic) || "/images/homepage/hero-background.png";
-  const heroBackground = `url('${background}')`;
+  const heroBackground = "url('" + background + "')";
   const video = mediaUrl(data?.hero_video);
   const videoText = data?.hero_video_description;
   const videoRef = useRef(null);
@@ -34,7 +34,7 @@ export default function HeroSection({ data }) {
   return (
     <section className="relative aspect-[393/628] w-full overflow-hidden bg-[#07080b] text-white md:aspect-[768/519] lg:aspect-auto lg:h-svh">
       <div
-        className={`${imageBox} animate-hero-zoom bg-no-repeat`}
+        className={imageBox + " animate-hero-zoom bg-no-repeat"}
         style={{ backgroundImage: heroBackground, backgroundSize: "100% 100%" }}
       />
 
@@ -50,7 +50,7 @@ export default function HeroSection({ data }) {
         className="animate-in-down absolute top-[16.561%] left-[3.31%] h-auto w-[93.559%] md:top-[20.362%] md:left-[5.741%] md:w-[90.467%] lg:top-[13.452%] lg:left-[3.889%] lg:w-[92.222%]"
       />
 
-      <div className={`${imageBox} animate-hero-zoom`}>
+      <div className={imageBox + " animate-hero-zoom"}>
         <div
           className="absolute top-[27.297%] left-[40%] h-[18.955%] w-[15.044%] bg-no-repeat"
           style={{
@@ -91,7 +91,7 @@ export default function HeroSection({ data }) {
 
           <Link
             href="/story"
-            className="flex h-10 w-full cursor-pointer items-center justify-center rounded-[50px] border border-white/30 bg-white/10 px-5 text-sm leading-[1.35] font-medium tracking-[-0.02em] whitespace-nowrap text-white md:h-auto md:w-auto md:px-6 md:py-3 md:text-base lg:px-8 lg:py-4 lg:font-normal lg:tracking-normal"
+            className="hover-lift flex h-10 w-full cursor-pointer items-center justify-center rounded-[50px] border border-white/30 bg-white/10 hover:border-white/60 hover:bg-white/20 px-5 text-sm leading-[1.35] font-medium tracking-[-0.02em] whitespace-nowrap text-white md:h-auto md:w-auto md:px-6 md:py-3 md:text-base lg:px-8 lg:py-4 lg:font-normal lg:tracking-normal"
           >
             <span className="translate-y-px">About Us</span>
           </Link>

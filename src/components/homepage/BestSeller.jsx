@@ -30,7 +30,7 @@ export default function BestSeller({ product, layers = [] }) {
     "A graceful blend of neroli, bergamot, and cedarwood, created for an elegant scent that lingers beautifully.";
   const price = product ? formatPrice(product.price) : "2,849.00";
   const image = productPictures(product)[0]?.image || "/images/homepage/best-seller.png";
-  const href = product ? `/products/${product.id}` : "/products";
+  const href = product ? "/products/" + product.id : "/products";
 
   const items = notes.map((note) => {
     const layer = layers.find((item) => capitalize(item.layer_type) === note.title);
@@ -63,7 +63,7 @@ export default function BestSeller({ product, layers = [] }) {
                 {name}
               </h3>
 
-              <p className="text-xs leading-[normal] text-[#737373] lg:text-base">{description}</p>
+              <p className="text-sm leading-[normal] text-[#737373] lg:text-base">{description}</p>
 
               <p className="font-(family-name:--font-cormorant) text-[32px] leading-none font-medium text-[#202020] lg:text-[40px]">
                 {price}
@@ -73,10 +73,17 @@ export default function BestSeller({ product, layers = [] }) {
 
           <Link
             href={href}
-            className="hover-lift flex cursor-pointer items-center justify-center gap-2 rounded-full bg-[linear-gradient(160deg,#484848_0%,#080808_75%)] px-5 py-2 text-base leading-[1.35] font-medium tracking-[-0.02em] text-white shadow-[0_8px_10px_rgba(107,24,50,0.2)] md:px-6 md:py-3 lg:px-8 lg:py-4 lg:tracking-normal"
+            className="hover-lift group flex cursor-pointer items-center justify-center gap-2 rounded-full bg-[linear-gradient(160deg,#484848_0%,#080808_75%)] px-5 py-2 text-base leading-[1.35] font-medium tracking-[-0.02em] text-white shadow-[0_8px_10px_rgba(107,24,50,0.2)] md:px-6 md:py-3 lg:px-8 lg:py-4 lg:tracking-normal"
           >
             Read More
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              aria-hidden="true"
+              className="transition-transform duration-300 group-hover:translate-x-1"
+            >
               <path
                 d="M5 12h14M13 6l6 6-6 6"
                 stroke="currentColor"
@@ -91,7 +98,7 @@ export default function BestSeller({ product, layers = [] }) {
         <div
           data-reveal="zoom"
           style={{ "--reveal-delay": "200ms" }}
-          className="absolute top-[308px] left-[calc(50%-143.5px)] h-[266px] w-[286px] md:top-[72px] md:right-[23px] md:left-auto md:h-[270px] md:w-[391px] lg:top-0 lg:right-[5.139vw] lg:bottom-0 lg:left-auto lg:h-auto lg:w-[612px]"
+          className="absolute top-[308px] left-[calc(50%-143.5px)] h-[266px] w-[286px] md:top-[72px] md:right-[23px] md:left-auto md:h-[270px] md:w-[391px] lg:top-0 lg:right-[14vw] lg:bottom-0 lg:left-auto lg:h-auto lg:w-[612px]"
         >
           <svg
             aria-hidden="true"
@@ -111,17 +118,19 @@ export default function BestSeller({ product, layers = [] }) {
 
           <Image
             src={image}
-            alt={`${name} perfume bottle`}
+            alt={name + " perfume bottle"}
             unoptimized={isRemote(image)}
             width={400}
             height={400}
-            className="absolute top-0 left-5 size-[266px] rounded-full object-cover md:top-1 md:left-[125px] lg:top-12 lg:left-[212px] lg:size-100"
+            className="absolute top-0 left-5 size-[266px] cursor-pointer rounded-full object-cover transition-[scale,box-shadow] duration-500 hover:scale-105 hover:shadow-[0_24px_50px_-20px_rgba(32,32,32,0.45)] md:top-1 md:left-[125px] lg:top-12 lg:left-[212px] lg:size-100"
           />
 
           {items.map((note) => (
             <div
               key={note.title}
-              className={`absolute hidden flex-col gap-1 md:flex md:w-[110px] lg:w-[146px] ${note.position}`}
+              className={
+                "absolute hidden flex-col gap-1 md:flex md:w-[110px] lg:w-[146px] " + note.position
+              }
             >
               <span className="text-sm leading-[normal] font-medium text-[#202020] lg:text-base">
                 {note.title}
@@ -142,7 +151,7 @@ export default function BestSeller({ product, layers = [] }) {
               {index > 0 && (
                 <span className="w-0 shrink-0 self-stretch border-l border-[#202020]/15" />
               )}
-              <div className={`flex min-w-0 flex-1 flex-col gap-1 ${note.mobileAlign}`}>
+              <div className={"flex min-w-0 flex-1 flex-col gap-1 " + note.mobileAlign}>
                 <span className="text-sm leading-[normal] font-medium text-[#202020]">
                   {note.title}
                 </span>

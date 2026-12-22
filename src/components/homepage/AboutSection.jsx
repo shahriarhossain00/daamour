@@ -14,7 +14,7 @@ export default function AboutSection({ data }) {
   const rightImage = mediaUrl(data?.right_image) || "/images/homepage/about-right.png";
   const items = features.map((feature, index) => ({
     ...feature,
-    label: data?.[`feature_${index + 1}`] || feature.label,
+    label: data?.["feature_" + (index + 1)] || feature.label,
   }));
 
   return (
@@ -27,7 +27,7 @@ export default function AboutSection({ data }) {
           alt="d'Aamour fragrance in hand"
           width={376}
           height={459}
-          className="absolute top-[244px] left-[calc(50%-162.5px)] h-[190px] w-[155.49px] md:top-[48.32px] md:left-0 md:h-[292.68px] md:w-[239.52px] lg:left-[6.736%] lg:h-auto lg:w-[26.106%] lg:max-w-[376px]"
+          className="absolute top-[244px] left-[calc(50%-162.5px)] cursor-pointer transition-[scale,filter] duration-500 hover:scale-105 hover:brightness-110 h-[190px] w-[155.49px] md:top-[48.32px] md:left-0 md:h-[292.68px] md:w-[239.52px] lg:left-[6.736%] lg:h-auto lg:w-[26.106%] lg:max-w-[376px]"
         />
 
         <Image
@@ -37,7 +37,7 @@ export default function AboutSection({ data }) {
           alt="d'Aamour fragrance in nature"
           width={376}
           height={459}
-          className="absolute top-[244px] left-[calc(50%+6.94px)] h-[190px] w-[155.49px] md:top-[48.32px] md:right-[7.5px] md:left-auto md:h-[292.68px] md:w-[239.52px] lg:right-[6.736%] lg:h-auto lg:w-[26.106%] lg:max-w-[376px]"
+          className="absolute top-[244px] left-[calc(50%+6.94px)] cursor-pointer transition-[scale,filter] duration-500 hover:scale-105 hover:brightness-110 h-[190px] w-[155.49px] md:top-[48.32px] md:right-[7.5px] md:left-auto md:h-[292.68px] md:w-[239.52px] lg:right-[6.736%] lg:h-auto lg:w-[26.106%] lg:max-w-[376px]"
         />
 
         <div
@@ -65,7 +65,7 @@ export default function AboutSection({ data }) {
 
           <Link
             href="/story"
-            className="hover-lift flex cursor-pointer items-center justify-center rounded-full border border-white/30 bg-white/10 px-5 py-2 text-base leading-[1.35] font-medium text-white md:px-6 md:py-3 lg:h-14 lg:w-[153px] lg:p-0"
+            className="hover-lift flex cursor-pointer items-center justify-center rounded-full border border-white/30 bg-white/10 hover:border-white/60 hover:bg-white/20 px-5 py-2 text-base leading-[1.35] font-medium text-white md:px-6 md:py-3 lg:h-14 lg:w-[153px] lg:p-0"
           >
             Learn More
           </Link>
@@ -79,17 +79,17 @@ export default function AboutSection({ data }) {
             <div
               key={index}
               data-reveal="up"
-              style={{ "--reveal-delay": `${index * 120}ms` }}
-              className="flex flex-col items-center gap-0.5 md:gap-2"
+              style={{ "--reveal-delay": index * 120 + "ms" }}
+              className="group flex cursor-default flex-col items-center gap-0.5 md:gap-2"
             >
               <Image
                 src={feature.icon}
                 alt=""
                 width={80}
                 height={80}
-                className="size-[72px] md:size-20"
+                className="size-[72px] rounded-full transition-[translate,scale,background-color] duration-300 group-hover:-translate-y-1.5 group-hover:scale-110 group-hover:bg-white/10 md:size-20"
               />
-              <span className="text-sm leading-[1.35] whitespace-nowrap md:text-base lg:text-lg">
+              <span className="text-sm leading-[1.35] whitespace-nowrap text-white/85 transition-colors duration-300 group-hover:text-white md:text-base lg:text-lg">
                 {feature.label}
               </span>
             </div>

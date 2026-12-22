@@ -52,7 +52,7 @@ function CarouselArrow({ direction, disabled, onClick }) {
       onClick={onClick}
       disabled={disabled}
       aria-label={isPrevious ? "Previous character" : "Next character"}
-      className="flex size-10 cursor-pointer items-center justify-center rounded-full border-[0.5px] border-[#202020]/50 bg-[#202020]/30 backdrop-blur-[8px] transition-opacity disabled:cursor-not-allowed disabled:opacity-35"
+      className="flex size-10 cursor-pointer items-center justify-center rounded-full border-[0.5px] border-[#202020]/50 bg-[#202020]/30 backdrop-blur-[8px] transition-[opacity,background-color] duration-300 hover:bg-[#202020] disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-[#202020]/30"
     >
       <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
         <path
@@ -105,7 +105,7 @@ export default function CharacterCarousel({ data }) {
             <h2 className="font-(family-name:--font-cormorant) text-[32px] leading-none font-medium md:text-[40px] lg:text-[56px]">
               {data?.title || "Find the character that speaks to you."}
             </h2>
-            <p className="text-sm leading-[normal] text-[#818181] lg:max-w-[393px]">
+            <p className="text-sm leading-[normal] text-[#818181] lg:max-w-[393px] lg:text-base">
               {data?.description ||
                 "Not sure where to begin? Start with how you want your fragrance to feel and explore the characters that shape the d’Aamour collection."}
             </p>
@@ -125,21 +125,23 @@ export default function CharacterCarousel({ data }) {
           ref={trackRef}
           onScroll={updateArrows}
           data-reveal="up"
-          className="flex flex-col gap-8 lg:snap-x lg:snap-mandatory lg:flex-row lg:gap-6 lg:overflow-x-auto lg:[scrollbar-width:none] lg:[&::-webkit-scrollbar]:hidden"
+          className="flex flex-col gap-8 lg:-my-4 lg:snap-x lg:snap-mandatory lg:flex-row lg:gap-6 lg:overflow-x-auto lg:py-4 lg:[scrollbar-width:none] lg:[&::-webkit-scrollbar]:hidden"
         >
           {items.map((character, index) => (
             <li
               key={index}
-              className="flex w-full gap-3 md:gap-4 lg:w-[502px] lg:shrink-0 lg:snap-start"
+              className="group/card flex w-full cursor-pointer gap-3 md:gap-4 lg:w-[502px] lg:shrink-0 lg:snap-start"
             >
-              <Image
-                src={character.image}
-                alt={`${character.name} fragrance bottle`}
-                width={504}
-                height={670}
-                unoptimized={isRemote(character.image)}
-                className="h-[183px] w-[137px] shrink-0 rounded-xl object-cover md:h-[311px] md:w-[234px] lg:h-[335px] lg:w-[252px]"
-              />
+              <div className="h-[183px] w-[137px] shrink-0 overflow-hidden rounded-xl transition-[translate,box-shadow] duration-300 group-hover/card:-translate-y-1.5 group-hover/card:shadow-[0_22px_40px_-16px_rgba(32,32,32,0.45)] md:h-[311px] md:w-[234px] lg:h-[335px] lg:w-[252px]">
+                <Image
+                  src={character.image}
+                  alt={character.name + " fragrance bottle"}
+                  width={504}
+                  height={670}
+                  unoptimized={isRemote(character.image)}
+                  className="size-full object-cover transition-[scale] duration-500 group-hover/card:scale-105"
+                />
+              </div>
 
               <div className="flex flex-col gap-3 md:gap-6 lg:justify-between lg:py-1">
                 <div className="flex flex-col gap-2">
@@ -150,7 +152,7 @@ export default function CharacterCarousel({ data }) {
                   <p className="text-xs leading-[normal] text-[#818181]">{character.tagline}</p>
                 </div>
 
-                <p className="text-[10px] leading-[normal] text-[#818181] md:text-xs">
+                <p className="text-xs leading-[normal] text-[#818181] md:text-sm">
                   {character.description}
                 </p>
 

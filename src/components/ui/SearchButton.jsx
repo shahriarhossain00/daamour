@@ -14,7 +14,7 @@ export default function SearchButton({ className = "", iconClassName = "", boxCl
 
     const handleClickOutside = (event) => {
       if (wrapperRef.current?.contains(event.target)) return;
-      if (event.target.closest?.("form[role='search']")) return;
+      if (event.target.closest?.("[role='search']")) return;
       setIsOpen(false);
     };
 
