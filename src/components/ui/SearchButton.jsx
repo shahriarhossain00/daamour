@@ -4,30 +4,10 @@ import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import SearchModal from "@/components/ui/SearchModal";
 
-export default function SearchButton({
-  className = "",
-  iconClassName = "",
-  boxClassName = "",
-  floating = false,
-}) {
+export default function SearchButton({ className = "", iconClassName = "", boxClassName = "" }) {
   const wrapperRef = useRef(null);
   const [isOpen, setIsOpen] = useState(false);
-  const [position, setPosition] = useState(null);
   const close = useCallback(() => setIsOpen(false), []);
-
-  useEffect(() => {
-    if (!isOpen || !floating) return undefined;
-
-    const place = () => {
-      const box = wrapperRef.current?.getBoundingClientRect();
-      if (!box) return;
-      setPosition({ top: box.bottom + 2, right: Math.max(16, window.innerWidth - box.right) });
-    };
-
-    place();
-    window.addEventListener("resize", place);
-    return () => window.removeEventListener("resize", place);
-  }, [isOpen, floating]);
 
   useEffect(() => {
     if (!isOpen) return undefined;
@@ -59,9 +39,7 @@ export default function SearchButton({
         />
         Search
       </button>
-      <SearchModal isOpen={isOpen} onClose={close} className={boxClassName} floating={floating}
-        style={floating && position ? position : undefined}
-      />
+      <SearchModal isOpen={isOpen} onClose={close} className={boxClassName} />
     </div>
   );
 }

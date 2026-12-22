@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
 import { usePathname } from "next/navigation";
 
 const ALL = "page-search";
@@ -65,21 +64,32 @@ function showActive(ranges, current) {
   window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
 }
 
-export default function SearchModal({ isOpen, onClose, className = "", floating = false, style }) {
+export default function SearchModal({ isOpen, onClose, className = "" }) {
   const inputRef = useRef(null);
   const rangesRef = useRef([]);
+  const currentRef = useRef(-1);
   const pathname = usePathname();
   const [query, setQuery] = useState("");
   const [count, setCount] = useState(0);
   const [current, setCurrent] = useState(-1);
-  const [mounted, setMounted] = useState(false);
+  const [lastPath, setLastPath] = useState(pathname);
+  const [wasOpen, setWasOpen] = useState(isOpen);
 
-  useEffect(() => setMounted(true), []);
+  if (pathname !== lastPath) {
+    setLastPath(pathname);
+    setQuery("");
+  }
+
+  if (isOpen !== wasOpen) {
+    setWasOpen(isOpen);
+    if (!isOpen) setQuery("");
+  }
 
   const runSearch = useCallback((value) => {
     clearHighlights();
     const ranges = findMatches(value);
     rangesRef.current = ranges;
+    currentRef.current = -1;
     setCount(ranges.length);
     setCurrent(-1);
     if (!ranges.length) return;
@@ -89,34 +99,22 @@ export default function SearchModal({ isOpen, onClose, className = "", floating 
   const move = useCallback((step) => {
     const ranges = rangesRef.current;
     if (!ranges.length) return;
-    setCurrent((index) => {
-      const next =
-        index < 0
-          ? step > 0
-            ? 0
-            : ranges.length - 1
-          : (index + step + ranges.length) % ranges.length;
-      showActive(ranges, next);
-      return next;
-    });
+    const index = currentRef.current;
+    const next =
+      index < 0
+        ? step > 0
+          ? 0
+          : ranges.length - 1
+        : (index + step + ranges.length) % ranges.length;
+    currentRef.current = next;
+    setCurrent(next);
+    showActive(ranges, next);
   }, []);
 
   useEffect(() => {
     const timer = setTimeout(() => runSearch(query), 200);
     return () => clearTimeout(timer);
   }, [query, runSearch]);
-
-  useEffect(() => {
-    setQuery("");
-    clearHighlights();
-  }, [pathname]);
-
-  useEffect(() => {
-    if (isOpen) return undefined;
-    setQuery("");
-    clearHighlights();
-    return undefined;
-  }, [isOpen]);
 
   useEffect(() => clearHighlights, []);
 
@@ -151,11 +149,10 @@ export default function SearchModal({ isOpen, onClose, className = "", floating 
         ? count + " found"
         : current + 1 + " / " + count;
 
-  const form = (
+  return (
     <form
       role="search"
       inert={!isOpen}
-      style={style}
       onSubmit={(event) => event.preventDefault()}
       className={
         "z-[60] flex items-center gap-3 rounded-xl border border-black/10 bg-white px-4 py-3 text-[#202020] shadow-xl transition-[opacity,translate] duration-200 ease-out " +
@@ -231,7 +228,4 @@ export default function SearchModal({ isOpen, onClose, className = "", floating 
       )}
     </form>
   );
-
-  if (floating) return mounted ? createPortal(form, document.body) : null;
-  return form;
 }
