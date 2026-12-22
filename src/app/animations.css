@@ -159,29 +159,14 @@
     color 0.3s ease;
 }
 
-.hover-lift:hover {
-  translate: 0 -3px;
-  box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.35);
-}
-
 .hover-card {
   transition:
     translate 0.35s ease,
     box-shadow 0.35s ease;
 }
 
-.hover-card:hover {
-  translate: 0 -6px;
-  box-shadow: 0 22px 40px -16px rgba(32, 32, 32, 0.4);
-}
-
 .hover-zoom {
   transition: scale 0.6s cubic-bezier(0.2, 0.65, 0.3, 1);
-}
-
-.hover-zoom:hover,
-.hover-card:hover .hover-zoom {
-  scale: 1.05;
 }
 
 .hover-chip {
@@ -192,12 +177,6 @@
     color 0.25s ease;
 }
 
-.hover-chip:hover {
-  translate: 0 -2px;
-  background-color: rgba(255, 255, 255, 0.2);
-  border-color: rgba(255, 255, 255, 0.55);
-}
-
 .hover-chip-light {
   transition:
     translate 0.25s ease,
@@ -206,11 +185,34 @@
     color 0.25s ease;
 }
 
-.hover-chip-light:hover {
-  translate: 0 -2px;
-  background-color: #202020;
-  border-color: #202020;
-  color: #ffffff;
+@media (hover: hover) {
+  .hover-lift:hover {
+    translate: 0 -3px;
+    box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.35);
+  }
+
+  .hover-card:hover {
+    translate: 0 -6px;
+    box-shadow: 0 22px 40px -16px rgba(32, 32, 32, 0.4);
+  }
+
+  .hover-zoom:hover,
+  .hover-card:hover .hover-zoom {
+    scale: 1.05;
+  }
+
+  .hover-chip:hover {
+    translate: 0 -2px;
+    background-color: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.55);
+  }
+
+  .hover-chip-light:hover {
+    translate: 0 -2px;
+    background-color: #202020;
+    border-color: #202020;
+    color: #ffffff;
+  }
 }
 
 .drawer-item {
