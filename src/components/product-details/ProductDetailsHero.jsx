@@ -53,7 +53,7 @@ const howToUseTitle = (
 );
 
 export default function ProductDetailsHero({ product }) {
-  const families = product.familyNames.slice(0, 2);
+  const families = product.familyNames;
 
   return (
     <section className="relative w-full overflow-hidden bg-white text-[#202020] lg:min-h-[924px]">
@@ -81,10 +81,10 @@ export default function ProductDetailsHero({ product }) {
 
         <div
           style={{ "--anim-delay": "600ms" }}
-          className="animate-in-up grid grid-cols-[1fr_auto] gap-x-4 gap-y-2 md:col-start-2 md:grid-cols-[186px_1fr] md:border-b md:border-[#202020]/10 md:pb-4"
+          className="animate-in-up grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2 md:col-start-2 md:grid-cols-[186px_1fr] md:border-b md:border-[#202020]/10 md:pb-4"
         >
           <p className="text-sm leading-[normal]">{product.meta}</p>
-          <p className="flex items-center gap-1.5 text-xs leading-[normal] md:row-span-2 md:flex-col md:items-start md:gap-2">
+          <p className="flex flex-wrap items-center justify-end gap-x-1.5 gap-y-1 text-xs leading-[normal] md:row-span-2 md:flex-col md:flex-nowrap md:items-start md:justify-start md:gap-2">
             {families.map((name, index) => (
               <span key={name} className="flex items-center gap-1.5">
                 {index > 0 && (
@@ -140,7 +140,7 @@ export default function ProductDetailsHero({ product }) {
 
         <div
           style={{ "--anim-delay": "800ms" }}
-          className="animate-in-right absolute top-0 left-[calc(50%+306px)] z-10 hidden flex-col gap-2 lg:flex"
+          className="animate-in-right absolute top-0 left-[calc(50%+306px)] z-10 hidden grid-flow-col grid-rows-3 gap-x-6 gap-y-2 lg:grid"
         >
           {families.map((name) => (
             <p key={name} className="text-base leading-[normal]">
