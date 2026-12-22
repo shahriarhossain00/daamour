@@ -99,15 +99,19 @@ export default function NotesSection({ layers = [], discoverImage = "" }) {
           </ol>
         </div>
 
-        <Image
-          src={bottle}
-          alt="Perfume layers"
-          width={435}
-          height={533}
-          unoptimized={isRemote(bottle)}
+        <div
           data-reveal="right"
-          className="order-first aspect-[361/320] w-full shrink-0 rounded-xl object-cover md:order-none md:aspect-auto md:h-[433px] md:w-auto md:flex-1 lg:aspect-[435/533] lg:h-auto lg:w-[435px] lg:flex-none lg:rounded-lg"
-        />
+          className="group order-first w-full shrink-0 cursor-pointer overflow-hidden rounded-xl transition-shadow duration-500 hover:shadow-[0_24px_48px_-18px_rgba(32,32,32,0.45)] md:order-none md:flex-1 lg:w-[435px] lg:flex-none lg:rounded-lg"
+        >
+          <Image
+            src={bottle}
+            alt="Perfume layers"
+            width={435}
+            height={533}
+            unoptimized={isRemote(bottle)}
+            className="aspect-[361/320] w-full object-cover transition-[scale] duration-700 ease-out group-hover:scale-105 md:aspect-auto md:h-[433px] lg:aspect-[435/533] lg:h-auto"
+          />
+        </div>
       </div>
     </section>
   );

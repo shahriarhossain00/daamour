@@ -75,13 +75,13 @@ export default function ScentJourneySection({ data }) {
           <AllProductsLink className="hidden w-fit md:flex lg:hidden" />
         </div>
 
-        <ol className="flex flex-col justify-between">
+        <ol className="flex flex-col justify-between lg:justify-center lg:gap-8">
           {journeySteps.map((item, index) => (
             <li
               key={item.step}
               data-reveal="right"
               style={{ "--reveal-delay": index * 150 + "ms" }}
-              className="group flex flex-col gap-4 border-b border-black/10 py-4 first:pt-0 last:border-b-0 last:pb-0 lg:flex-row lg:items-end lg:justify-between lg:gap-10"
+              className="group flex flex-col gap-3 border-b border-black/10 py-4 first:pt-0 last:border-b-0 last:pb-0 lg:gap-3 lg:border-b-0 lg:py-0"
             >
               <div className="flex flex-col gap-1">
                 <p className="text-xs leading-[normal] text-[#818181]">
@@ -91,7 +91,7 @@ export default function ScentJourneySection({ data }) {
                   {item.title}
                 </h3>
               </div>
-              <p className="text-sm leading-[normal] lg:max-w-[300px] lg:shrink-0 lg:text-base">
+              <p className="text-sm leading-[normal] lg:max-w-[400px] lg:text-base">
                 {data?.[item.field] || item.description}
               </p>
             </li>

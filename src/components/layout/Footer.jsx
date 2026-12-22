@@ -92,8 +92,19 @@ export default async function Footer() {
         className="absolute top-[173px] left-1/2 flex w-[331px] -translate-x-1/2 items-center justify-between text-base leading-[normal] md:top-8 md:left-6 md:grid md:w-auto md:translate-x-0 md:grid-flow-col md:grid-rows-2 md:items-start md:justify-start md:gap-x-6 md:gap-y-3 lg:top-[5vw] lg:left-[8.333vw] lg:gap-x-[1.667vw] lg:gap-y-[0.833vw] lg:text-[1.111vw]"
       >
         {links.map((link) => (
-          <Link key={link.label} href={link.href} className={link.desktopOrder}>
+          <Link
+            key={link.label}
+            href={link.href}
+            className={
+              "group relative w-fit cursor-pointer transition-[translate,color] duration-300 hover:-translate-y-0.5 hover:text-[#202020] " +
+              link.desktopOrder
+            }
+          >
             {link.label}
+            <span
+              aria-hidden="true"
+              className="absolute -bottom-0.5 left-0 h-px w-0 bg-current transition-[width] duration-300 group-hover:w-full"
+            />
           </Link>
         ))}
       </nav>
@@ -122,8 +133,8 @@ export default async function Footer() {
         <p className="flex flex-col text-xs leading-[normal] md:flex-row md:gap-1 md:whitespace-nowrap md:text-base lg:text-[1.111vw]">
           <span>Email Us:</span>
           <a
-            href={`mailto:${data?.email ?? "info@daamour.com"}`}
-            className="break-all md:break-normal"
+            href={"mailto:" + (data?.email ?? "info@daamour.com")}
+            className="break-all transition-opacity hover:opacity-70 md:break-normal"
           >
             {data?.email ?? "Info@d’Aamour.Com"}
           </a>

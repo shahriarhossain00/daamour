@@ -75,7 +75,7 @@ export default function FragrancesHero({ data }) {
         className="absolute inset-0 bg-linear-to-b from-black/35 via-black/10 to-transparent lg:hidden"
       />
 
-      <div className="animate-in-down absolute inset-x-0 top-0 z-20 px-4 pt-8 md:px-6 lg:bg-black/20 lg:px-14 lg:py-4 lg:backdrop-blur-[8px]">
+      <div className="animate-in-down absolute inset-x-0 top-0 z-20 px-4 pt-8 md:px-6 lg:bg-white/10 lg:px-14 lg:py-4 lg:backdrop-blur-[8px]">
         <Navbar variant="dark" activeHref="/fragrances" />
       </div>
 
