@@ -1,7 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: false,
-  allowedDevOrigins: ["192.168.68.73"],
+  allowedDevOrigins: ["192.168.68.53"],
   turbopack: {
     rules: {
       "*.css": {
