@@ -75,14 +75,11 @@ export default function FragrancesHero({ data }) {
         className="absolute inset-0 bg-linear-to-b from-black/35 via-black/10 to-transparent lg:hidden"
       />
 
-      <div className="animate-in-down relative z-10 px-4 pt-8 md:px-6 lg:hidden">
+      <div className="animate-in-down absolute inset-x-0 top-0 z-20 px-4 pt-8 md:px-6 lg:bg-black/20 lg:px-14 lg:py-4 lg:backdrop-blur-[8px]">
         <Navbar variant="dark" activeHref="/fragrances" />
       </div>
-      <div className="animate-in-down relative z-10 hidden px-14 pt-5 lg:block">
-        <Navbar variant="light" activeHref="/fragrances" />
-      </div>
 
-      <div className="relative z-10 flex flex-1 items-start px-4 pt-6 md:px-6 lg:items-center lg:px-14 lg:py-0">
+      <div className="relative z-10 flex flex-1 items-start px-4 pt-[104px] md:px-6 lg:items-center lg:px-[8.333vw] lg:pt-[72px] lg:pb-0">
         <div className="flex max-w-[603px] flex-col items-start gap-6 md:max-w-[360px] lg:max-w-[603px] lg:gap-14">
           <div className="flex flex-col gap-3 lg:gap-6">
             <h1
@@ -99,7 +96,7 @@ export default function FragrancesHero({ data }) {
             </h1>
             <p
               style={{ "--anim-delay": "550ms" }}
-              className="animate-in-left max-w-[537px] text-xs leading-[normal] md:text-sm lg:text-base"
+              className="animate-in-left max-w-[537px] text-sm leading-[normal] lg:text-base"
             >
               {data?.description ||
                 "Explore a collection of unisex fragrances shaped by mood, character, and individuality. From luminous freshness to deep, sensual warmth, each scent offers a different way to express your presence."}

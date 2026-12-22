@@ -53,24 +53,25 @@ export default function ScentJourneySection({ data }) {
         </h2>
         <p
           data-reveal="right"
-          className="text-sm leading-[normal] md:max-w-[320px] md:text-xs lg:max-w-[344px] lg:text-sm"
+          className="text-sm leading-[normal] md:max-w-[320px] lg:max-w-[344px] lg:text-base"
         >
           {data?.description ||
             "A fragrance reveals itself in layers. What begins bright and immediate gradually softens, deepens and becomes uniquely yours."}
         </p>
       </div>
 
-      <div className="mt-6 grid w-full gap-6 md:mt-8 md:grid-cols-[350px_1fr] lg:mt-12 lg:grid-cols-[584px_1fr] lg:gap-8">
+      <div className="mt-6 grid w-full gap-6 md:mt-8 md:grid-cols-[350px_1fr] lg:mt-12 lg:grid-cols-[584px_1fr] lg:gap-6">
         <div className="flex flex-col gap-6">
-          <Image
-            src={image}
-            alt="A hand spraying perfume on the wrist"
-            unoptimized={isRemote(image)}
-            width={1168}
-            height={810}
-            data-reveal="zoom"
-            className="aspect-[361/250] w-full rounded-xl object-cover md:aspect-[350/420] lg:aspect-[584/405]"
-          />
+          <div data-reveal="zoom" className="overflow-hidden rounded-xl">
+            <Image
+              src={image}
+              alt="A hand spraying perfume on the wrist"
+              unoptimized={isRemote(image)}
+              width={1168}
+              height={810}
+              className="hover-zoom aspect-[361/250] w-full object-cover md:aspect-[350/420] lg:aspect-[584/405]"
+            />
+          </div>
           <AllProductsLink className="hidden w-fit md:flex lg:hidden" />
         </div>
 
@@ -80,17 +81,17 @@ export default function ScentJourneySection({ data }) {
               key={item.step}
               data-reveal="right"
               style={{ "--reveal-delay": index * 150 + "ms" }}
-              className="flex flex-col gap-4 border-b border-black/10 py-4 first:pt-0 last:border-b-0 last:pb-0"
+              className="group flex flex-col gap-4 border-b border-black/10 py-4 first:pt-0 last:border-b-0 last:pb-0 lg:flex-row lg:items-end lg:justify-between lg:gap-10"
             >
               <div className="flex flex-col gap-1">
                 <p className="text-xs leading-[normal] text-[#818181]">
                   {item.step} — {item.stage}
                 </p>
-                <h3 className="font-(family-name:--font-cormorant) text-xl leading-tight font-medium md:text-2xl lg:text-[28px]">
+                <h3 className="font-(family-name:--font-cormorant) text-xl leading-tight font-medium transition-[translate] duration-300 group-hover:translate-x-1.5 md:text-2xl lg:text-[28px]">
                   {item.title}
                 </h3>
               </div>
-              <p className="text-xs leading-[normal] md:text-sm lg:max-w-[380px]">
+              <p className="text-sm leading-[normal] lg:max-w-[300px] lg:shrink-0 lg:text-base">
                 {data?.[item.field] || item.description}
               </p>
             </li>

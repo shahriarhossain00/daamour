@@ -27,7 +27,7 @@ function Arrow({ direction, onClick }) {
       type="button"
       onClick={onClick}
       aria-label={isPrevious ? "Previous character" : "Next character"}
-      className="flex size-10 cursor-pointer items-center justify-center rounded-full border-[0.5px] border-[#202020]/50 bg-[#202020]/30 backdrop-blur-[8px]"
+      className="flex size-10 cursor-pointer items-center justify-center rounded-full border-[0.5px] border-[#202020]/50 bg-[#202020]/30 backdrop-blur-[8px] transition-[background-color,scale] duration-300 hover:scale-110 hover:bg-[#202020]"
     >
       <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
         <path
@@ -82,7 +82,7 @@ export default function CharacterSection({ product }) {
           {countWords[total] || total + " sides"} of{" "}
           <span className="font-normal italic">{product.name}.</span>
         </h2>
-        <p className="text-sm leading-[normal] md:text-base">
+        <p className="text-sm leading-[normal] lg:text-base">
           A balance of depth, warmth and intrigue defines its distinctive character.
         </p>
       </div>
@@ -94,7 +94,7 @@ export default function CharacterSection({ product }) {
             data-reveal={slider ? undefined : "up"}
             style={slider ? undefined : { "--reveal-delay": index * 150 + "ms" }}
             className={
-              "relative flex w-full items-center gap-4 overflow-hidden rounded-xl bg-[#FDF6F6] p-4 md:max-w-[420px] md:flex-1 md:flex-col md:items-stretch md:gap-6 md:px-5 md:pt-6 md:pb-5 lg:px-6 lg:pb-6 " +
+              "hover-card group relative flex w-full cursor-pointer items-center gap-4 overflow-hidden rounded-xl bg-[#FDF6F6] p-4 md:max-w-[420px] md:flex-1 md:flex-col md:items-stretch md:gap-6 md:px-5 md:pt-6 md:pb-5 lg:px-6 lg:pb-6 " +
               (slider
                 ? direction > 0
                   ? "animate-slide-from-right "
@@ -121,7 +121,7 @@ export default function CharacterSection({ product }) {
                   fill
                   sizes="(min-width: 768px) 420px, 96px"
                   unoptimized={isRemote(card.image)}
-                  className="object-contain"
+                  className="object-contain transition-[scale] duration-500 group-hover:scale-105"
                 />
               ) : (
                 <span
@@ -141,7 +141,7 @@ export default function CharacterSection({ product }) {
                   </>
                 )}
               </h3>
-              <p className="text-sm leading-[normal]">{card.description}</p>
+              <p className="text-sm leading-[normal] lg:text-base">{card.description}</p>
             </div>
           </li>
         ))}

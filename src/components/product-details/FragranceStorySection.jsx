@@ -30,7 +30,7 @@ export default function FragranceStorySection({ story, signatureCount = 0, layer
         width={2880}
         height={1534}
         unoptimized={isRemote(background)}
-        className="absolute inset-0 size-full object-cover object-[65%_center] lg:inset-auto lg:top-[-52px] lg:left-0 lg:h-[968px] lg:w-full"
+        className="absolute inset-0 size-full max-w-none object-cover object-[65%_center] lg:inset-auto lg:top-[-52px] lg:left-1/2 lg:h-[968px] lg:w-[111.944%] lg:-translate-x-1/2 lg:object-center"
       />
 
       <span
@@ -43,7 +43,7 @@ export default function FragranceStorySection({ story, signatureCount = 0, layer
           <h2 className="font-(family-name:--font-cormorant) text-2xl leading-none font-medium md:text-[32px] md:leading-[1.15] lg:text-[40px] lg:leading-none lg:whitespace-nowrap">
             <Title text={story.title} />
           </h2>
-          <p className="text-xs leading-[normal] md:text-sm lg:text-base">{story.description}</p>
+          <p className="text-sm leading-[normal] lg:text-base">{story.description}</p>
         </div>
 
         {story.moods.length > 0 && (
@@ -56,7 +56,7 @@ export default function FragranceStorySection({ story, signatureCount = 0, layer
               <li
                 key={mood}
                 className={
-                  "flex min-w-[140px] items-center justify-center px-6 py-2 text-sm leading-[normal] " +
+                  "hover-chip flex min-w-[140px] cursor-default items-center justify-center px-6 py-2 text-sm leading-[normal] " +
                   pillClass
                 }
               >
@@ -75,7 +75,7 @@ export default function FragranceStorySection({ story, signatureCount = 0, layer
             {stats.map((stat) => (
               <li
                 key={stat.label}
-                className="flex w-[170px] items-center gap-2 rounded-[50px] border border-white/50 bg-white/20 p-2"
+                className="hover-chip flex w-[170px] cursor-default items-center gap-2 rounded-[50px] border border-white/50 bg-white/20 p-2"
               >
                 <span aria-hidden="true" className="size-10 shrink-0 rounded-full bg-white" />
                 <p className="flex flex-col">

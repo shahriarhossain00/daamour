@@ -37,15 +37,15 @@ export default function NotesSection({ layers = [], discoverImage = "" }) {
         <div className="relative w-full md:max-w-[392px] lg:max-w-[700px] lg:flex-1 lg:py-[54px]">
           <span
             aria-hidden="true"
-            className="absolute top-0 bottom-0 left-[225px] hidden w-px bg-[#202020]/10 lg:block"
+            className="absolute top-0 bottom-0 left-[225px] hidden w-0 border-l-[1.5px] border-dashed border-[#202020]/45 lg:block"
           />
           <span
             aria-hidden="true"
-            className="absolute top-0 left-[221.5px] hidden size-2 rounded-full bg-[#D9D9D9] lg:block"
+            className="absolute top-0 left-[221.5px] hidden size-2.5 -translate-x-px rounded-full bg-[#202020]/70 lg:block"
           />
           <span
             aria-hidden="true"
-            className="absolute bottom-0 left-[221.5px] hidden size-2 rounded-full bg-[#D9D9D9] lg:block"
+            className="absolute bottom-0 left-[221.5px] hidden size-2.5 -translate-x-px rounded-full bg-[#202020]/70 lg:block"
           />
 
           <ol className="flex flex-col gap-4 lg:gap-10">
@@ -54,7 +54,7 @@ export default function NotesSection({ layers = [], discoverImage = "" }) {
                 key={note.id}
                 data-reveal="left"
                 style={{ "--reveal-delay": index * 150 + "ms" }}
-                className="flex flex-col gap-3 border-b border-[#202020]/10 pb-4 last:border-b-0 last:pb-0 lg:flex-row lg:items-center lg:gap-0 lg:border-b-0 lg:pb-0"
+                className="group flex flex-col gap-3 border-b border-[#202020]/10 pb-4 last:border-b-0 last:pb-0 lg:flex-row lg:items-center lg:gap-0 lg:border-b-0 lg:pb-0"
               >
                 <div className="flex items-center gap-2 lg:w-[200px] lg:shrink-0">
                   <Image
@@ -77,17 +77,17 @@ export default function NotesSection({ layers = [], discoverImage = "" }) {
 
                 <span
                   aria-hidden="true"
-                  className="relative hidden w-[3px] shrink-0 self-stretch rounded-full bg-[#D9D9D9] lg:ml-6 lg:block"
+                  className="relative hidden w-[3px] shrink-0 self-stretch rounded-full bg-[#202020]/35 transition-colors duration-300 group-hover:bg-[#202020] lg:ml-6 lg:block"
                 />
 
                 <div className="flex min-w-0 flex-col gap-3 lg:ml-8 lg:flex-1">
-                  <p className="text-sm leading-[normal]">{note.description}</p>
+                  <p className="text-sm leading-[normal] lg:text-base">{note.description}</p>
 
                   <ul className="flex flex-wrap gap-2" aria-label={note.label + " ingredients"}>
                     {note.ingredients.map((ingredient) => (
                       <li
                         key={ingredient}
-                        className="rounded-[50px] border border-black/15 bg-black/5 px-2 py-1 font-(family-name:--font-inter) text-sm leading-[normal] font-light text-black"
+                        className="hover-chip-light cursor-default rounded-[50px] border border-black/15 bg-black/5 px-2 py-1 font-(family-name:--font-inter) text-sm leading-[normal] font-light text-black"
                       >
                         {ingredient}
                       </li>
