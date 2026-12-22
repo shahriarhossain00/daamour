@@ -11,7 +11,7 @@ const navLinks = [
   { label: "Contact", href: "/contact" },
 ];
 
-export default function Navbar({ variant = "dark", activeHref = "/" }) {
+export default function Navbar({ variant = "dark", activeHref = "/", whiteLogo = false }) {
   const isLight = variant === "light";
 
   const linkColor = (isActive) => {
@@ -29,7 +29,7 @@ export default function Navbar({ variant = "dark", activeHref = "/" }) {
           width={66}
           height={40}
           loading="eager"
-          className={"h-10 w-[65.83px] " + (isLight ? "brightness-0" : "")}
+          className={"h-10 w-[65.83px] " + (isLight && !whiteLogo ? "brightness-0" : "")}
         />
       </Link>
 
