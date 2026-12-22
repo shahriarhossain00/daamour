@@ -51,8 +51,8 @@ const chips = [
 
 const isExternal = (href) => /^https?:/.test(href);
 
-function toHref(link, product) {
-  if (product?.id) return "/products/" + product.id;
+function toHref(link, productId) {
+  if (productId) return "/products/" + productId;
   const value = String(link || "").trim();
   if (!value) return "/products";
   if (/^https?:\/\//.test(value)) {
@@ -75,7 +75,8 @@ export default function FragranceSection({ data, image }) {
     product?.description ||
     "A refined composition created to represent the character, vision and creative direction of the brand.";
   const ctaTitle = data?.cta_title || "Discover More";
-  const ctaLink = toHref(data?.cta_link, product);
+  const productId = product?.id ?? data?.product?.id ?? data?.product;
+  const ctaLink = toHref(data?.cta_link, productId);
 
   const circleItems = circles.map((circle, index) => {
     const family = families[index];
