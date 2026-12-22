@@ -39,7 +39,7 @@ export default function FragranceStorySection({ story, signatureCount = 0, layer
       />
 
       <div className="relative flex w-full max-w-[464px] flex-1 flex-col md:max-w-[357px] lg:max-w-[464px]">
-        <div data-reveal="left" className="flex flex-col gap-4 md:gap-6 lg:gap-2">
+        <div data-reveal="left" className="flex flex-col gap-4 md:gap-6 lg:gap-[15px]">
           <h2 className="font-(family-name:--font-cormorant) text-2xl leading-none font-medium md:text-[32px] md:leading-[1.15] lg:text-[40px] lg:leading-none lg:whitespace-nowrap">
             <Title text={story.title} />
           </h2>
@@ -50,7 +50,7 @@ export default function FragranceStorySection({ story, signatureCount = 0, layer
           <ul
             data-reveal="left"
             style={{ "--reveal-delay": "150ms" }}
-            className="mt-6 flex w-full flex-wrap gap-2 lg:mt-10"
+            className="mt-6 flex w-full flex-wrap gap-2 lg:mt-8"
           >
             {story.moods.map((mood) => (
               <li
