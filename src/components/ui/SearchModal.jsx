@@ -71,7 +71,7 @@ export default function SearchModal({ isOpen, onClose, className = "", floating 
   const pathname = usePathname();
   const [query, setQuery] = useState("");
   const [count, setCount] = useState(0);
-  const [current, setCurrent] = useState(0);
+  const [current, setCurrent] = useState(-1);
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => setMounted(true), []);
@@ -81,17 +81,21 @@ export default function SearchModal({ isOpen, onClose, className = "", floating 
     const ranges = findMatches(value);
     rangesRef.current = ranges;
     setCount(ranges.length);
-    setCurrent(0);
+    setCurrent(-1);
     if (!ranges.length) return;
     if (canHighlight()) CSS.highlights.set(ALL, new Highlight(...ranges));
-    showActive(ranges, 0);
   }, []);
 
   const move = useCallback((step) => {
     const ranges = rangesRef.current;
     if (!ranges.length) return;
     setCurrent((index) => {
-      const next = (index + step + ranges.length) % ranges.length;
+      const next =
+        index < 0
+          ? step > 0
+            ? 0
+            : ranges.length - 1
+          : (index + step + ranges.length) % ranges.length;
       showActive(ranges, next);
       return next;
     });
@@ -139,7 +143,13 @@ export default function SearchModal({ isOpen, onClose, className = "", floating 
   };
 
   const hasQuery = query.trim().length > 0;
-  const status = !hasQuery ? "" : count ? current + 1 + " / " + count : "No results";
+  const status = !hasQuery
+    ? ""
+    : !count
+      ? "No results"
+      : current < 0
+        ? count + " found"
+        : current + 1 + " / " + count;
 
   const form = (
     <form
@@ -181,7 +191,7 @@ export default function SearchModal({ isOpen, onClose, className = "", floating 
           {status}
         </span>
       )}
-      {count > 1 && (
+      {count > 0 && (
         <div className="flex shrink-0 items-center gap-1">
           <button
             type="button"
