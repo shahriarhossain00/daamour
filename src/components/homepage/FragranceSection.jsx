@@ -85,15 +85,23 @@ export default function FragranceSection({ data, image }) {
 
   return (
     <section className="relative aspect-[393/753] w-full overflow-hidden text-white md:aspect-[768/600] lg:aspect-[1440/640]">
-      <div className="absolute top-[0.398%] left-[-157.761%] h-[114.874%] w-[391.094%] md:top-[-5.167%] md:left-[-56.901%] md:h-[149.167%] md:w-[206.901%] lg:hidden">
+      <div
+        className={
+          image
+            ? "absolute inset-0 lg:hidden"
+            : "absolute top-[0.398%] left-[-157.761%] h-[114.874%] w-[391.094%] md:top-[-5.167%] md:left-[-56.901%] md:h-[149.167%] md:w-[206.901%] lg:hidden"
+        }
+      >
         <Image
           src={image || "/images/homepage/fragrance-bg-full.png"}
           unoptimized={isRemote(image)}
           loading="eager"
           alt=""
           fill
-          sizes="(min-width: 768px) 207vw, 392vw"
-          className="object-cover"
+          sizes={image ? "100vw" : "(min-width: 768px) 207vw, 392vw"}
+          className={
+            image ? "object-cover object-[53%_center] md:object-[62%_center]" : "object-cover"
+          }
         />
       </div>
 
