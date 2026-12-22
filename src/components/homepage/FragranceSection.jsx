@@ -85,34 +85,17 @@ export default function FragranceSection({ data, image }) {
 
   return (
     <section className="relative aspect-[393/753] w-full overflow-hidden text-white md:aspect-[768/600] lg:aspect-[1440/640]">
-      <div
-        className={
-          image
-            ? "absolute inset-0 lg:hidden"
-            : "absolute top-[0.398%] left-[-157.761%] h-[114.874%] w-[391.094%] md:top-[-5.167%] md:left-[-56.901%] md:h-[149.167%] md:w-[206.901%] lg:hidden"
-        }
-      >
+      <div className="absolute top-[0.398%] left-[-157.761%] h-[114.874%] w-[391.094%] md:top-[-5.167%] md:left-[-56.901%] md:h-[149.167%] md:w-[206.901%] lg:top-[-5.208%] lg:left-[-5.278%] lg:h-[140.625%] lg:w-[111.02%]">
         <Image
           src={image || "/images/homepage/fragrance-bg-full.png"}
           unoptimized={isRemote(image)}
           loading="eager"
           alt=""
           fill
-          sizes={image ? "100vw" : "(min-width: 768px) 207vw, 392vw"}
-          className={
-            image ? "object-cover object-[53%_center] md:object-[62%_center]" : "object-cover"
-          }
+          sizes="(min-width: 1024px) 112vw, (min-width: 768px) 207vw, 392vw"
+          className="object-cover"
         />
       </div>
-
-      <Image
-        src={image || "/images/homepage/fragrance-bg.png"}
-        unoptimized={isRemote(image)}
-        alt=""
-        fill
-        sizes="100vw"
-        className="hidden object-cover lg:block"
-      />
 
       <div className="absolute inset-0 bg-[#141521]/20 mix-blend-multiply lg:hidden" />
 
