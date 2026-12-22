@@ -18,24 +18,24 @@ export default function HeroSection({ data }) {
         fill
         priority
         sizes="100vw"
-        className="animate-hero-zoom object-cover object-center"
+        className="animate-hero-zoom object-cover object-[83%_center] md:object-center"
       />
 
       <span
         aria-hidden="true"
-        className="absolute inset-0 bg-linear-to-b from-black/30 via-black/10 to-black/50 md:to-transparent lg:hidden"
+        className="absolute inset-0 bg-linear-to-b from-black/65 via-black/15 to-black/60 md:from-black/30 md:via-black/10 md:to-transparent lg:hidden"
       />
 
       <div className="animate-in-down absolute inset-x-0 top-0 z-20 px-4 pt-8 md:px-6 lg:bg-white/5 lg:px-[3.89%] lg:py-4 lg:backdrop-blur-[8px]">
         <Navbar variant="dark" activeHref="/story" />
       </div>
 
-      <div className="relative z-10 flex flex-1 items-end px-4 pb-10 md:items-start md:px-6 md:pt-28 md:pb-0 lg:items-center lg:px-[3.89%] lg:pt-18">
+      <div className="relative z-10 flex flex-1 items-end px-4 pb-16 md:items-start md:px-6 md:pt-28 md:pb-0 lg:items-center lg:px-[3.89%] lg:pt-18">
         <div className="flex flex-col items-start gap-6 lg:gap-14">
           <div className="flex flex-col gap-3 lg:gap-6">
             <h1
               style={{ "--anim-delay": "300ms" }}
-              className="animate-in-left max-w-[361px] font-(family-name:--font-cormorant) text-[32px] leading-none font-medium md:max-w-[520px] md:text-[40px] lg:max-w-[46.806vw] lg:text-[5.833vw]"
+              className="animate-in-left max-w-[361px] font-(family-name:--font-cormorant) text-[40px] leading-none font-medium md:max-w-[520px] md:text-[40px] lg:max-w-[46.806vw] lg:text-[5.833vw]"
             >
               {titleTop}
               {titleBottom && (
@@ -48,7 +48,7 @@ export default function HeroSection({ data }) {
 
             <p
               style={{ "--anim-delay": "550ms" }}
-              className="animate-in-left max-w-[361px] text-xs leading-[normal] font-normal antialiased md:max-w-[420px] md:text-sm lg:max-w-[46.806vw] lg:text-[1.111vw]"
+              className="animate-in-left max-w-[361px] text-sm leading-5 font-normal antialiased md:max-w-[420px] md:text-sm md:leading-[normal] lg:max-w-[46.806vw] lg:text-[1.111vw]"
             >
               {data?.description ||
                 "d’Aamour began with a simple belief: fragrance should feel personal. A scent can hold a memory, reflect a mood, and become part of the way we express ourselves."}
