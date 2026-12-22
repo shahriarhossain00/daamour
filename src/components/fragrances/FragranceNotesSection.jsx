@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import Image from "next/image";
 import { isRemote, mediaUrl, titleLines, toArray } from "@/lib/api";
 
@@ -37,6 +40,15 @@ const rightNotes = [
     description: "A soft sweetness that brings warmth and a smooth, comforting finish.",
   },
 ];
+const notePaths = [
+  { side: "left", delay: 0, d: "M0 245 H284 C380 245 410 280 486 300" },
+  { side: "left", delay: 150, d: "M0 379 H284 C380 379 400 410 459 429" },
+  { side: "left", delay: 300, d: "M0 529 H299 C390 529 420 495 478 476" },
+  { side: "right", delay: 0, d: "M1200 245 H949 C850 245 810 280 744 300" },
+  { side: "right", delay: 150, d: "M1200 379 H949 C850 379 820 410 770 429" },
+  { side: "right", delay: 300, d: "M1200 529 H956 C860 529 830 495 755 476" },
+];
+
 function toNote(family) {
   return {
     name: family.name,
@@ -56,25 +68,35 @@ function NoteCard({ note, index }) {
         {note.name}
       </h3>
       <p className="text-[10px] leading-[normal] text-[#818181]">{note.tags.join(" • ")}</p>
-      <p className="mt-2 text-xs leading-[normal]">{note.description}</p>
+      <p className="mt-2 text-sm leading-[normal]">{note.description}</p>
     </li>
   );
 }
 
-function NoteItem({ note, align, index }) {
+function NoteItem({ note, align, index, onHover }) {
   const isRight = align === "right";
 
   return (
     <li
       data-reveal={isRight ? "right" : "left"}
       style={{ "--reveal-delay": index * 150 + "ms" }}
-      className={"flex h-[9.583vw] flex-col gap-1 " + (isRight ? "items-end text-right" : "")}
+      onMouseEnter={onHover}
+      onMouseLeave={() => onHover && onHover(null)}
+      className={
+        "group flex h-[9.583vw] cursor-default flex-col gap-1 " +
+        (isRight ? "items-end text-right" : "")
+      }
     >
-      <h3 className="font-(family-name:--font-cormorant) text-xl leading-none font-medium">
+      <h3
+        className={
+          "font-(family-name:--font-cormorant) text-xl leading-none font-medium transition-[translate] duration-300 " +
+          (isRight ? "group-hover:-translate-x-2" : "group-hover:translate-x-2")
+        }
+      >
         {note.name}
       </h3>
       <p className="text-sm leading-[normal] text-white/80">{note.tags.join(" • ")}</p>
-      <p className="mt-4 max-w-[310px] text-sm leading-[normal]">{note.description}</p>
+      <p className="mt-4 max-w-[310px] text-sm leading-[normal] lg:text-base">{note.description}</p>
     </li>
   );
 }
@@ -89,6 +111,7 @@ export default function FragranceNotesSection({ data }) {
   const left = fromApi.length ? fromApi.slice(0, 3) : leftNotes;
   const right = fromApi.length ? fromApi.slice(3, 6) : rightNotes;
   const allNotes = [...left, ...right];
+  const [hovered, setHovered] = useState(null);
   return (
     <section className="section-x relative w-full overflow-hidden bg-[#FDF6F6] py-10 text-[#202020] md:py-12 lg:h-[45.07vw] lg:bg-[#2a1a12] lg:pt-[3.333vw] lg:pb-0 lg:text-white">
       <Image
@@ -114,22 +137,27 @@ export default function FragranceNotesSection({ data }) {
           )}
         </h2>
 
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 1200 601"
-          preserveAspectRatio="none"
-          fill="none"
-          className="pointer-events-none absolute inset-0 hidden size-full lg:block"
-        >
-          <g stroke="white" strokeOpacity="0.7" strokeWidth="1" vectorEffect="non-scaling-stroke">
-            <path d="M0 245 H284 C380 245 410 280 486 300" vectorEffect="non-scaling-stroke" />
-            <path d="M0 379 H284 C380 379 400 410 459 429" vectorEffect="non-scaling-stroke" />
-            <path d="M0 529 H299 C390 529 420 495 478 476" vectorEffect="non-scaling-stroke" />
-            <path d="M1200 245 H949 C850 245 810 280 744 300" vectorEffect="non-scaling-stroke" />
-            <path d="M1200 379 H949 C850 379 820 410 770 429" vectorEffect="non-scaling-stroke" />
-            <path d="M1200 529 H956 C860 529 830 495 755 476" vectorEffect="non-scaling-stroke" />
-          </g>
-        </svg>
+        {notePaths.map((path, index) => (
+          <svg
+            key={path.d}
+            aria-hidden="true"
+            viewBox="0 0 1200 601"
+            preserveAspectRatio="none"
+            fill="none"
+            data-reveal={path.side}
+            style={{ "--reveal-delay": path.delay + "ms" }}
+            className="pointer-events-none absolute inset-0 hidden size-full lg:block"
+          >
+            <path
+              d={path.d}
+              stroke="white"
+              strokeOpacity="0.7"
+              strokeWidth="1"
+              vectorEffect="non-scaling-stroke"
+              className={hovered === index ? "note-path note-path-active" : "note-path"}
+            />
+          </svg>
+        ))}
 
         <div className="mt-6 flex flex-col gap-4 lg:hidden">
           <Image
@@ -150,13 +178,25 @@ export default function FragranceNotesSection({ data }) {
 
         <div className="hidden lg:block">
           <ul className="absolute top-[9.722vw] left-0 flex flex-col">
-            {leftNotes.map((note, index) => (
-              <NoteItem key={note.name} note={note} align="left" index={index} />
+            {left.map((note, index) => (
+              <NoteItem
+                key={note.name}
+                note={note}
+                align="left"
+                index={index}
+                onHover={(value) => setHovered(value === null ? null : index)}
+              />
             ))}
           </ul>
           <ul className="absolute top-[9.722vw] right-0 flex flex-col">
-            {rightNotes.map((note, index) => (
-              <NoteItem key={note.name} note={note} align="right" index={index} />
+            {right.map((note, index) => (
+              <NoteItem
+                key={note.name}
+                note={note}
+                align="right"
+                index={index}
+                onHover={(value) => setHovered(value === null ? null : index + 3)}
+              />
             ))}
           </ul>
         </div>

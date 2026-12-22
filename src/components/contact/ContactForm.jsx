@@ -24,12 +24,12 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PHONE_PATTERN = /^\+?[\d\s-]{6,20}$/;
 
 const inputClass =
-  "w-full rounded-lg border bg-[#fdfdfe] px-3 py-4 font-['Manrope',sans-serif] text-[length:clamp(0.8rem,0.97vw,1rem)] leading-5 tracking-[-0.02em] text-[#202020] transition-colors placeholder:text-[#667085] focus:ring-1 focus:outline-none disabled:opacity-60";
+  "w-full rounded-lg border bg-white px-4 py-3 font-['Manrope',sans-serif] text-sm leading-5 tracking-[-0.02em] text-[#202020] transition-colors placeholder:text-[#667085] hover:border-[#202020]/40 focus:ring-1 focus:outline-none disabled:opacity-60";
 
 const inputState = (error) =>
   error
     ? " border-[#ef4444] focus:border-[#ef4444] focus:ring-[#ef4444]"
-    : " border-[#fcf2f2] focus:border-[#202020] focus:ring-[#202020]";
+    : " border-[#202020]/10 focus:border-[#202020] focus:ring-[#202020]";
 
 function validate(values) {
   const errors = {};
@@ -207,7 +207,7 @@ export default function ContactForm() {
         type="submit"
         disabled={sending}
         aria-busy={sending}
-        className="hover-lift flex items-center justify-center gap-2 self-start rounded-full bg-[#202020] px-8 py-4 font-['Manrope',sans-serif] text-base leading-[135%] font-medium text-white shadow-[0px_8px_20px_rgba(107,24,50,0.2),7px_5px_12px_rgba(255,255,255,0.2)_inset,-7px_-5px_12px_#000_inset] disabled:cursor-not-allowed disabled:opacity-70"
+        className="hover-lift group flex cursor-pointer items-center justify-center gap-2 self-start rounded-full bg-[#202020] px-8 py-4 font-['Manrope',sans-serif] text-base leading-[135%] font-medium text-white shadow-[0px_8px_20px_rgba(107,24,50,0.2),7px_5px_12px_rgba(255,255,255,0.2)inset,-7px-5px_12px_#000_inset] disabled:cursor-not-allowed disabled:opacity-70"
       >
         {sending ? "Sending..." : "Submit"}
         {sending ? (
@@ -224,7 +224,7 @@ export default function ContactForm() {
             strokeWidth="1.5"
             strokeLinecap="round"
             strokeLinejoin="round"
-            className="size-5"
+            className="size-5 transition-transform duration-300 group-hover:translate-x-1"
           >
             <path d="M4 12h16M14 6l6 6-6 6" />
           </svg>

@@ -57,7 +57,7 @@ function MoodCard({ mood, index }) {
           <h3 className="font-['Cormorant_Garamond',serif] text-[length:clamp(1.25rem,1.67vw,2rem)] leading-[105%]">
             {mood.title}
           </h3>
-          <p className="font-['Manrope',sans-serif] text-[length:clamp(0.75rem,0.97vw,1rem)] text-white/80">
+          <p className="font-['Manrope',sans-serif] text-base text-white/80">
             {mood.lines.map((line) => (
               <span key={line} className="block">
                 {line}
@@ -69,7 +69,7 @@ function MoodCard({ mood, index }) {
 
       <div className="flex flex-col gap-2 px-4 pt-4 pb-5 lg:hidden">
         <h3 className="font-['Cormorant_Garamond',serif] text-xl leading-[105%]">{mood.title}</h3>
-        <p className="font-['Manrope',sans-serif] text-xs text-[#818181]">
+        <p className="font-['Manrope',sans-serif] text-sm text-[#818181]">
           {mood.lines.map((line) => (
             <span key={line} className="block">
               {line}
@@ -109,7 +109,7 @@ export default function MoodMemorySection({ data }) {
         <p
           data-reveal="up"
           style={{ "--reveal-delay": "150ms" }}
-          className="font-['Manrope',sans-serif] text-xs md:text-sm lg:w-[30.76vw] lg:text-[length:clamp(0.8rem,0.97vw,1rem)] lg:shrink-0"
+          className="font-['Manrope',sans-serif] text-sm lg:w-[30.76vw] lg:shrink-0 lg:text-base"
         >
           {data?.description ||
             "Softness and intensity. Light and shadow. Familiar memories and unexpected moments. The world of d’Aamour lives in these contrasts translated into fragrances with distinct personalities."}

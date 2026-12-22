@@ -12,7 +12,7 @@ function StatPill({ count, className = "", reverse = false, delay = "0ms" }) {
       data-reveal="zoom"
       style={{ "--reveal-delay": delay }}
       className={
-        "absolute z-10 flex items-center gap-2 rounded-full bg-[#f3eded]/90 px-3 py-2 backdrop-blur-sm " +
+        "absolute z-10 flex cursor-default items-center gap-2 rounded-full bg-[#f3eded]/90 px-3 py-2 backdrop-blur-sm transition-[scale,box-shadow,background-color] duration-300 hover:scale-105 hover:bg-white hover:shadow-[0_14px_30px_-12px_rgba(32,32,32,0.4)] " +
         (reverse ? "flex-row-reverse " : "") +
         className
       }
@@ -36,7 +36,7 @@ export default function FeelingSection({ data }) {
 
   return (
     <section className="relative flex w-full flex-col overflow-hidden bg-[#fdf6f6] text-[#202020] md:flex-row md:items-center lg:min-h-[32.5vw]">
-      <div className="relative z-10 w-full px-4 pt-10 pb-6 md:w-[55%] md:shrink-0 md:px-6 md:py-12 md:pr-4 lg:w-full lg:max-w-[49.5vw] lg:py-[3vw] lg:pr-0 lg:pl-[8.33vw]">
+      <div className="relative z-10 w-full px-4 pt-10 pb-6 md:w-[55%] md:shrink-0 md:px-6 md:py-12 md:pr-4 lg:w-full lg:max-w-[48vw] lg:py-[3vw] lg:pr-0 lg:pl-[8.33vw]">
         <h2
           data-reveal="up"
           className="mb-4 font-['Cormorant_Garamond',serif] text-[32px] font-medium leading-none md:text-[length:clamp(2rem,3.89vw,4.5rem)] lg:whitespace-nowrap"
@@ -47,7 +47,7 @@ export default function FeelingSection({ data }) {
         <div
           data-reveal="up"
           style={{ "--reveal-delay": "150ms" }}
-          className="flex flex-col gap-[1.366em] font-['Manrope',sans-serif] text-xs md:text-sm lg:text-[length:clamp(0.9rem,1.11vw,1.25rem)]"
+          className="flex flex-col gap-[1.366em] font-['Manrope',sans-serif] text-sm lg:text-base"
         >
           {paragraphs.map((text) => (
             <p key={text}>{text}</p>
@@ -66,7 +66,7 @@ export default function FeelingSection({ data }) {
       <div
         data-reveal="right"
         style={{ "--reveal-delay": "200ms" }}
-        className="relative aspect-[1104/936] w-full md:w-[45%] lg:absolute lg:right-0 lg:top-0 lg:aspect-auto lg:h-full lg:w-[38.3vw]"
+        className="relative aspect-[1104/936] w-full md:w-[45%] lg:absolute lg:top-0 lg:right-[4.722vw] lg:aspect-auto lg:h-full lg:w-[38.333vw]"
       >
         <Image
           src={image}
@@ -80,7 +80,7 @@ export default function FeelingSection({ data }) {
         <StatPill
           count={count}
           reverse
-          className="left-[4%] top-[47%] md:-left-[6%] lg:-left-[18%]"
+          className="left-[4%] top-[47%] md:-left-[6%] lg:-left-[9%]"
           delay="900ms"
         />
       </div>

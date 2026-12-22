@@ -37,7 +37,7 @@ export default function ContactHero({ data, links }) {
 
             <p
               style={{ "--anim-delay": "400ms" }}
-              className="animate-in-left font-['Manrope',sans-serif] text-xs md:text-sm lg:text-[length:clamp(0.875rem,1.11vw,1.25rem)]"
+              className="animate-in-left font-['Manrope',sans-serif] text-sm lg:text-base"
             >
               {data?.description ||
                 "Have questions about our products, skincare routines, collaborations, or orders? Our team is here to help you with everything you need. At skin’O, we believe every skincare journey deserves support, care, and real communication."}

@@ -43,7 +43,7 @@ export default function MadeForYouSection({ data }) {
         </h2>
 
         <div data-reveal="right" className="relative flex flex-col gap-6 lg:gap-8">
-          <p className="text-sm leading-[normal] text-white/80 md:text-xs lg:text-base lg:text-white/60">
+          <p className="text-sm leading-[normal] text-white/80 lg:text-base lg:text-white/60">
             {description}
           </p>
 
@@ -52,17 +52,24 @@ export default function MadeForYouSection({ data }) {
 
             <svg
               aria-hidden="true"
-              width="150"
-              height="44"
-              viewBox="0 0 150 44"
+              width="164"
+              height="41"
+              viewBox="0 0 164 41"
               fill="none"
-              className="hidden shrink-0 lg:block"
+              className="group hidden shrink-0 lg:block"
             >
-              <g stroke="white" strokeOpacity="0.4">
-                <path d="M1 22 H46 M1 22 L6 17 M1 22 L6 27" strokeLinecap="round" />
-                <circle cx="68" cy="22" r="21.5" />
-                <circle cx="98" cy="22" r="21.5" />
-                <circle cx="128" cy="22" r="21.5" />
+              <g stroke="white" strokeOpacity="0.4" strokeLinecap="round">
+                <path
+                  d="M1 20.5 H30 M1 20.5 L6 15.5 M1 20.5 L6 25.5"
+                  className="transition-transform duration-300 group-hover:-translate-x-1"
+                />
+                <circle cx="52" cy="20.5" r="20" />
+                <circle cx="82" cy="20.5" r="20" />
+                <circle cx="112" cy="20.5" r="20" />
+                <path
+                  d="M134 20.5 H163 M163 20.5 L158 15.5 M163 20.5 L158 25.5"
+                  className="transition-transform duration-300 group-hover:translate-x-1"
+                />
               </g>
             </svg>
           </div>

@@ -51,7 +51,7 @@ function MoodArrow({ direction, disabled, onClick }) {
       onClick={onClick}
       disabled={disabled}
       aria-label={isPrevious ? "Previous product" : "Next product"}
-      className="flex size-10 cursor-pointer items-center justify-center rounded-full border-[0.5px] border-[#202020]/50 bg-[#202020]/30 backdrop-blur-[8px] disabled:cursor-not-allowed disabled:opacity-40"
+      className="flex size-10 cursor-pointer items-center justify-center rounded-full border-[0.5px] border-[#202020]/50 bg-[#202020]/30 backdrop-blur-[8px] transition-colors duration-300 hover:bg-[#202020] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-[#202020]/30"
     >
       <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
         <path
@@ -183,7 +183,7 @@ export default function MoodSection({ data }) {
                 alt={card?.title ? card.title + " perfume" : "Perfume bottle"}
                 width={732}
                 height={992}
-                className="animate-slide-fade h-full w-[77%] rounded-xl object-cover md:w-[83%] lg:w-[366px]"
+                className="animate-slide-fade h-full w-[77%] cursor-pointer rounded-xl object-cover transition-[scale,box-shadow] duration-500 hover:scale-[1.03] hover:shadow-[0_22px_40px_-16px_rgba(32,32,32,0.45)] md:w-[83%] lg:w-[366px]"
               />
               <Image
                 key={"detail-" + detailImage}
@@ -192,7 +192,7 @@ export default function MoodSection({ data }) {
                 alt={card?.title ? card.title + " detail" : "Perfume detail"}
                 width={364}
                 height={538}
-                className="animate-slide-fade absolute top-[19%] right-0 h-[57%] w-[39%] rounded-xl object-cover shadow-lg md:top-[18%] md:h-[52%] md:w-[42%] lg:top-[114px] lg:right-auto lg:left-[280px] lg:h-[269px] lg:w-[182px]"
+                className="animate-slide-fade absolute top-[19%] right-0 h-[57%] w-[39%] cursor-pointer rounded-xl object-cover shadow-lg transition-[scale,box-shadow] duration-500 hover:z-10 hover:scale-105 hover:shadow-[0_24px_44px_-14px_rgba(32,32,32,0.55)] md:top-[18%] md:h-[52%] md:w-[42%] lg:top-[114px] lg:right-auto lg:left-[280px] lg:h-[269px] lg:w-[182px]"
               />
             </>
           )}
@@ -212,10 +212,10 @@ export default function MoodSection({ data }) {
                   aria-pressed={isActive}
                   onClick={() => chooseMood(item.id)}
                   className={
-                    "w-full cursor-pointer rounded-full border px-4 py-1.5 text-sm leading-[normal] transition-colors lg:w-[120px] " +
+                    "w-full cursor-pointer rounded-full border px-4 py-1.5 text-sm leading-[normal] transition-[color,background-color,border-color,translate] duration-300 hover:-translate-y-0.5 lg:w-[120px] " +
                     (isActive
                       ? "border-black/10 bg-white text-[#202020] shadow-sm"
-                      : "border-transparent text-[#818181] hover:text-[#202020]")
+                      : "border-transparent text-[#818181] hover:border-black/10 hover:bg-white/60 hover:text-[#202020]")
                   }
                 >
                   {item.label}
@@ -252,7 +252,9 @@ export default function MoodSection({ data }) {
                   <p className="text-xs leading-[normal] text-[#818181]">{card.tagline}</p>
                 )}
               </div>
-              <p className="text-sm leading-[normal] text-[#818181]">{card.description}</p>
+              <p className="text-sm leading-[normal] text-[#818181] lg:text-base">
+                {card.description}
+              </p>
               {card.notes.length > 0 && (
                 <div className="flex flex-col gap-1">
                   <h4 className="font-(family-name:--font-cormorant) text-lg leading-none font-medium">

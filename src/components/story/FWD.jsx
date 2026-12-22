@@ -97,7 +97,7 @@ export default function FWD({ data }) {
               <h3 className="font-['Cormorant_Garamond',serif] text-xl leading-[105%] lg:text-[length:clamp(1.25rem,1.67vw,2rem)]">
                 {card.title}
               </h3>
-              <p className="font-['Manrope',sans-serif] text-xs md:text-[length:clamp(0.75rem,0.97vw,1rem)] lg:max-w-[80%]">
+              <p className="font-['Manrope',sans-serif] text-sm lg:max-w-[80%] lg:text-base">
                 {card.description}
               </p>
             </div>
