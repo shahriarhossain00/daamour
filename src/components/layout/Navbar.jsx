@@ -48,7 +48,8 @@ export default function Navbar({ variant = "dark", activeHref = "/" }) {
         <SearchButton
           className={`flex cursor-pointer items-center justify-center gap-3 rounded-[50px] px-4 py-2 text-base leading-[normal] font-normal ${isLight ? "text-[#595959]" : "text-[#CCCCCC]"}`}
           iconClassName={isLight ? "opacity-65 brightness-0" : ""}
-          boxClassName="top-full right-0 mt-2 w-[320px]"
+          floating
+          boxClassName="fixed w-[380px]"
         />
       </div>
 

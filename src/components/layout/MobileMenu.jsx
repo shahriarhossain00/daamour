@@ -112,7 +112,7 @@ export default function MobileMenu({ links, activeHref, isLight }) {
           <SearchButton
             className="flex w-full cursor-pointer items-center justify-center gap-3 rounded-lg border border-[#958487] bg-[#F4F4F4] px-4 py-3 text-base leading-[normal] text-[#595959]"
             iconClassName="opacity-65 brightness-0"
-            boxClassName="inset-x-0 bottom-full mb-2"
+            boxClassName="absolute inset-x-0 bottom-full mb-2"
           />
         </div>
       </Drawer>
