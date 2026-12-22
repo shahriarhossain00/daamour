@@ -23,14 +23,14 @@ export default function FragranceStorySection({ story, signatureCount = 0, layer
   ].filter(Boolean);
 
   return (
-    <section className="section-x relative flex h-[628px] w-full flex-col overflow-hidden bg-black pt-10 pb-10 text-white md:h-[520px] md:pt-8 lg:block lg:h-[767px] lg:pt-[237px] lg:pb-0">
+    <section className="section-x relative flex h-[628px] w-full flex-col overflow-hidden bg-black pt-10 pb-10 text-white md:h-[520px] md:pt-8 lg:block lg:aspect-[2880/1534] lg:h-auto lg:min-h-[767px] lg:pt-[237px] lg:pb-0">
       <Image
         src={background}
         alt=""
         width={2880}
         height={1534}
         unoptimized={isRemote(background)}
-        className="absolute inset-0 size-full max-w-none object-cover object-[65%_center] lg:inset-auto lg:top-[-149px] lg:left-0 lg:h-[968px] lg:w-full lg:object-center"
+        className="absolute inset-0 size-full max-w-none object-cover object-[65%_center] lg:object-center"
       />
 
       <span
