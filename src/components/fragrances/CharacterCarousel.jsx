@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { isRemote, toArray, toProductCard } from "@/lib/api";
+import { api, isRemote, mediaUrl, toArray, toProductCard } from "@/lib/api";
 import ComingSoon from "@/components/ui/ComingSoon";
 
 const characters = [
@@ -70,7 +70,13 @@ export default function CharacterCarousel({ data }) {
   const products = [data?.product_1_details, data?.product_2_details, data?.product_3_details]
     .filter((product) => product?.id)
     .map(toCharacter);
-  const items = products.length ? products : characters;
+  const productIds = products.map((product) => product.id).join(",");
+  const [pictures, setPictures] = useState({});
+  const requested = useRef(new Set());
+  const items = (products.length ? products : characters).map((character) => ({
+    ...character,
+    image: character.image || pictures[String(character.id)] || null,
+  }));
   const trackRef = useRef(null);
   const [canGoBack, setCanGoBack] = useState(false);
   const [canGoNext, setCanGoNext] = useState(true);
@@ -81,6 +87,19 @@ export default function CharacterCarousel({ data }) {
     setCanGoBack(track.scrollLeft > 2);
     setCanGoNext(track.scrollLeft + track.clientWidth < track.scrollWidth - 2);
   };
+
+  useEffect(() => {
+    if (!productIds) return;
+    productIds.split(",").forEach((id) => {
+      if (requested.current.has(id)) return;
+      requested.current.add(id);
+      api.products
+        .pictures(id)
+        .then((list) => mediaUrl(toArray(list)[0]?.image) || null)
+        .catch(() => null)
+        .then((image) => setPictures((current) => ({ ...current, [id]: image })));
+    });
+  }, [productIds]);
 
   useEffect(() => {
     updateArrows();
