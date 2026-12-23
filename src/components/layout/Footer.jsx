@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import BackToTopButton from "@/components/ui/BackToTopButton";
 import { api, capitalize, isRemote, mediaUrl, orNull } from "@/lib/api";
+import ComingSoon from "@/components/ui/ComingSoon";
 
 const footerLinks = [
   { label: "Home", href: "/", desktopOrder: "md:order-1" },
@@ -71,7 +72,7 @@ export default async function Footer() {
   const links = getLinks(data);
   const socials = getSocials(data);
   const logo = mediaUrl(data?.footer_logo) || "/logos/footer-logo.svg";
-  const image = mediaUrl(data?.daamour_logo) || "/images/homepage/footer-perfume.png";
+  const image = mediaUrl(data?.daamour_logo);
 
   return (
     <footer className="relative h-[680px] w-full overflow-hidden bg-[#FDF6F6] text-[#141521] md:h-[398px] lg:aspect-[1440/398] lg:h-auto">
@@ -197,16 +198,23 @@ export default async function Footer() {
 
       <BackToTopButton className="hover-lift absolute top-[199px] left-[calc(75%-55px)] hidden size-12 cursor-pointer items-center justify-center rounded-full border border-[#141521] md:flex lg:top-[5vw] lg:left-[88.333vw] lg:size-[3.472vw]" />
 
-      <Image
-        src={image}
-        alt="d'Aamour perfume bottle"
-        unoptimized={isRemote(image)}
-        data-reveal="up"
-        style={{ "--reveal-delay": "200ms", "--reveal-distance": "120px" }}
-        width={274}
-        height={213}
-        className="absolute top-[467px] left-1/2 h-[213px] w-[274px] -translate-x-1/2 object-contain md:top-[193px] lg:top-[13.472vw] lg:h-auto lg:w-[18.333vw]"
-      />
+      {image ? (
+        <Image
+          src={image}
+          alt="d'Aamour perfume bottle"
+          unoptimized={isRemote(image)}
+          data-reveal="up"
+          style={{ "--reveal-delay": "200ms", "--reveal-distance": "120px" }}
+          width={274}
+          height={213}
+          className="absolute top-[467px] left-1/2 h-[213px] w-[274px] -translate-x-1/2 object-contain md:top-[193px] lg:top-[13.472vw] lg:h-auto lg:w-[18.333vw]"
+        />
+      ) : (
+        <ComingSoon
+          data-reveal="up"
+          className="absolute top-[467px] left-1/2 h-[213px] w-[274px] -translate-x-1/2 rounded-xl md:top-[193px] lg:top-[13.472vw] lg:h-[14.236vw] lg:w-[18.333vw]"
+        />
+      )}
     </footer>
   );
 }

@@ -3,6 +3,7 @@ import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/layout/Navbar";
+import ComingSoon from "@/components/ui/ComingSoon";
 import ExploreCollectionButton from "@/components/ui/ExploreCollectionButton";
 import { mediaUrl } from "@/lib/api";
 
@@ -12,8 +13,8 @@ const imageBox =
   "pointer-events-none absolute top-[8.917%] left-[-80.153%] h-[91.242%] w-[255.216%] md:top-0 md:left-[-14.04%] md:h-[115.222%] md:w-[136.298%] lg:top-[-10.595%] lg:left-1/2 lg:aspect-[2000/1143] lg:h-[136.071%] lg:w-auto lg:-translate-x-[47.7%]";
 
 export default function HeroSection({ data }) {
-  const background = mediaUrl(data?.hero_pic) || "/images/homepage/hero-background.png";
-  const heroBackground = "url('" + background + "')";
+  const background = mediaUrl(data?.hero_pic);
+  const heroBackground = background ? "url('" + background + "')" : "none";
   const video = mediaUrl(data?.hero_video);
   const videoText = data?.hero_video_description;
   const videoRef = useRef(null);
@@ -33,10 +34,14 @@ export default function HeroSection({ data }) {
 
   return (
     <section className="relative aspect-[393/628] w-full overflow-hidden bg-[#07080b] text-white md:aspect-[768/519] lg:aspect-auto lg:h-svh">
-      <div
-        className={imageBox + " animate-hero-zoom bg-no-repeat"}
-        style={{ backgroundImage: heroBackground, backgroundSize: "100% 100%" }}
-      />
+      {background ? (
+        <div
+          className={imageBox + " animate-hero-zoom bg-no-repeat"}
+          style={{ backgroundImage: heroBackground, backgroundSize: "100% 100%" }}
+        />
+      ) : (
+        <ComingSoon dark className="absolute inset-0" />
+      )}
 
       <div className="absolute top-[-6.688%] left-1/2 h-[22.293%] w-[157%] -translate-x-1/2 bg-[#010101] blur-[25px] md:hidden" />
 
@@ -50,7 +55,7 @@ export default function HeroSection({ data }) {
         className="animate-in-down absolute top-[16.561%] left-[3.31%] h-auto w-[93.559%] md:top-[20.362%] md:left-[5.741%] md:w-[90.467%] lg:top-[13.452%] lg:left-[3.889%] lg:w-[92.222%]"
       />
 
-      <div className={imageBox + " animate-hero-zoom"}>
+      <div className={imageBox + " animate-hero-zoom" + (background ? "" : " hidden")}>
         <div
           className="absolute top-[27.297%] left-[40%] h-[18.955%] w-[15.044%] bg-no-repeat"
           style={{
@@ -114,13 +119,7 @@ export default function HeroSection({ data }) {
             className="h-62.5 w-37.5 rounded-[150px] object-cover"
           />
         ) : (
-          <Image
-            src="/images/homepage/hero-product-preview.png"
-            alt="Perfume product preview"
-            width={150}
-            height={250}
-            className="h-62.5 w-37.5 rounded-[150px] object-cover"
-          />
+          <ComingSoon className="h-62.5 w-37.5 rounded-[150px]" />
         )}
 
         <div className="absolute top-14.25 left-26 inline-flex h-34 w-41.5 items-center -space-x-2.5">

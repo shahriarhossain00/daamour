@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { isRemote } from "@/lib/api";
+import ComingSoon from "@/components/ui/ComingSoon";
 
 export default function ProductCard({ product }) {
   return (
@@ -10,14 +11,18 @@ export default function ProductCard({ product }) {
       className="group hover-card block cursor-pointer rounded-[12.2px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#202020] md:rounded-2xl"
     >
       <article className="relative aspect-[174.5/238.5] overflow-hidden rounded-[12.2px] bg-white md:rounded-2xl lg:aspect-[384/515]">
-        <Image
-          src={product.image}
-          alt={product.name}
-          unoptimized={isRemote(product.image)}
-          width={516}
-          height={1030}
-          className="pointer-events-none absolute right-0 bottom-0 h-[88%] w-[58%] object-cover object-bottom transition-transform duration-500 ease-out group-hover:scale-[1.07]"
-        />
+        {product.image ? (
+          <Image
+            src={product.image}
+            alt={product.name}
+            unoptimized={isRemote(product.image)}
+            width={516}
+            height={1030}
+            className="pointer-events-none absolute right-0 bottom-0 h-[88%] w-[58%] object-cover object-bottom transition-transform duration-500 ease-out group-hover:scale-[1.07]"
+          />
+        ) : (
+          <ComingSoon className="absolute right-0 bottom-0 h-[88%] w-[58%] rounded-tl-xl" />
+        )}
 
         {product.badge && (
           <span className="absolute top-3 left-3 z-10 rounded-[4px] border-[0.5px] border-[#404040]/20 bg-[#F4F4F4] px-2 py-1 text-[5.5px] leading-[1.35] text-[#404040] md:top-[16.6px] md:left-4 md:rounded-[5px] md:border-[0.6px] md:px-[9.7px] md:py-[4.9px] md:text-[10px] lg:top-6 lg:left-6 lg:rounded-lg lg:border lg:px-4 lg:py-2 lg:text-xs">

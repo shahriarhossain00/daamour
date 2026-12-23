@@ -1,8 +1,7 @@
 import Image from "next/image";
 import { noteLayers } from "@/data/productDetails";
 import { isRemote, mediaUrl, toArray } from "@/lib/api";
-
-const fallbackImage = "/images/product-details/notes-bottle.png";
+import ComingSoon from "@/components/ui/ComingSoon";
 
 export default function NotesSection({ layers = [], discoverImage = "" }) {
   const notes = noteLayers
@@ -22,7 +21,7 @@ export default function NotesSection({ layers = [], discoverImage = "" }) {
 
   if (notes.length === 0) return null;
 
-  const bottle = discoverImage || fallbackImage;
+  const bottle = discoverImage;
 
   return (
     <section className="section-x w-full bg-[#FDF6F6] py-10 text-[#202020] md:py-12 lg:pt-[54px] lg:pb-[57px]">
@@ -103,14 +102,18 @@ export default function NotesSection({ layers = [], discoverImage = "" }) {
           data-reveal="right"
           className="group order-first w-full shrink-0 cursor-pointer overflow-hidden rounded-xl transition-shadow duration-500 hover:shadow-[0_24px_48px_-18px_rgba(32,32,32,0.45)] md:order-none md:flex-1 lg:w-[435px] lg:flex-none lg:rounded-lg"
         >
-          <Image
-            src={bottle}
-            alt="Perfume layers"
-            width={435}
-            height={533}
-            unoptimized={isRemote(bottle)}
-            className="aspect-[361/320] w-full object-cover transition-[scale] duration-700 ease-out group-hover:scale-105 md:aspect-auto md:h-[433px] lg:aspect-[435/533] lg:h-auto"
-          />
+          {bottle ? (
+            <Image
+              src={bottle}
+              alt="Perfume layers"
+              width={435}
+              height={533}
+              unoptimized={isRemote(bottle)}
+              className="aspect-[361/320] w-full object-cover transition-[scale] duration-700 ease-out group-hover:scale-105 md:aspect-auto md:h-[433px] lg:aspect-[435/533] lg:h-auto"
+            />
+          ) : (
+            <ComingSoon className="aspect-[361/320] w-full md:aspect-auto md:h-[433px] lg:aspect-[435/533] lg:h-auto" />
+          )}
         </div>
       </div>
     </section>

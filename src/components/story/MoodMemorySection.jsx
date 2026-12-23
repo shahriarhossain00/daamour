@@ -1,11 +1,11 @@
 import Image from "next/image";
 import { isRemote, mediaUrl, titleLines } from "@/lib/api";
+import ComingSoon from "@/components/ui/ComingSoon";
 
 const moods = [
   {
     title: "Light",
     lines: ["The beauty of a first impression.", "Luminous, effortless, alive."],
-    src: "/images/story/mood-1-light.png",
     alt: "Two perfume bottles in soft warm light",
     card: "",
     image: "lg:aspect-[384/250]",
@@ -13,7 +13,6 @@ const moods = [
   {
     title: "Emotion",
     lines: ["The feeling that stays.", "Intimate, expressive, personal."],
-    src: "/images/story/mood-2-emotion.png",
     alt: "Hands unwrapping a perfume gift box with golden lights",
     card: "lg:bg-white lg:p-4",
     image: "lg:aspect-[352/416] lg:rounded-xl",
@@ -21,7 +20,6 @@ const moods = [
   {
     title: "Presence",
     lines: ["The trace you leave behind.", "Deep, confident, unforgettable."],
-    src: "/images/story/mood-3-presence.png",
     alt: "Hand holding a perfume bottle against silk fabric",
     card: "lg:mt-[7.5vw]",
     image: "lg:aspect-[384/250]",
@@ -41,14 +39,18 @@ function MoodCard({ mood, index }) {
           mood.image
         }
       >
-        <Image
-          src={mood.src}
-          alt={mood.alt}
-          unoptimized={isRemote(mood.src)}
-          fill
-          sizes="(min-width: 1024px) 28vw, (min-width: 768px) 32vw, 100vw"
-          className="object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-        />
+        {mood.src ? (
+          <Image
+            src={mood.src}
+            alt={mood.alt}
+            unoptimized={isRemote(mood.src)}
+            fill
+            sizes="(min-width: 1024px) 28vw, (min-width: 768px) 32vw, 100vw"
+            className="object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+          />
+        ) : (
+          <ComingSoon className="absolute inset-0" />
+        )}
         <span
           aria-hidden="true"
           className="absolute inset-0 hidden bg-linear-to-t from-black/70 via-black/10 to-transparent lg:block"
@@ -89,7 +91,7 @@ export default function MoodMemorySection({ data }) {
   const pictures = [data?.pic_1, data?.pic_2, data?.pic_3];
   const items = moods.map((mood, index) => ({
     ...mood,
-    src: mediaUrl(pictures[index]) || mood.src,
+    src: mediaUrl(pictures[index]),
   }));
 
   return (

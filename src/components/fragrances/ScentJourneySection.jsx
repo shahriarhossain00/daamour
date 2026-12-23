@@ -1,6 +1,7 @@
 import Image from "next/image";
 import AllProductsLink from "@/components/ui/AllProductsLink";
 import { isRemote, mediaUrl, titleLines } from "@/lib/api";
+import ComingSoon from "@/components/ui/ComingSoon";
 
 const journeySteps = [
   {
@@ -34,7 +35,7 @@ export default function ScentJourneySection({ data }) {
     data?.title,
     "From first impression\nto lasting memory.",
   );
-  const image = mediaUrl(data?.image) || "/images/fragrances/scent-journey.png";
+  const image = mediaUrl(data?.image);
 
   return (
     <section className="section-x w-full bg-[#FDF6F6] py-10 text-[#202020] md:py-12 lg:py-14">
@@ -63,14 +64,18 @@ export default function ScentJourneySection({ data }) {
       <div className="mt-6 grid w-full gap-6 md:mt-8 md:grid-cols-[350px_1fr] lg:mt-12 lg:grid-cols-[584px_1fr] lg:gap-6">
         <div className="flex flex-col gap-6">
           <div data-reveal="zoom" className="overflow-hidden rounded-xl">
-            <Image
-              src={image}
-              alt="A hand spraying perfume on the wrist"
-              unoptimized={isRemote(image)}
-              width={1168}
-              height={810}
-              className="hover-zoom aspect-[361/250] w-full object-cover md:aspect-[350/420] lg:aspect-[584/405]"
-            />
+            {image ? (
+              <Image
+                src={image}
+                alt="A hand spraying perfume on the wrist"
+                unoptimized={isRemote(image)}
+                width={1168}
+                height={810}
+                className="hover-zoom aspect-[361/250] w-full object-cover md:aspect-[350/420] lg:aspect-[584/405]"
+              />
+            ) : (
+              <ComingSoon className="aspect-[361/250] w-full md:aspect-[350/420] lg:aspect-[584/405]" />
+            )}
           </div>
           <AllProductsLink className="hidden w-fit md:flex lg:hidden" />
         </div>

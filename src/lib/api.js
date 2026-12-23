@@ -151,10 +151,7 @@ export function toProductCard(product) {
     name: product.name,
     notes: notes.slice(0, 3),
     price: formatPrice(product.price),
-    image:
-      productPictures(product)[0]?.image ||
-      mediaUrl(product.image ?? product.picture) ||
-      "/images/products/aurewood.png",
+    image: productPictures(product)[0]?.image || mediaUrl(product.image ?? product.picture) || null,
     badge: product.new_arrival ? "New Arrival" : null,
   };
 }
@@ -186,7 +183,7 @@ export function toProductDetails(product) {
       .join(" - "),
     families,
     familyNames: families.map((family) => family?.name).filter(Boolean),
-    images: images.length ? images : ["/images/products/aurewood.png"],
+    images,
     benefits: product.benefits ?? "",
     howToUse: product.how_to_use ?? "",
     signatureNotes: toArray(product.signature_notes),

@@ -1,8 +1,8 @@
 import Image from "next/image";
 import { isRemote } from "@/lib/api";
+import ComingSoon from "@/components/ui/ComingSoon";
 
 const pillClass = "rounded-[50px] border border-white/15 bg-white/5";
-const fallbackImage = "/images/product-details/fragrance-story.png";
 
 function Title({ text }) {
   const words = text.trim().split(" ");
@@ -16,7 +16,7 @@ function Title({ text }) {
 }
 
 export default function FragranceStorySection({ story, signatureCount = 0, layerCount = 0 }) {
-  const background = story.image || fallbackImage;
+  const background = story.image;
   const stats = [
     signatureCount > 0 && { value: signatureCount + "+", label: "Signature Notes" },
     layerCount > 0 && { value: layerCount + "+", label: "Fragrance Layers" },
@@ -24,14 +24,22 @@ export default function FragranceStorySection({ story, signatureCount = 0, layer
 
   return (
     <section className="section-x relative flex h-[628px] w-full flex-col overflow-hidden bg-black pt-10 pb-10 text-white md:h-[520px] md:pt-8 lg:block lg:aspect-[2880/1534] lg:h-auto lg:min-h-[767px] lg:pt-[237px] lg:pb-0">
-      <Image
-        src={background}
-        alt=""
-        width={2880}
-        height={1534}
-        unoptimized={isRemote(background)}
-        className="absolute inset-0 size-full max-w-none object-cover object-[65%_center] lg:object-center"
-      />
+      {background ? (
+        <Image
+          src={background}
+          alt=""
+          width={2880}
+          height={1534}
+          unoptimized={isRemote(background)}
+          className="absolute inset-0 size-full max-w-none object-cover object-[65%_center] lg:object-center"
+        />
+      ) : (
+        <ComingSoon
+          dark
+          className="absolute inset-0 size-full"
+          labelClassName="absolute right-[5%] bottom-8"
+        />
+      )}
 
       <span
         aria-hidden="true"

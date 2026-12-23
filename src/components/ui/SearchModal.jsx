@@ -222,14 +222,16 @@ export default function SearchModal({ isOpen, onClose, className = "" }) {
                     }
                   >
                     <span className="relative size-14 shrink-0 overflow-hidden rounded-lg bg-[#F4F4F4]">
-                      <Image
-                        src={product.image}
-                        alt=""
-                        fill
-                        sizes="56px"
-                        unoptimized={isRemote(product.image)}
-                        className="object-contain p-1"
-                      />
+                      {product.image && (
+                        <Image
+                          src={product.image}
+                          alt=""
+                          fill
+                          sizes="56px"
+                          unoptimized={isRemote(product.image)}
+                          className="object-contain p-1"
+                        />
+                      )}
                     </span>
                     <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                       <span className="truncate font-(family-name:--font-cormorant) text-lg leading-tight font-semibold">

@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import ComingSoon from "@/components/ui/ComingSoon";
 import {
   api,
   formatPrice,
@@ -13,9 +14,6 @@ import {
   titleLines,
   toArray,
 } from "@/lib/api";
-
-const fallbackMain = "/images/fragrances/mood-main.png";
-const fallbackDetail = "/images/fragrances/mood-detail.png";
 
 const moodTabs = [
   { id: "light", label: "Light" },
@@ -124,8 +122,8 @@ export default function MoodSection({ data }) {
   const pending =
     waiting ||
     (Boolean(product) && pictures[String(product.id)] === undefined && listImages.length === 0);
-  const mainImage = images[0] || fallbackMain;
-  const detailImage = images[1] || images[0] || fallbackDetail;
+  const mainImage = images[0];
+  const detailImage = images[1] || images[0];
 
   const chooseMood = async (next) => {
     setMood(next);
@@ -176,24 +174,32 @@ export default function MoodSection({ data }) {
             </>
           ) : (
             <>
-              <Image
-                key={"main-" + mainImage}
-                src={mainImage}
-                unoptimized={isRemote(mainImage)}
-                alt={card?.title ? card.title + " perfume" : "Perfume bottle"}
-                width={732}
-                height={992}
-                className="animate-slide-fade h-full w-[77%] cursor-pointer rounded-xl object-cover transition-[scale,box-shadow] duration-500 hover:scale-[1.03] hover:shadow-[0_22px_40px_-16px_rgba(32,32,32,0.45)] md:w-[83%] lg:w-[366px]"
-              />
-              <Image
-                key={"detail-" + detailImage}
-                src={detailImage}
-                unoptimized={isRemote(detailImage)}
-                alt={card?.title ? card.title + " detail" : "Perfume detail"}
-                width={364}
-                height={538}
-                className="animate-slide-fade absolute top-[19%] right-0 h-[57%] w-[39%] cursor-pointer rounded-xl object-cover shadow-lg transition-[scale,box-shadow] duration-500 hover:z-10 hover:scale-105 hover:shadow-[0_24px_44px_-14px_rgba(32,32,32,0.55)] md:top-[18%] md:h-[52%] md:w-[42%] lg:top-[114px] lg:right-auto lg:left-[280px] lg:h-[269px] lg:w-[182px]"
-              />
+              {mainImage ? (
+                <Image
+                  key={"main-" + mainImage}
+                  src={mainImage}
+                  unoptimized={isRemote(mainImage)}
+                  alt={card?.title ? card.title + " perfume" : "Perfume bottle"}
+                  width={732}
+                  height={992}
+                  className="animate-slide-fade h-full w-[77%] cursor-pointer rounded-xl object-cover transition-[scale,box-shadow] duration-500 hover:scale-[1.03] hover:shadow-[0_22px_40px_-16px_rgba(32,32,32,0.45)] md:w-[83%] lg:w-[366px]"
+                />
+              ) : (
+                <ComingSoon className="h-full w-[77%] rounded-xl md:w-[83%] lg:w-[366px]" />
+              )}
+              {detailImage ? (
+                <Image
+                  key={"detail-" + detailImage}
+                  src={detailImage}
+                  unoptimized={isRemote(detailImage)}
+                  alt={card?.title ? card.title + " detail" : "Perfume detail"}
+                  width={364}
+                  height={538}
+                  className="animate-slide-fade absolute top-[19%] right-0 h-[57%] w-[39%] cursor-pointer rounded-xl object-cover shadow-lg transition-[scale,box-shadow] duration-500 hover:z-10 hover:scale-105 hover:shadow-[0_24px_44px_-14px_rgba(32,32,32,0.55)] md:top-[18%] md:h-[52%] md:w-[42%] lg:top-[114px] lg:right-auto lg:left-[280px] lg:h-[269px] lg:w-[182px]"
+                />
+              ) : (
+                <ComingSoon className="absolute top-[19%] right-0 h-[57%] w-[39%] rounded-xl shadow-lg md:top-[18%] md:h-[52%] md:w-[42%] lg:top-[114px] lg:right-auto lg:left-[280px] lg:h-[269px] lg:w-[182px]" />
+              )}
             </>
           )}
         </div>

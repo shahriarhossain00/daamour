@@ -19,7 +19,10 @@ export default function Error({ reset }) {
         >
           Try again
         </button>
-        <Link href="/" className="text-base text-white/70 underline underline-offset-4 hover:text-white">
+        <Link
+          href="/"
+          className="text-base text-white/70 underline underline-offset-4 hover:text-white"
+        >
           Back to Home
         </Link>
       </div>

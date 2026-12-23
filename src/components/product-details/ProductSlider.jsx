@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import { isRemote } from "@/lib/api";
+import ComingSoon from "@/components/ui/ComingSoon";
 
 function SliderArrow({ direction, onClick }) {
   const isPrevious = direction === "previous";
@@ -64,15 +65,19 @@ export default function ProductSlider({ images, name }) {
       {hasMany && <div className="flex shrink-0 gap-6">{[-2, -1].map(renderThumbnail)}</div>}
 
       <div className="relative h-[610px] w-[544px] shrink-0">
-        <Image
-          key={activeIndex}
-          src={images[activeIndex]}
-          alt={name + " perfume"}
-          width={518}
-          height={620}
-          unoptimized={isRemote(images[activeIndex])}
-          className="animate-slide-fade absolute top-[5px] left-1/2 h-[620px] w-[518px] -translate-x-1/2 object-contain"
-        />
+        {images[activeIndex] ? (
+          <Image
+            key={activeIndex}
+            src={images[activeIndex]}
+            alt={name + " perfume"}
+            width={518}
+            height={620}
+            unoptimized={isRemote(images[activeIndex])}
+            className="animate-slide-fade absolute top-[5px] left-1/2 h-[620px] w-[518px] -translate-x-1/2 object-contain"
+          />
+        ) : (
+          <ComingSoon className="absolute top-[5px] left-1/2 h-[600px] w-[518px] -translate-x-1/2 rounded-2xl" />
+        )}
 
         {hasMany && (
           <>

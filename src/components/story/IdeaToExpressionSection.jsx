@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { isRemote, mediaUrl, titleLines } from "@/lib/api";
+import ComingSoon from "@/components/ui/ComingSoon";
 
 const steps = [
   {
@@ -35,14 +36,18 @@ function ImageBox({ src, alt, sizes, className = "", delay = "0ms", animation = 
       style={{ "--reveal-delay": delay }}
       className={"group relative w-full overflow-hidden rounded-2xl " + className}
     >
-      <Image
-        src={src}
-        alt={alt}
-        unoptimized={isRemote(src)}
-        fill
-        sizes={sizes}
-        className="object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-      />
+      {src ? (
+        <Image
+          src={src}
+          alt={alt}
+          unoptimized={isRemote(src)}
+          fill
+          sizes={sizes}
+          className="object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+        />
+      ) : (
+        <ComingSoon className="absolute inset-0" />
+      )}
     </div>
   );
 }
@@ -160,7 +165,7 @@ export default function IdeaToExpressionSection({ data }) {
 
       <div className="mt-6 flex flex-col gap-3 md:col-start-2 md:row-span-3 md:row-start-1 md:mt-0 md:gap-4 lg:gap-[1.67vw]">
         <ImageBox
-          src={mediaUrl(data?.main_pic) || "/images/story/idea-1.png"}
+          src={mediaUrl(data?.main_pic)}
           alt="Fragrance bottle among wild flowers in a meadow"
           sizes="(min-width: 1024px) 48vw, (min-width: 768px) 56vw, 100vw"
           className="aspect-[690/370]"
@@ -170,14 +175,14 @@ export default function IdeaToExpressionSection({ data }) {
 
         <div className="grid grid-cols-2 gap-3 md:gap-4 lg:gap-[1.67vw]">
           <ImageBox
-            src={mediaUrl(data?.small_pic_1) || "/images/story/idea-2.png"}
+            src={mediaUrl(data?.small_pic_1)}
             alt="Golden perfume bottle surrounded by soft flowers"
             sizes="(min-width: 1024px) 23vw, (min-width: 768px) 28vw, 50vw"
             className="aspect-[333/218]"
             delay="400ms"
           />
           <ImageBox
-            src={mediaUrl(data?.small_pic_2) || "/images/story/idea-3.png"}
+            src={mediaUrl(data?.small_pic_2)}
             alt="Hand holding a perfume bottle"
             sizes="(min-width: 1024px) 23vw, (min-width: 768px) 28vw, 50vw"
             className="aspect-[333/218]"

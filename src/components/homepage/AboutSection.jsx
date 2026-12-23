@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import ComingSoon from "@/components/ui/ComingSoon";
 import { isRemote, mediaUrl } from "@/lib/api";
 
 const features = [
@@ -10,8 +11,8 @@ const features = [
 ];
 
 export default function AboutSection({ data }) {
-  const leftImage = mediaUrl(data?.left_image) || "/images/homepage/about-left.png";
-  const rightImage = mediaUrl(data?.right_image) || "/images/homepage/about-right.png";
+  const leftImage = mediaUrl(data?.left_image);
+  const rightImage = mediaUrl(data?.right_image);
   const items = features.map((feature, index) => ({
     ...feature,
     label: data?.["feature_" + (index + 1)] || feature.label,
@@ -20,25 +21,39 @@ export default function AboutSection({ data }) {
   return (
     <section className="w-full overflow-hidden bg-[#141521] text-white">
       <div className="relative mx-auto h-[683px] w-full max-w-[1440px] md:h-[547px] lg:h-[650px] lg:max-w-none">
-        <Image
-          data-reveal="left"
-          src={leftImage}
-          unoptimized={isRemote(leftImage)}
-          alt="d'Aamour fragrance in hand"
-          width={376}
-          height={459}
-          className="absolute top-[244px] left-[calc(50%-162.5px)] cursor-pointer transition-[scale,filter] duration-500 hover:scale-105 hover:brightness-110 h-[190px] w-[155.49px] md:top-[48.32px] md:left-0 md:h-[292.68px] md:w-[239.52px] lg:left-[6.736%] lg:h-auto lg:w-[26.106%] lg:max-w-[376px]"
-        />
+        {leftImage ? (
+          <Image
+            data-reveal="left"
+            src={leftImage}
+            unoptimized={isRemote(leftImage)}
+            alt="d'Aamour fragrance in hand"
+            width={376}
+            height={459}
+            className="absolute top-[244px] left-[calc(50%-162.5px)] cursor-pointer transition-[scale,filter] duration-500 hover:scale-105 hover:brightness-110 h-[190px] w-[155.49px] md:top-[48.32px] md:left-0 md:h-[292.68px] md:w-[239.52px] lg:left-[6.736%] lg:h-auto lg:w-[26.106%] lg:max-w-[376px]"
+          />
+        ) : (
+          <ComingSoon
+            data-reveal="left"
+            className="absolute top-[244px] left-[calc(50%-162.5px)] h-[190px] w-[155.49px] md:top-[48.32px] md:left-0 md:h-[292.68px] md:w-[239.52px] lg:left-[6.736%] lg:aspect-[376/459] lg:h-auto lg:w-[26.106%] lg:max-w-[376px]"
+          />
+        )}
 
-        <Image
-          data-reveal="right"
-          src={rightImage}
-          unoptimized={isRemote(rightImage)}
-          alt="d'Aamour fragrance in nature"
-          width={376}
-          height={459}
-          className="absolute top-[244px] left-[calc(50%+6.94px)] cursor-pointer transition-[scale,filter] duration-500 hover:scale-105 hover:brightness-110 h-[190px] w-[155.49px] md:top-[48.32px] md:right-[7.5px] md:left-auto md:h-[292.68px] md:w-[239.52px] lg:right-[6.736%] lg:h-auto lg:w-[26.106%] lg:max-w-[376px]"
-        />
+        {rightImage ? (
+          <Image
+            data-reveal="right"
+            src={rightImage}
+            unoptimized={isRemote(rightImage)}
+            alt="d'Aamour fragrance in nature"
+            width={376}
+            height={459}
+            className="absolute top-[244px] left-[calc(50%+6.94px)] cursor-pointer transition-[scale,filter] duration-500 hover:scale-105 hover:brightness-110 h-[190px] w-[155.49px] md:top-[48.32px] md:right-[7.5px] md:left-auto md:h-[292.68px] md:w-[239.52px] lg:right-[6.736%] lg:h-auto lg:w-[26.106%] lg:max-w-[376px]"
+          />
+        ) : (
+          <ComingSoon
+            data-reveal="right"
+            className="absolute top-[244px] left-[calc(50%+6.94px)] h-[190px] w-[155.49px] md:top-[48.32px] md:right-[7.5px] md:left-auto md:h-[292.68px] md:w-[239.52px] lg:right-[6.736%] lg:aspect-[376/459] lg:h-auto lg:w-[26.106%] lg:max-w-[376px]"
+          />
+        )}
 
         <div
           data-reveal="up"

@@ -2,6 +2,7 @@ import Image from "next/image";
 import Navbar from "@/components/layout/Navbar";
 import ExploreCollectionButton from "@/components/ui/ExploreCollectionButton";
 import { isRemote, mediaUrl, titleLines } from "@/lib/api";
+import ComingSoon from "@/components/ui/ComingSoon";
 
 const scentChips = [
   {
@@ -31,7 +32,7 @@ const photoBox =
 
 export default function FragrancesHero({ data }) {
   const [titleTop, titleBottom] = titleLines(data?.title, "Discover a scent\nthat feels like you.");
-  const image = mediaUrl(data?.background_image) || "/images/fragrances/fragrance-hero.png";
+  const image = mediaUrl(data?.background_image);
   const keywords = [data?.keyword_1, data?.keyword_2, data?.keyword_3, data?.keyword_4].filter(
     Boolean,
   );
@@ -41,16 +42,25 @@ export default function FragrancesHero({ data }) {
 
   return (
     <section className="relative flex h-[630px] w-full flex-col overflow-hidden bg-[#3f5a52] text-white md:h-[520px] lg:h-svh lg:min-h-[640px]">
-      <div className={photoBox}>
-        <Image
-          src={image}
-          alt=""
-          unoptimized={isRemote(image)}
-          width={2880}
-          height={1666}
-          priority
-          className="animate-hero-zoom size-full object-cover"
+      {!image && (
+        <ComingSoon
+          dark
+          className="absolute inset-0"
+          labelClassName="absolute right-[5%] bottom-8"
         />
+      )}
+      <div className={photoBox}>
+        {image && (
+          <Image
+            src={image}
+            alt=""
+            unoptimized={isRemote(image)}
+            width={2880}
+            height={1666}
+            priority
+            className="animate-hero-zoom size-full object-cover"
+          />
+        )}
 
         <ul aria-label="Scent families">
           {chips.map((chip, index) => (

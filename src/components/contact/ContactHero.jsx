@@ -2,11 +2,12 @@ import Image from "next/image";
 import Navbar from "@/components/layout/Navbar";
 import SocialLinks from "@/components/contact/SocialLinks";
 import { isRemote, mediaUrl } from "@/lib/api";
+import ComingSoon from "@/components/ui/ComingSoon";
 
 export default function ContactHero({ data, links }) {
   const words = (data?.title || "Get In Touch").trim().split(" ");
   const lastWord = words.pop();
-  const banner = mediaUrl(data?.banner_image) || "/images/contact/Hero-2.png";
+  const banner = mediaUrl(data?.banner_image);
 
   return (
     <section className="w-full bg-[#fdf6f6] text-[#202020]">
@@ -55,15 +56,19 @@ export default function ContactHero({ data, links }) {
             style={{ "--anim-delay": "300ms" }}
             className="animate-in-right relative ml-auto h-[210px] w-[90%] md:absolute md:top-0 md:right-0 md:bottom-0 md:ml-0 md:h-full md:w-[42%] lg:w-[34.44vw]"
           >
-            <Image
-              src={banner}
-              alt="Perfume bottle on a dark background"
-              unoptimized={isRemote(banner)}
-              fill
-              priority
-              sizes="(min-width: 1024px) 35vw, (min-width: 768px) 42vw, 70vw"
-              className="object-cover object-[70%_center] md:object-center"
-            />
+            {banner ? (
+              <Image
+                src={banner}
+                alt="Perfume bottle on a dark background"
+                unoptimized={isRemote(banner)}
+                fill
+                priority
+                sizes="(min-width: 1024px) 35vw, (min-width: 768px) 42vw, 70vw"
+                className="object-cover object-[70%_center] md:object-center"
+              />
+            ) : (
+              <ComingSoon dark className="absolute inset-0" />
+            )}
           </div>
         </div>
       </div>

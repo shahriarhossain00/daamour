@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { isRemote, mediaUrl, titleLines, toArray } from "@/lib/api";
+import ComingSoon from "@/components/ui/ComingSoon";
 
 const leftNotes = [
   {
@@ -112,7 +113,7 @@ export default function FragranceNotesSection({ data }) {
     data?.image_title,
     "Meet the notes behind\nthe fragrance.",
   );
-  const image = mediaUrl(data?.image) || "/images/fragrances/notes-background.png";
+  const image = mediaUrl(data?.image);
   const fromApi = toArray(data?.fragrance_families).slice(0, 6).map(toNote);
   const half = Math.ceil(fromApi.length / 2);
   const left = fromApi.length ? fromApi.slice(0, half) : leftNotes;
@@ -121,14 +122,20 @@ export default function FragranceNotesSection({ data }) {
   const [hovered, setHovered] = useState(null);
   return (
     <section className="section-x relative w-full overflow-hidden bg-[#FDF6F6] py-10 text-[#202020] md:py-12 lg:h-[45.07vw] lg:bg-[#2a1a12] lg:pt-[3.333vw] lg:pb-0 lg:text-white">
-      <Image
-        src={image}
-        unoptimized={isRemote(image)}
-        alt=""
-        width={2880}
-        height={1298}
-        className="absolute inset-0 hidden size-full object-cover lg:block"
-      />
+      {image ? (
+        <Image
+          src={image}
+          unoptimized={isRemote(image)}
+          alt=""
+          width={2880}
+          height={1298}
+          className="absolute inset-0 hidden size-full object-cover lg:block"
+        />
+      ) : (
+        <div className="absolute inset-0 hidden lg:block">
+          <ComingSoon dark className="size-full" />
+        </div>
+      )}
 
       <div className="relative h-full w-full">
         <h2
@@ -169,15 +176,19 @@ export default function FragranceNotesSection({ data }) {
         )}
 
         <div className="mt-6 flex flex-col gap-4 lg:hidden">
-          <Image
-            src={image}
-            unoptimized={isRemote(image)}
-            alt="Perfume bottle on a table"
-            width={2880}
-            height={1298}
-            data-reveal="zoom"
-            className="aspect-[361/257] w-full rounded-xl object-cover md:aspect-[2/1]"
-          />
+          {image ? (
+            <Image
+              src={image}
+              unoptimized={isRemote(image)}
+              alt="Perfume bottle on a table"
+              width={2880}
+              height={1298}
+              data-reveal="zoom"
+              className="aspect-[361/257] w-full rounded-xl object-cover md:aspect-[2/1]"
+            />
+          ) : (
+            <ComingSoon className="aspect-[361/257] w-full rounded-xl md:aspect-[2/1]" />
+          )}
           <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
             {allNotes.map((note, index) => (
               <NoteCard key={note.name} note={note} index={index} />

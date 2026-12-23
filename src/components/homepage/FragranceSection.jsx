@@ -1,23 +1,21 @@
 import Image from "next/image";
 import Link from "next/link";
+import ComingSoon from "@/components/ui/ComingSoon";
 import { isRemote, mediaUrl, titleLines, toArray } from "@/lib/api";
 
 const circles = [
   {
     label: "Woody",
-    image: "/images/homepage/note-woody.png",
     position:
       "top-[50.127vw] left-[16.031vw] md:top-[16.927vw] md:left-[37.37vw] lg:top-[8.681vw] lg:left-[45.278vw]",
   },
   {
     label: "Oriental",
-    image: "/images/homepage/note-oriental.png",
     position:
       "top-[80.153vw] left-[7.125vw] md:top-[37.63vw] md:left-[29.557vw] lg:top-[19.722vw] lg:left-[41.111vw]",
   },
   {
     label: "Amber",
-    image: "/images/homepage/note-amber.png",
     position:
       "top-[111.705vw] left-[19.593vw] md:top-[58.333vw] md:left-[37.37vw] lg:top-[30.764vw] lg:left-[45.278vw]",
   },
@@ -85,7 +83,7 @@ export default function FragranceSection({ data, image }) {
     return {
       ...circle,
       label: family.name,
-      image: mediaUrl(family.picture) || circle.image,
+      image: mediaUrl(family.picture),
     };
   });
 
@@ -98,17 +96,25 @@ export default function FragranceSection({ data, image }) {
 
   return (
     <section className="relative aspect-[393/753] w-full overflow-hidden text-white md:aspect-[768/600] lg:aspect-[1440/640]">
-      <div className="absolute top-[0.398%] left-[-157.761%] h-[114.874%] w-[391.094%] md:top-[-5.167%] md:left-[-56.901%] md:h-[149.167%] md:w-[206.901%] lg:top-[-5.208%] lg:left-[-5.278%] lg:h-[140.625%] lg:w-[111.02%]">
-        <Image
-          src={image || "/images/homepage/fragrance-bg-full.png"}
-          unoptimized={isRemote(image)}
-          loading="eager"
-          alt=""
-          fill
-          sizes="(min-width: 1024px) 112vw, (min-width: 768px) 207vw, 392vw"
-          className="object-cover"
+      {image ? (
+        <div className="absolute top-[0.398%] left-[-157.761%] h-[114.874%] w-[391.094%] md:top-[-5.167%] md:left-[-56.901%] md:h-[149.167%] md:w-[206.901%] lg:top-[-5.208%] lg:left-[-5.278%] lg:h-[140.625%] lg:w-[111.02%]">
+          <Image
+            src={image}
+            unoptimized={isRemote(image)}
+            loading="eager"
+            alt=""
+            fill
+            sizes="(min-width: 1024px) 112vw, (min-width: 768px) 207vw, 392vw"
+            className="object-cover"
+          />
+        </div>
+      ) : (
+        <ComingSoon
+          dark
+          className="absolute inset-0"
+          labelClassName="absolute top-[8vw] right-[5vw] md:top-[3vw] md:right-auto md:left-1/2 md:-translate-x-1/2"
         />
-      </div>
+      )}
 
       <div className="absolute inset-0 bg-[#141521]/20 mix-blend-multiply lg:hidden" />
 
@@ -164,14 +170,16 @@ export default function FragranceSection({ data, image }) {
               style={{ "--float-delay": index * 0.6 + "s" }}
               className="animate-float flex size-full flex-col items-center justify-center rounded-full bg-white"
             >
-              <Image
-                src={circle.image}
-                alt=""
-                unoptimized={isRemote(circle.image)}
-                width={40}
-                height={40}
-                className="size-[6.361vw] object-contain md:size-[4.167vw] lg:size-[2.222vw]"
-              />
+              {circle.image && (
+                <Image
+                  src={circle.image}
+                  alt=""
+                  unoptimized={isRemote(circle.image)}
+                  width={40}
+                  height={40}
+                  className="size-[6.361vw] object-contain md:size-[4.167vw] lg:size-[2.222vw]"
+                />
+              )}
               <span className="text-[3.053vw] leading-[1.5] text-[#202020] md:text-[1.823vw] lg:text-[0.972vw]">
                 {circle.label}
               </span>

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { isRemote, mediaUrl, titleLines } from "@/lib/api";
+import ComingSoon from "@/components/ui/ComingSoon";
 
 const defaultParagraphs = [
   "d’Aamour was imagined as a fragrance house where scent is experienced beyond labels. Inspired by the connection between fragrance, memory, and emotion, we set out to create compositions that feel distinctive yet deeply personal.",
@@ -32,7 +33,7 @@ export default function FeelingSection({ data }) {
     ? data.description.split(/\n\s*\n/).filter((text) => text.trim())
     : defaultParagraphs;
   const count = data?.fragrances_count || 24;
-  const image = mediaUrl(data?.image) || "/images/story/feeling.png";
+  const image = mediaUrl(data?.image);
 
   return (
     <section className="relative flex w-full flex-col overflow-hidden bg-[#fdf6f6] text-[#202020] md:flex-row md:items-center lg:min-h-[32.5vw]">
@@ -68,14 +69,18 @@ export default function FeelingSection({ data }) {
         style={{ "--reveal-delay": "200ms" }}
         className="relative aspect-[1104/936] w-full md:w-[45%] lg:absolute lg:top-0 lg:right-[4.722vw] lg:aspect-auto lg:h-full lg:w-[38.333vw]"
       >
-        <Image
-          src={image}
-          alt="Fragrance bottle resting on driftwood with wild flowers"
-          unoptimized={isRemote(image)}
-          fill
-          sizes="(min-width: 1024px) 38vw, 100vw"
-          className="object-cover object-right-bottom"
-        />
+        {image ? (
+          <Image
+            src={image}
+            alt="Fragrance bottle resting on driftwood with wild flowers"
+            unoptimized={isRemote(image)}
+            fill
+            sizes="(min-width: 1024px) 38vw, 100vw"
+            className="object-cover object-right-bottom"
+          />
+        ) : (
+          <ComingSoon className="absolute inset-0" />
+        )}
         <StatPill count={count} className="right-[12%] top-[27%]" delay="700ms" />
         <StatPill
           count={count}

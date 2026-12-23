@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import ComingSoon from "@/components/ui/ComingSoon";
 import { capitalize, formatPrice, isRemote, productPictures, toArray } from "@/lib/api";
 
 const notes = [
@@ -29,7 +30,7 @@ export default function BestSeller({ product, layers = [] }) {
     product?.description ??
     "A graceful blend of neroli, bergamot, and cedarwood, created for an elegant scent that lingers beautifully.";
   const price = product ? formatPrice(product.price) : "2,849.00";
-  const image = productPictures(product)[0]?.image || "/images/homepage/best-seller.png";
+  const image = productPictures(product)[0]?.image;
   const href = product ? "/products/" + product.id : "/products";
 
   const items = notes.map((note) => {
@@ -116,14 +117,18 @@ export default function BestSeller({ product, layers = [] }) {
             />
           </svg>
 
-          <Image
-            src={image}
-            alt={name + " perfume bottle"}
-            unoptimized={isRemote(image)}
-            width={400}
-            height={400}
-            className="absolute top-0 left-5 size-[266px] cursor-pointer rounded-full object-cover transition-[scale,box-shadow] duration-500 hover:scale-105 hover:shadow-[0_24px_50px_-20px_rgba(32,32,32,0.45)] md:top-1 md:left-[125px] lg:top-12 lg:left-[212px] lg:size-100"
-          />
+          {image ? (
+            <Image
+              src={image}
+              alt={name + " perfume bottle"}
+              unoptimized={isRemote(image)}
+              width={400}
+              height={400}
+              className="absolute top-0 left-5 size-[266px] cursor-pointer rounded-full object-cover transition-[scale,box-shadow] duration-500 hover:scale-105 hover:shadow-[0_24px_50px_-20px_rgba(32,32,32,0.45)] md:top-1 md:left-[125px] lg:top-12 lg:left-[212px] lg:size-100"
+            />
+          ) : (
+            <ComingSoon className="absolute top-0 left-5 size-[266px] rounded-full md:top-1 md:left-[125px] lg:top-12 lg:left-[212px] lg:size-100" />
+          )}
 
           {items.map((note) => (
             <div

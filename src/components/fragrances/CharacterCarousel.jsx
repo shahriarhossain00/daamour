@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { isRemote, toArray, toProductCard } from "@/lib/api";
+import ComingSoon from "@/components/ui/ComingSoon";
 
 const characters = [
   {
@@ -13,7 +14,6 @@ const characters = [
     description:
       "Crisp citrus and aromatic notes create an uplifting character that feels clean, vibrant, and effortless.",
     notes: ["Bergamot", "Mandarin", "Neroli"],
-    image: "/images/fragrances/character-fresh.png",
   },
   {
     id: "floral",
@@ -22,7 +22,6 @@ const characters = [
     description:
       "Rose, jasmine, and delicate petals bring an elegant softness with luminous and expressive presence.",
     notes: ["Rose", "Jasmine", "Peony"],
-    image: "/images/fragrances/character-floral.png",
   },
 ];
 
@@ -133,14 +132,18 @@ export default function CharacterCarousel({ data }) {
               className="group/card flex w-full cursor-pointer gap-3 md:gap-4 lg:w-[502px] lg:shrink-0 lg:snap-start"
             >
               <div className="h-[183px] w-[137px] shrink-0 overflow-hidden rounded-xl transition-[translate,box-shadow] duration-300 group-hover/card:-translate-y-1.5 group-hover/card:shadow-[0_22px_40px_-16px_rgba(32,32,32,0.45)] md:h-[311px] md:w-[234px] lg:h-[335px] lg:w-[252px]">
-                <Image
-                  src={character.image}
-                  alt={character.name + " fragrance bottle"}
-                  width={504}
-                  height={670}
-                  unoptimized={isRemote(character.image)}
-                  className="size-full object-cover transition-[scale] duration-500 group-hover/card:scale-105"
-                />
+                {character.image ? (
+                  <Image
+                    src={character.image}
+                    alt={character.name + " fragrance bottle"}
+                    width={504}
+                    height={670}
+                    unoptimized={isRemote(character.image)}
+                    className="size-full object-cover transition-[scale] duration-500 group-hover/card:scale-105"
+                  />
+                ) : (
+                  <ComingSoon className="size-full" />
+                )}
               </div>
 
               <div className="flex flex-col gap-3 md:gap-6 lg:justify-between lg:py-1">

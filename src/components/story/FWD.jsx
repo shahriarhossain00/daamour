@@ -1,26 +1,24 @@
 import Image from "next/image";
 import { isRemote, mediaUrl } from "@/lib/api";
+import ComingSoon from "@/components/ui/ComingSoon";
 
 const cards = [
   {
     title: "Personal",
     description: "A fragrance should feel like an extension of the person wearing it.",
     big: "/images/story/Personal-Big.png",
-    small: "/images/story/Personal-Small.png",
     alt: "Personal fragrance moment",
   },
   {
     title: "Expressive",
     description: "Every composition carries a mood, character, and emotion of its own.",
     big: "/images/story/Expressive-big.png",
-    small: "/images/story/Expressive-small.png",
     alt: "Expressive fragrance moment",
   },
   {
     title: "Unrestricted",
     description: "Scent has no gender. Wear what feels naturally yours.",
     big: "/images/story/unrestricted-big.png",
-    small: "/images/story/unrestricted-small.png",
     alt: "Unrestricted fragrance moment",
   },
 ];
@@ -38,7 +36,7 @@ function getCards(data) {
       ...card,
       title: data[title] || card.title,
       description: data[description] || card.description,
-      small: mediaUrl(data[pic]) || card.small,
+      small: mediaUrl(data[pic]),
     };
   });
 }
@@ -82,14 +80,18 @@ export default function FWD({ data }) {
               />
 
               <div className="absolute top-1/2 left-1/2 aspect-square w-[57.3%] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-xl shadow-lg transition-transform duration-500 ease-out group-hover:scale-[1.06] motion-reduce:transition-none motion-reduce:group-hover:scale-100">
-                <Image
-                  src={card.small}
-                  alt={card.alt}
-                  unoptimized={isRemote(card.small)}
-                  fill
-                  sizes="(min-width: 768px) 16vw, 60vw"
-                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-                />
+                {card.small ? (
+                  <Image
+                    src={card.small}
+                    alt={card.alt}
+                    unoptimized={isRemote(card.small)}
+                    fill
+                    sizes="(min-width: 768px) 16vw, 60vw"
+                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                  />
+                ) : (
+                  <ComingSoon className="absolute inset-0" />
+                )}
               </div>
             </div>
 

@@ -2,24 +2,33 @@ import Image from "next/image";
 import Navbar from "@/components/layout/Navbar";
 import ExploreCollectionButton from "@/components/ui/ExploreCollectionButton";
 import { isRemote, mediaUrl, titleLines } from "@/lib/api";
+import ComingSoon from "@/components/ui/ComingSoon";
 
 export default function HeroSection({ data }) {
   const [titleTop, titleBottom] = titleLines(
     data?.title,
     "Born from emotion.\nCreated for expression.",
   );
-  const image = mediaUrl(data?.background_image) || "/images/story/HeroImage.png";
+  const image = mediaUrl(data?.background_image);
   return (
     <section className="relative flex h-[630px] w-full flex-col overflow-hidden bg-black text-white md:h-[520px] lg:h-svh lg:min-h-[640px]">
-      <Image
-        src={image}
-        unoptimized={isRemote(image)}
-        alt=""
-        fill
-        priority
-        sizes="100vw"
-        className="animate-hero-zoom object-cover object-[83%_center] md:object-center"
-      />
+      {image ? (
+        <Image
+          src={image}
+          unoptimized={isRemote(image)}
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="animate-hero-zoom object-cover object-[83%_center] md:object-center"
+        />
+      ) : (
+        <ComingSoon
+          dark
+          className="absolute inset-0"
+          labelClassName="absolute right-[5%] bottom-8"
+        />
+      )}
 
       <span
         aria-hidden="true"

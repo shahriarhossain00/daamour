@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { characterCards } from "@/data/productDetails";
 import { isRemote, mediaUrl, toArray } from "@/lib/api";
 
 const countWords = [
@@ -42,10 +41,6 @@ function Arrow({ direction, onClick }) {
   );
 }
 
-const fallbackImages = Object.fromEntries(
-  characterCards.map((card) => [card.name.toLowerCase(), card.image]),
-);
-
 export default function CharacterSection({ product }) {
   const families = product.families;
   const [active, setActive] = useState(1);
@@ -56,8 +51,7 @@ export default function CharacterSection({ product }) {
     name: family.name || "",
     mood: toArray(family.keywords).slice(0, 2).join(" & ") || family.title || "",
     description: family.description || "",
-    image:
-      mediaUrl(family.picture) || fallbackImages[String(family.name || "").toLowerCase()] || "",
+    image: mediaUrl(family.picture) || "",
   }));
 
   if (cards.length === 0) return null;
